@@ -44,8 +44,8 @@ HomePage shows all of it assembled. The current site is a starting point, not a 
 ## Name and logo
 
 - **30West** is the name and wordmark: one word, with the numeral. **Thirty West**, spelled out, is for formal copy and anywhere the name is read aloud. In running copy it is "the office" after first mention.
-- The logo is 30\WEST with the slash drawn as a compass needle: red-orange north half, ink south half. Use the outlines in Logos; never retype it.
-- `30west-wordmark.svg` for light grounds, `30west-wordmark-reversed.svg` for black. Inline, give the letter paths class `k` and the north half class `a` inside `.w30-mk` and it follows the theme.
+- The logo is 30\WEST with the slash drawn as a compass needle: red-orange north half, ink south half, tilted 30° west, a little taller than the letters, with a pivot hole at its centre, as on the 3D compass. Use the outlines in Logos; never retype it or redraw the needle.
+- `30west-wordmark.svg` for light grounds, `30west-wordmark-reversed.svg` for black, at 100px wide and up. Below 100px use `30west-wordmark-small.svg` or `30west-wordmark-small-reversed.svg`: the same mark with a needle the height of the letters and no pivot. Inline, give the letter paths class `k` and the north half class `a` inside `.w30-mk` and it follows the theme.
 - The needle glyph (`.w30-needle`) is the logo's slash on its own. It is the system's only pointer: it marks the goal of a Course, the current stage of a Track and an error.
 
 ## Content fundamentals
@@ -65,16 +65,16 @@ HomePage shows all of it assembled. The current site is a starting point, not a 
 
 Three layers: raw palette tokens hold the values and are never used directly; semantic tokens (`surface-*`, `text-*`, `line*`, `accent*`, `signal`, `focus-ring*`) alias them per theme; component tokens (`button-*`, `number-*`, `tick-*`, `graticule`) alias those.
 
-- Light is warm off-white and ink. Dark is the dial: matte black, bone lettering, lume for what is live.
+- The palette is light first: warm off-white grounds, ink for text, black only for emphasis, and red-orange only on the needle. Dark is the dial: matte black, bone lettering, lume for what is live.
 - A dial band inside a light page sets `data-theme="dark"` on its section, so every token inside resolves to its dark value. Do not hand-pick inverse colors.
 - Red-orange as text is `accent-text`; as a mark it is `accent`.
 
 ## Type
 
-- **Display:** Barlow Condensed 700, uppercase, `letter-spacing: .005em`, leading .9 to 1. Styles `display-xl` to `display-xs`. It matches the lettering engraved on the dial.
+- **Display:** DIN Condensed Bold, uppercase, `letter-spacing: .005em`, leading .9 to 1. Styles `display-xl` (78px, the page headline) to `display-xs`. It is the lettering engraved on the dial. DIN Condensed ships only on Apple devices; everywhere else the stack falls to Barlow Condensed 700, which is self-hosted in `fonts/`.
 - **Eyebrow:** display 700 at 13 to 16px, tracked .14em, `text-muted`.
-- **Body:** the system sans. `body` 17/1.55, `lede` 19px muted, `label` 600, `small` 15px.
-- **Mono:** the system mono, for annotation: indexes, notes under a Readout, references, effort, coordinates.
+- **Body:** IBM Plex Sans, 400 and 600, self-hosted. `body` 17/1.55, `lede` 19px muted, `label` 600, `small` 15px.
+- **Mono:** IBM Plex Mono, for annotation: indexes, notes under a Readout, references, effort, coordinates.
 
 ## Layout
 
@@ -84,7 +84,8 @@ Three layers: raw palette tokens hold the values and are never used directly; se
 
 ## States
 
-- Hover changes color only. Focus is a solid 2px `focus-ring` outline, offset 3px (2px on fields).
+- Every button and text link has one hover, the spring cascade: the letters of the label roll up one after another, each landing with a small overshoot, and the arrow leaves as the next one arrives. Nothing changes color and nothing else moves. Pressing sets the button down by 1px. Reduced motion turns the cascade off.
+- Fields change border color on hover. Focus is a solid 2px `focus-ring` outline, offset 3px (2px on fields).
 - Sending shows a small needle hunting beside the label until the request settles; it is still under reduced motion.
 - An error turns the field border `accent` and puts a message under it that starts with a red-orange diamond. A sent form is replaced by a Plate holding a Track.
 

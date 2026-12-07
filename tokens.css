@@ -159,20 +159,20 @@
   --render-js-budget: 200KB compressed; /* Engine plus scene, fetched after first paint and only when the live scene will run. */
   --render-texture-budget: 200KB; /* Baked artwork per object. */
   --render-scenes-per-page: 1; /* At most one live 3D scene per page. */
-  --font-display: "Barlow Condensed", "DIN Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text-display-xl: 700 94px/0.9 var(--font-display); /* The one page headline (h1). Uppercase, balanced wrap. Fluid: clamp(3rem, 7.4vw, 5.9rem). */
+  --font-display: "DIN Condensed", "Barlow Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-display-xl: 700 78px/0.9 var(--font-display); /* The one page headline (h1). Uppercase, balanced wrap. Fluid: clamp(44px, 6vw, 78px). */
   --text-display-lg: 700 70px/0.92 var(--font-display); /* Report title. Fluid: clamp(2.6rem, 7vw, 4.4rem). */
   --text-display-md: 700 54px/0.95 var(--font-display); /* Section headings (h2). Fluid: clamp(2.2rem, 4.4vw, 3.4rem). */
-  --text-display-sm: 700 35px/0.98 var(--font-display); /* Finding titles; Readout values; Plate titles. */
+  --text-display-sm: 700 32px/0.98 var(--font-display); /* Finding titles; Readout values; Plate titles. */
   --text-display-xs: 700 30px/1 var(--font-display); /* Receipt heading; report section headings. */
   --text-eyebrow: 700 16px/1.2 var(--font-display); /* Kicker above a heading, in text-muted. Uppercase. */
   --text-eyebrow-sm: 700 13px/1.2 var(--font-display); /* Labels on the report: goal, Where to start, label and answer pairs, Page evidence. */
   --text-lede: 400 19px/1.55 var(--font-body); /* Paragraph under the headline, text-muted, max 34em. */
   --text-body: 400 17px/1.55 var(--font-body); /* Page body copy. */
   --text-body-report: 400 16.5px/1.6 var(--font-body); /* Report body copy; 10.5pt in print. */
-  --text-heading-sm: 700 17px/1.3 var(--font-body); /* Step titles and small headings (h3). */
+  --text-heading-sm: 600 17px/1.3 var(--font-body); /* Step titles and small headings (h3). */
   --text-label: 600 16px/1.3 var(--font-body); /* Form labels; link text; finding titles in the index. */
   --text-small: 400 15px/1.5 var(--font-body); /* Microcopy, hints, footer, nav link. */
   --text-mono-sm: 400 13px/1.5 var(--font-mono); /* Effort tags, page evidence, report meta, the 30° W label (bold). */
@@ -181,7 +181,7 @@
 }
 .display-xl {
   font-family: var(--font-display);
-  font-size: 94px;
+  font-size: 78px;
   line-height: 0.9;
   font-weight: 700;
   letter-spacing: 0.005em;
@@ -202,7 +202,7 @@
 }
 .display-sm {
   font-family: var(--font-display);
-  font-size: 35px;
+  font-size: 32px;
   line-height: 0.98;
   font-weight: 700;
   letter-spacing: 0.005em;
@@ -253,7 +253,7 @@
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.3;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
 }
 .label {
@@ -308,6 +308,34 @@
 @font-face {
   font-family: "Barlow Condensed";
   src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

@@ -1,0 +1,52 @@
+<!-- @dsCard group="Drawing layer" height=800 subtitle="A route plotted from today toward a goal, always paired with a ledger. Below: a route that stops short, on a dial band." -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course — preview</title>
+<style>
+.wrap { padding: var(--space-34) var(--space-48); display: grid; gap: var(--space-34); }
+.pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--space-40); align-items: center; }
+.dial { padding: var(--space-22) var(--space-28); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-40); align-items: center; }
+.dial p { margin: var(--space-10) 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.5; max-width: 26em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pair">
+    <svg class="w30-course" viewBox="0 0 600 264" role="img" aria-label="A course of five numbered steps from today toward where you want the business to be. The first three legs are solid: what we always do. The last two are dashed: they depend on what we find.">
+  <defs><pattern id="gratc" width="40" height="40" patternUnits="userSpaceOnUse"><path class="grat" d="M20 17v6M17 20h6" fill="none"/></pattern></defs>
+  <rect width="600" height="264" fill="url(#gratc)"/>
+  <path class="bearing" d="M52 214L540 38"/>
+  <path class="leg" d="M52 214 L120 178 L204 170 L268 120"/>
+  <path class="leg q" d="M268 120 L372 104 L462 58"/>
+  <circle class="origin" cx="52" cy="214" r="6"/>
+  <rect class="node" x="110" y="168" width="20" height="20" rx="3"/><text class="num" x="120" y="182">1</text><rect class="node" x="194" y="160" width="20" height="20" rx="3"/><text class="num" x="204" y="174">2</text><rect class="node" x="258" y="110" width="20" height="20" rx="3"/><text class="num" x="268" y="124">3</text><rect class="node" x="362" y="94" width="20" height="20" rx="3"/><text class="num" x="372" y="108">4</text><rect class="node" x="452" y="48" width="20" height="20" rx="3"/><text class="num" x="462" y="62">5</text>
+  <g transform="translate(540 38) rotate(70)"><path class="goal-n" d="M0 -14L3.6 0H-3.6Z"/><path class="goal-s" d="M0 14L3.6 0H-3.6Z"/></g>
+  <text class="cap" x="52" y="240" text-anchor="middle">Today</text>
+  <text class="cap" x="552" y="16" text-anchor="end">Where you’re headed</text>
+  <path class="key" d="M388 220h30"/><text class="note" x="428" y="223.5">What we always do.</text>
+  <path class="key" d="M388 240h30" stroke-dasharray="5 5"/><text class="note" x="428" y="243.5">Depends on what we find.</text>
+</svg>
+    <ol class="w30-ledger w30-ledger--open"><li><span class="w30-n">1</span><span>A conversation<small>You tell us what the business is and where you want it to go.</small></span></li><li><span class="w30-n">2</span><span>The operator<small>Who runs it today, what only you can do, and what you would hand off.</small></span></li><li><span class="w30-n">3</span><span>The constraint<small>The thing that would break first if the business grew.</small></span></li><li><span class="w30-n">4</span><span>The structure<small>Operational help, a loan, a partner, or a mix. Sometimes the answer is not yet.</small></span></li><li><span class="w30-n">5</span><span>Follow-through<small>We stay with the plan after the paperwork.</small></span></li></ol>
+  </div>
+  <div class="w30-dial dial" data-theme="dark">
+    <svg class="w30-course" viewBox="0 0 600 264" role="img" aria-label="A course of three numbered steps that stops short of the goal. Two legs are solid, the third is dashed: it depends on what is found.">
+  <defs><pattern id="gratd" width="40" height="40" patternUnits="userSpaceOnUse"><path class="grat" d="M20 17v6M17 20h6" fill="none"/></pattern></defs>
+  <rect width="600" height="264" fill="url(#gratd)"/>
+  <path class="bearing" d="M52 214L540 38"/>
+  <path class="leg" d="M52 214 L140 196 L226 138"/>
+  <path class="leg q" d="M226 138 L330 124"/>
+  <circle class="origin" cx="52" cy="214" r="6"/>
+  <rect class="node" x="130" y="186" width="20" height="20" rx="3"/><text class="num" x="140" y="200">1</text><rect class="node" x="216" y="128" width="20" height="20" rx="3"/><text class="num" x="226" y="142">2</text><rect class="node" x="320" y="114" width="20" height="20" rx="3"/><text class="num" x="330" y="128">3</text>
+  <g transform="translate(540 38) rotate(70)"><path class="goal-n" d="M0 -14L3.6 0H-3.6Z"/><path class="goal-s" d="M0 14L3.6 0H-3.6Z"/></g>
+  <text class="cap" x="52" y="240" text-anchor="middle">Today</text>
+  <text class="cap" x="552" y="16" text-anchor="end">The goal</text>
+  <path class="key" d="M388 220h30"/><text class="note" x="428" y="223.5">Known.</text>
+  <path class="key" d="M388 240h30" stroke-dasharray="5 5"/><text class="note" x="428" y="243.5">Depends on what we find.</text>
+</svg>
+    <div><p class="w30-eyebrow">Stops short</p><h3 class="w30-display w30-display--xs" style="margin-top:var(--space-8)">Direction, not a promise of arrival.</h3><p>A route may end before the goal. Plot only the steps that are real.</p></div>
+  </div>
+</div>
+</body>
+</html>

@@ -10,14 +10,13 @@
   .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
   .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
   .art svg { display: block; width: 480px; height: 288px; }
-  .slab { fill: var(--text-primary); }
-  .gray { fill: var(--line); }
-  .needle { fill: var(--accent); }
-  .blk { rx: var(--radius-md); }
-  .arc { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
-  .arc.hot { stroke: var(--accent); }
-  .tick { stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
-  .dot { fill: var(--accent); }
+  .band { fill: var(--surface-band); }
+  .bezel { fill: var(--tick-minor); }
+  .dial { fill: var(--text-primary); }
+  .sector { fill: var(--accent); }
+  .tk { stroke: var(--surface-page); stroke-width: 1.5; }
+  .tk.mj { stroke-width: 3; }
+  .rule { stroke: var(--line); stroke-width: 1; }
   .words { position: absolute; left: var(--space-40); bottom: var(--space-34); max-width: 440px; }
   .name { margin: 0; font: 700 120px/.9 var(--font-display); letter-spacing: .005em; color: var(--text-primary); }
   .tag { margin: var(--space-10) 0 0 3px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
@@ -28,25 +27,23 @@
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 480 288" width="480" height="288">
 <!--
-  blocks      text-primary slab 240x316 bled off top and right (the black of the dial and form band) · line block 112x112 (the warm gray band) · accent 56x56 once (the needle) — about 30% of 960x288
-  arrangement one tall slab with satellites, bottoms on one line space-28 above the edge, gutters space-28 and space-34
-  pattern     literal motif, from "a compass turned 30 degrees west": four hairline arcs, each from straight up round 30 degrees west, a tick at north on the outer arc, the outer arc and its dot in accent, as the turn-marks draw it on the site
-  scales      sides space-56 multiples (56, 112, 224) and space-28; arc radii 56, 112, 168, 224 (space-56 steps); stroke 1.5 as turn-marks; corners radius-md
+  blocks      text-primary disc r216 (the dial, the black the reader acts on) · tick-minor ring 224 to 256 (the machined bezel) · accent sector, 30 degrees of that ring, once (the needle red) · surface-band slab 112 wide behind (the warm band) — about 40% of 960x288, bled off the right and bottom edges
+  arrangement one large disc with satellites: the brand composes around a single object, so one dial takes the field and everything else sits on its rim
+  pattern     literal motif, from "a machined compass turned 30 degrees west": 31 ticks cut out of the dial in surface-page, one every 6 degrees with a heavier one every fifth, as the Scale draws them; the accent sector runs from straight up round 30 degrees west and nowhere else
+  scales      slab space-112 wide; ring width space-28 + space-4; tick lengths space-14 and space-28; strokes stroke-mark and twice it; one stroke-hair rule in line
 -->
-<rect class="gray blk" x="16" y="148" width="112" height="112" rx="4"/>
-<rect class="needle blk" x="192" y="204" width="56" height="56" rx="4"/>
-<rect class="slab blk" x="276" y="-56" width="240" height="316" rx="4"/>
-<path class="arc" d="M160 204 A56 56 0 0 0 132 211.5"/>
-<path class="arc" d="M160 148 A112 112 0 0 0 104 163"/>
-<path class="arc" d="M160 92 A168 168 0 0 0 76 114.5"/>
-<path class="arc hot" d="M160 36 A224 224 0 0 0 48 66"/>
-<line class="tick" x1="160" y1="28" x2="160" y2="44"/>
-<circle class="dot" cx="48" cy="66" r="4"/>
+<rect class="band" x="0" y="0" width="112" height="288"/>
+<line class="rule" x1="0" y1="0.5" x2="480" y2="0.5"/>
+<circle class="bezel" cx="330" cy="300" r="256"/>
+<path class="sector" d="M202.0 78.3 A256 256 0 0 1 330.0 44.0 L330.0 76.0 A224 224 0 0 0 218.0 106.0Z"/>
+<circle class="band" cx="330" cy="300" r="224" style="fill:var(--surface-page)"/>
+<circle class="dial" cx="330" cy="300" r="216"/>
+<line class="tk mj" x1="152.0" y1="300.0" x2="124.0" y2="300.0"/><line class="tk" x1="139.1" y1="279.9" x2="125.1" y2="278.5"/><line class="tk" x1="142.2" y1="260.1" x2="128.5" y2="257.2"/><line class="tk" x1="147.4" y1="240.7" x2="134.1" y2="236.3"/><line class="tk" x1="154.6" y1="221.9" x2="141.8" y2="216.2"/><line class="tk mj" x1="175.8" y1="211.0" x2="151.6" y2="197.0"/><line class="tk" x1="174.7" y1="187.1" x2="163.3" y2="178.9"/><line class="tk" x1="187.3" y1="171.5" x2="176.9" y2="162.2"/><line class="tk" x1="201.5" y1="157.3" x2="192.2" y2="146.9"/><line class="tk" x1="217.1" y1="144.7" x2="208.9" y2="133.3"/><line class="tk mj" x1="241.0" y1="145.8" x2="227.0" y2="121.6"/><line class="tk" x1="251.9" y1="124.6" x2="246.2" y2="111.8"/><line class="tk" x1="270.7" y1="117.4" x2="266.3" y2="104.1"/><line class="tk" x1="290.1" y1="112.2" x2="287.2" y2="98.5"/><line class="tk" x1="309.9" y1="109.1" x2="308.5" y2="95.1"/><line class="tk mj" x1="330.0" y1="122.0" x2="330.0" y2="94.0"/><line class="tk" x1="350.1" y1="109.1" x2="351.5" y2="95.1"/><line class="tk" x1="369.9" y1="112.2" x2="372.8" y2="98.5"/><line class="tk" x1="389.3" y1="117.4" x2="393.7" y2="104.1"/><line class="tk" x1="408.1" y1="124.6" x2="413.8" y2="111.8"/><line class="tk mj" x1="419.0" y1="145.8" x2="433.0" y2="121.6"/><line class="tk" x1="442.9" y1="144.7" x2="451.1" y2="133.3"/><line class="tk" x1="458.5" y1="157.3" x2="467.8" y2="146.9"/><line class="tk" x1="472.7" y1="171.5" x2="483.1" y2="162.2"/><line class="tk" x1="485.3" y1="187.1" x2="496.7" y2="178.9"/><line class="tk mj" x1="484.2" y1="211.0" x2="508.4" y2="197.0"/><line class="tk" x1="505.4" y1="221.9" x2="518.2" y2="216.2"/><line class="tk" x1="512.6" y1="240.7" x2="525.9" y2="236.3"/><line class="tk" x1="517.8" y1="260.1" x2="531.5" y2="257.2"/><line class="tk" x1="520.9" y1="279.9" x2="534.9" y2="278.5"/><line class="tk mj" x1="508.0" y1="300.0" x2="536.0" y2="300.0"/>
 </svg>
 </div>
 <div class="words">
 <h1 class="name">30West</h1>
-<p class="tag">Which way is your website pulling?</p>
+<p class="tag">What does your business earn on a day nobody walks in?</p>
 </div>
 </div>
 </body>

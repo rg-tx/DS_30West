@@ -8,7 +8,7 @@ body { margin: 0; background: var(--surface-page); color: var(--text-primary); f
 /* Type helpers */
 .w30-eyebrow { margin: 0; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
 .w30-display { margin: 0; font: 700 54px/.95 var(--font-display); letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
-.w30-display--sm { font-size: 35px; line-height: .98; }
+.w30-display--sm { font-size: 32px; line-height: .98; }
 .w30-display--xs { font-size: 26px; line-height: 1; }
 .w30-mono { font: 13px/1.5 var(--font-mono); color: var(--text-muted); }
 .w30-muted { color: var(--text-muted); }
@@ -97,14 +97,13 @@ body { margin: 0; background: var(--surface-page); color: var(--text-primary); f
 /* Register: lines of work, steps. Columns under one scale. */
 .w30-register { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-40); }
 .w30-register li { display: grid; gap: var(--space-10); align-content: start; }
-.w30-register h3 { margin: var(--space-8) 0 0; font: 700 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
+.w30-register h3 { margin: var(--space-8) 0 0; font: 700 32px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
 .w30-register p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
 
 /* Controls */
-.w30-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-10); min-height: 48px; padding: 0 var(--space-22); border: var(--stroke-mark) solid var(--button-bg); border-radius: var(--radius-md); background: var(--button-bg); color: var(--button-fg); font: 650 16px/1 var(--font-body); white-space: nowrap; cursor: pointer; text-decoration: none; }
-.w30-button:hover, .w30-button.is-hover { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
+.w30-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-10); min-height: 48px; padding: 0 var(--space-22); border: var(--stroke-mark) solid var(--button-bg); border-radius: var(--radius-md); background: var(--button-bg); color: var(--button-fg); font: 600 16px/1 var(--font-body); white-space: nowrap; cursor: pointer; text-decoration: none; transition: transform .18s cubic-bezier(.22, 1, .36, 1); }
+.w30-button:active { transform: translateY(1px) scale(.985); }
 .w30-button--quiet { background: none; color: var(--text-primary); border-color: var(--text-primary); }
-.w30-button--quiet:hover, .w30-button--quiet.is-hover { background: var(--surface-tint); border-color: var(--text-primary); }
 .w30-button:disabled, .w30-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .w30-button.is-sending { cursor: progress; }
 .w30-button svg { width: 18px; height: 18px; fill: currentColor; }
@@ -113,7 +112,6 @@ body { margin: 0; background: var(--surface-page); color: var(--text-primary); f
 @keyframes w30-hunt { 0%, 100% { transform: rotate(-34deg); } 50% { transform: rotate(34deg); } }
 @media (prefers-reduced-motion: reduce) { .w30-button.is-sending .w30-needle { animation: none; } }
 .w30-link { display: inline-flex; align-items: center; gap: var(--space-8); font-weight: 600; color: var(--text-primary); text-decoration: none; border-bottom: var(--stroke-mark) solid var(--accent); padding-bottom: 3px; }
-.w30-link:hover, .w30-link.is-hover { color: var(--accent-text); }
 .w30-link svg { width: 16px; height: 16px; fill: currentColor; }
 :where(.w30-button, .w30-link, .w30-input):focus-visible, .is-focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
@@ -160,7 +158,7 @@ textarea.w30-input { min-height: 104px; resize: vertical; }
 
 /* Hero */
 .w30-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding: var(--space-28) 0 clamp(64px, 8vw, 112px); }
-.w30-hero h1 { margin: var(--space-14) 0 0; font: 700 clamp(48px, 5.6vw, 76px)/.92 var(--font-display); letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+.w30-hero h1 { margin: var(--space-14) 0 0; font: 700 clamp(44px, 6vw, 78px)/.92 var(--font-display); letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
 .w30-compass { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-inline: auto; touch-action: pan-y; }
 .w30-compass canvas, .w30-compass .still { position: absolute; left: -14%; top: -14%; width: 128%; height: 128%; max-width: none; display: block; pointer-events: none; }
 .w30-compass canvas, .w30-compass.is-live .still { visibility: hidden; }
@@ -201,3 +199,19 @@ textarea.w30-input { min-height: 104px; resize: vertical; }
 .w30-people dt { font: 700 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
 .w30-people dd { margin: var(--space-8) 0 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
 .w30-people dd b { display: block; margin-bottom: 2px; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Spring cascade: the one hover for every button and text link. The letters roll up one after another, each landing with a small overshoot, then the arrows trade places. Build the label as .w30-cas > .w (a word) > .c (a letter, style="--i:N" counting across the whole label) > b, and put the full label in aria-label. */
+.w30-cas { display: inline-flex; gap: .27em; }
+.w30-cas .w { display: flex; }
+.w30-cas .c { display: block; height: 1.25em; overflow: hidden; }
+.w30-cas .c b { display: block; height: 1.25em; line-height: 1.25em; font-weight: inherit; text-shadow: 0 1.25em 0 currentColor; transition: transform .6s cubic-bezier(.34, 1.45, .64, 1); transition-delay: calc(var(--i, 0) * 26ms); }
+:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-cas .c b { transform: translateY(-1.25em); }
+.w30-ico { position: relative; display: block; width: 18px; height: 18px; overflow: hidden; flex: none; }
+.w30-link .w30-ico { width: 16px; height: 16px; }
+.w30-ico svg { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.w30-ico svg + svg { transform: translateX(-130%); }
+:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg { transform: translateX(130%); }
+:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg + svg { transform: none; }
+.w30-button:disabled .w30-cas .c b, .w30-button:disabled .w30-ico svg { transition: none; transform: none; }
+.w30-button:disabled .w30-ico svg + svg { transform: translateX(-130%); }
+@media (prefers-reduced-motion: reduce) { .w30-cas .c b, .w30-ico svg, .w30-button { transition: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-cas .c b { transform: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg { transform: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg + svg { transform: translateX(-130%); } }

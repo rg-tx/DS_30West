@@ -19,7 +19,11 @@ The site was the starting point, not the limit. The 2D layer is redesigned (see 
 - **Removed:** the tilted report card and its shadow; all shadows and elevation; callouts with a colored left bar; icons above steps; the white "paper" palette.
 - **Reframed:** the page is a landing page for the office. The primary action is a conversation; the website review is a smaller first step, not the purpose of the page.
 - **Added components:** Scale, Course, Footings, Plate, Track, Readout and Gauge, Register, ConversationBand, header and footer, the needle glyph, a quiet button, the sending state, and the HomePage template.
-- **Heading font:** Barlow Condensed (self-hosted) replaces the DIN Condensed system stack, so headings match on every device. It sets slightly wider; check the hero headline still sets in two lines.
+- **Heading font:** DIN Condensed Bold stays first, as on the site. Barlow Condensed 700 (self-hosted) is the fallback wherever DIN Condensed is not installed, which is every non-Apple device. It sets slightly wider; check the hero headline still sets in two lines there.
+- **Body and mono fonts:** IBM Plex Sans and IBM Plex Mono (self-hosted) replace the system stacks.
+- **Wordmark:** the needle is now a little taller than the letters and has a pivot hole; a small-size form without the pivot covers anything under 100px. Letter spacing is evened out.
+- **Buttons:** one hover for all three levels, the spring cascade. The color-change hovers are gone; `button-bg-hover` is kept but unused.
+- **Headline scale:** `display-xl` is 78px (was 94px); `display-sm` is 32px (was 35px).
 - **Added colors:** `accent-text`, `line-control` (above), `signal`, `tick-major`, `tick-minor`, `graticule`.
 - **Merged:** the home page's unused `#E6E6E1` tint into `surface-tint`; small text sizes into `small`; mono sizes into `mono-sm`; eyebrow tracking to .14em.
 - **Placeholder opacity:** 0.8 to 1. **Disabled opacity:** 0.7 to 0.55, with `not-allowed`; the 0.7 `progress` state is now Sending.
