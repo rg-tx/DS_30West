@@ -1,0 +1,31 @@
+<!-- @dsCard group="Drawing layer" height=300 subtitle="Where a request, opportunity or initiative stands. The needle sits over the current stage." -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track — preview</title>
+<style>
+.wrap { padding: var(--space-34) var(--space-48); display: grid; gap: var(--space-40); }
+.dial { padding: var(--space-28); margin: 0 calc(-1 * var(--space-28)); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <ol class="w30-track" aria-label="Review progress">
+    <li class="is-done">Request received<small>Tue 9:14</small></li>
+    <li class="is-done" >Reading your site<small>12 pages</small></li>
+    <li aria-current="step">Writing findings<small>In progress</small></li>
+    <li>Report sent<small>By email</small></li>
+  </ol>
+  <div class="w30-dial dial" data-theme="dark">
+    <ol class="w30-track" aria-label="Opportunity progress">
+      <li class="is-done">Conversation</li>
+      <li aria-current="step">Evaluation<small>Operator and constraint</small></li>
+      <li>Structure</li>
+      <li>Execution</li>
+      <li>Follow-through</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

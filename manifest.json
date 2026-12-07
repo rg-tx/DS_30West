@@ -1,0 +1,201 @@
+{
+  "manifestVersion": 3,
+  "name": "30West",
+  "namespace": "ThirtyWest",
+  "files": [
+    "1-3d-system.md",
+    "2-drawing-layer.md",
+    "3-3d-objects.md",
+    "4-accessibility-and-changes.md",
+    "assets/Compass/README.md",
+    "assets/Logos/README.md",
+    "components/Compass/README.md",
+    "components/Compass/runtime/compass.min.js",
+    "components/Compass/runtime/three-LICENSE.txt",
+    "components/CompassViews/README.md",
+    "components/Controls/README.md",
+    "components/ConversationBand/README.md",
+    "components/Course/README.md",
+    "components/Footings/README.md",
+    "components/HomePage/README.md",
+    "components/Plate/README.md",
+    "components/Readout/README.md",
+    "components/Register/README.md",
+    "components/Scale/README.md",
+    "components/SiteChrome/README.md",
+    "components/Track/README.md",
+    "components/bundle.css",
+    "fonts/OFL-barlow-condensed.txt",
+    "fonts/barlow-condensed-latin-500-normal.woff2",
+    "fonts/barlow-condensed-latin-600-normal.woff2",
+    "fonts/barlow-condensed-latin-700-normal.woff2",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Compass",
+      "group": "3D and depth",
+      "summary": "The hero instrument: a machined field compass turned 30° west, rendered live in three.js behind a still image, with the 30° W arc drawn over it in the page."
+    },
+    {
+      "name": "CompassViews",
+      "group": "3D",
+      "summary": "The four named cameras on the compass, rendered from the one scene."
+    },
+    {
+      "name": "Controls",
+      "group": "Controls",
+      "summary": "Buttons, the text link and form fields, with their states."
+    },
+    {
+      "name": "ConversationBand",
+      "group": "Compositions",
+      "summary": "The black band that ends a page: a Scale in lume, one heading, a short form and one button."
+    },
+    {
+      "name": "Course",
+      "summary": "A route plotted from where someone is toward where they want to be: numbered waypoints, legs between them, and the goal marked with the needle."
+    },
+    {
+      "name": "Footings",
+      "group": "Drawing layer",
+      "summary": "A structural drawing of a business as a beam on its footings: one today, several as the aim."
+    },
+    {
+      "name": "HomePage",
+      "group": "Pages",
+      "summary": "The landing page for 30West: what the office is, the problem it works on, how it works, who it is for, and how to start a conversation.",
+      "page": true
+    },
+    {
+      "name": "Plate",
+      "group": "Drawing layer",
+      "summary": "A document shown as a drawing sheet: flat on the page, framed in one hairline, closed by a title block."
+    },
+    {
+      "name": "Readout",
+      "group": "Drawing layer",
+      "summary": "A row of label, value and note, divided by hairlines and read like an instrument panel."
+    },
+    {
+      "name": "Register",
+      "group": "Drawing layer",
+      "summary": "Two to four columns, each under its own Scale, with a mono index, a short display title and a few lines of body."
+    },
+    {
+      "name": "Scale",
+      "group": "Drawing layer",
+      "summary": "A hairline rule with graduated ticks, taken from the compass bezel: a minor tick every tick-pitch, a major tick every fifth."
+    },
+    {
+      "name": "SiteChrome",
+      "group": "Compositions",
+      "summary": "The header and footer every page shares."
+    },
+    {
+      "name": "Track",
+      "group": "Drawing layer",
+      "summary": "A scale with a stage at each major tick, a heavier line through what is done and the needle over where things stand now."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "order": [
+        "30west-wordmark.svg",
+        "30west-wordmark-reversed.svg",
+        "favicon.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/30west-wordmark.svg",
+          "id": "ed823cf2a5a314d6f205d243ba3aaf62"
+        },
+        {
+          "path": "assets/Logos/30west-wordmark-reversed.svg",
+          "id": "03092b2d072077746f6c4be3fcfaf1bc"
+        },
+        {
+          "path": "assets/Logos/favicon.svg",
+          "id": "b472acda11efb9228eb1b01b9b2601b6"
+        }
+      ]
+    },
+    {
+      "name": "Compass",
+      "tile": "l",
+      "order": [
+        "compass-light.webp",
+        "compass-dark.webp",
+        "macro-light.webp",
+        "lab-live-dark.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Compass/compass-light.webp",
+          "id": "a1cbbc889e1859e4fd777a6db51db771"
+        },
+        {
+          "path": "assets/Compass/compass-dark.webp",
+          "id": "52a2d6a630968cc99dff5279ce2df0b1"
+        },
+        {
+          "path": "assets/Compass/macro-light.webp",
+          "id": "6890ba81198a5092bb1822608099299f"
+        },
+        {
+          "path": "assets/Compass/lab-live-dark.webp",
+          "id": "ac5f32e042bc5df9daf10ca93adc5e78"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Compass/compass-dark.webp": {
+        "store": "blob",
+        "id": "52a2d6a630968cc99dff5279ce2df0b1",
+        "bytes": 92872,
+        "type": "image/webp"
+      },
+      "assets/Compass/compass-light.webp": {
+        "store": "blob",
+        "id": "a1cbbc889e1859e4fd777a6db51db771",
+        "bytes": 113512,
+        "type": "image/webp"
+      },
+      "assets/Compass/lab-live-dark.webp": {
+        "store": "blob",
+        "id": "ac5f32e042bc5df9daf10ca93adc5e78",
+        "bytes": 84574,
+        "type": "image/webp"
+      },
+      "assets/Compass/macro-light.webp": {
+        "store": "blob",
+        "id": "6890ba81198a5092bb1822608099299f",
+        "bytes": 130524,
+        "type": "image/webp"
+      },
+      "assets/Logos/30west-wordmark-reversed.svg": {
+        "store": "blob",
+        "id": "03092b2d072077746f6c4be3fcfaf1bc",
+        "bytes": 3389,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/30west-wordmark.svg": {
+        "store": "blob",
+        "id": "ed823cf2a5a314d6f205d243ba3aaf62",
+        "bytes": 3389,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/favicon.svg": {
+        "store": "blob",
+        "id": "b472acda11efb9228eb1b01b9b2601b6",
+        "bytes": 367,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 428627
+  }
+}

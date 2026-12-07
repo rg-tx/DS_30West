@@ -1,0 +1,46 @@
+<!-- @dsCard group="3D" height=380 subtitle="One object, four cameras, rendered live from the same scene. Switch the theme to relight all four." -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CompassViews — preview</title>
+<style>
+  .wrap { padding: var(--space-28) var(--space-48); }
+  .views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-22); }
+  figure { margin: 0; display: grid; gap: var(--space-10); }
+  .shot { position: relative; aspect-ratio: 1; overflow: hidden; }
+  .shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  figcaption b { display: block; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+  #state { margin: var(--space-18) 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="views">
+    <figure><div class="w30-scale"></div><div class="shot" data-view="hero" role="img" aria-label="The compass in three-quarter view"><canvas></canvas></div><figcaption><b>view-hero</b><span class="w30-mono">Home hero</span></figcaption></figure>
+    <figure><div class="w30-scale"></div><div class="shot" data-view="top" role="img" aria-label="The compass from straight above"><canvas></canvas></div><figcaption><b>view-top</b><span class="w30-mono">Small sizes, thank-you</span></figcaption></figure>
+    <figure><div class="w30-scale"></div><div class="shot" data-view="side" role="img" aria-label="The compass from low and to the side"><canvas></canvas></div><figcaption><b>view-side</b><span class="w30-mono">Inner-page bands</span></figcaption></figure>
+    <figure><div class="w30-scale"></div><div class="shot" data-view="macro" role="img" aria-label="A close view of the bezel and needle"><canvas></canvas></div><figcaption><b>view-macro</b><span class="w30-mono">Detail, About</span></figcaption></figure>
+  </div>
+  <p class="w30-mono" id="state">Loading the scene</p>
+</div>
+<script>
+(async function () {
+  var state = document.getElementById('state');
+  try {
+    if (!document.createElement('canvas').getContext('webgl2')) { state.textContent = 'This browser has no WebGL2, so the views cannot render here.'; return; }
+    var base = new URL('../Compass/runtime/', location.href).href;
+    var mod = await import(base + 'compass.min.js');
+    var shots = document.querySelectorAll('.shot'), done = 0;
+    for (var i = 0; i < shots.length; i++) {
+      /* The scene reads its camera and a frozen time from the address, as the lab does. */
+      history.replaceState(null, '', location.pathname + '?view=' + shots[i].dataset.view + '&t=6');
+      await mod.mountCompass(shots[i], { assets: base });
+      done++;
+    }
+    state.textContent = done + ' views rendered from one scene, time frozen with the needle at rest.';
+  } catch (err) { state.textContent = 'The views could not render here (' + ((err && err.message) || err) + ').'; }
+})();
+</script>
+</body>
+</html>

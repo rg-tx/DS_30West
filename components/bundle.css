@@ -1,0 +1,203 @@
+/* 30West drawing layer. Every class reads tokens only. Put data-theme="dark" on a section to make it a dial band in a light page. */
+body { margin: 0; background: var(--surface-page); color: var(--text-primary); font: 17px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+/* Component aliases are re-declared so they follow a nested theme. */
+[data-theme] { color: var(--text-primary); --button-bg: var(--text-primary); --button-fg: var(--surface-page); --number-bg: var(--text-primary); --number-fg: var(--surface-page); }
+.w30-pad { padding: var(--space-40) var(--space-48); }
+.w30-dial { background: var(--surface-page); }
+
+/* Type helpers */
+.w30-eyebrow { margin: 0; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.w30-display { margin: 0; font: 700 54px/.95 var(--font-display); letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+.w30-display--sm { font-size: 35px; line-height: .98; }
+.w30-display--xs { font-size: 26px; line-height: 1; }
+.w30-mono { font: 13px/1.5 var(--font-mono); color: var(--text-muted); }
+.w30-muted { color: var(--text-muted); }
+
+/* Needle: the one directional glyph. North half accent, south half ink. Points up; rotate it to aim it. */
+.w30-needle { display: inline-block; flex: none; width: 7px; height: 18px; background: linear-gradient(var(--accent) 50%, var(--text-primary) 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.w30-needle--east { transform: rotate(90deg); }
+.w30-needle--south { transform: rotate(180deg); }
+
+/* Scale: a rule with ticks, from the bezel. Minor every tick-pitch, major every fifth. */
+.w30-scale { height: 12px; border-top: var(--stroke-hair) solid var(--tick-major);
+  background:
+    repeating-linear-gradient(90deg, var(--tick-major) 0 1px, transparent 1px 40px) 0 0 / 100% var(--tick-major-length) no-repeat,
+    repeating-linear-gradient(90deg, var(--tick-minor) 0 1px, transparent 1px var(--tick-pitch)) 0 0 / 100% var(--tick-minor-length) no-repeat; }
+.w30-scale--signal { border-top-color: var(--signal);
+  background:
+    repeating-linear-gradient(90deg, var(--signal) 0 1px, transparent 1px 40px) 0 0 / 100% var(--tick-major-length) no-repeat,
+    repeating-linear-gradient(90deg, var(--tick-minor) 0 1px, transparent 1px var(--tick-pitch)) 0 0 / 100% var(--tick-minor-length) no-repeat; }
+.w30-scale--up { transform: scaleY(-1); }
+
+/* Section head: scale, then index and eyebrow on one line */
+.w30-head { display: grid; gap: var(--space-10); }
+.w30-head-row { display: flex; align-items: baseline; gap: var(--space-14); }
+.w30-head-row .w30-mono { color: var(--text-primary); font-weight: 700; }
+
+/* Number square */
+.w30-n { display: grid; place-items: center; flex: none; width: var(--node); height: var(--node); background: var(--number-bg); color: var(--number-fg); border-radius: var(--radius-sm); font: 700 11px/1 var(--font-mono); }
+
+/* Gauge: effort in three bars. Dashed means not yet surveyed. */
+.w30-gauge { display: inline-flex; align-items: center; gap: var(--space-8); font: 12px/1 var(--font-mono); color: var(--text-primary); white-space: nowrap; }
+.w30-gauge-bars { display: inline-flex; gap: var(--space-2); }
+.w30-gauge-bars i { width: 6px; height: 12px; border: var(--stroke-mark) solid var(--text-primary); border-radius: var(--radius-xs); }
+.w30-gauge-bars i.on { background: var(--text-primary); }
+.w30-gauge-bars i.q { border-width: 1px; border-color: var(--text-muted); }
+
+/* Course: a plotted route. Legs are surveyed (solid) or discovery (dashed); length is effort. */
+.w30-course { display: block; width: 100%; height: auto; }
+.w30-course .grat { stroke: var(--graticule); stroke-width: 1; }
+.w30-course .bearing { stroke: var(--tick-minor); stroke-width: 1; stroke-dasharray: 2 5; fill: none; }
+.w30-course .leg { stroke: var(--text-primary); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.w30-course .leg.q { stroke-dasharray: 5 5; }
+.w30-course .origin { fill: var(--surface-page); stroke: var(--text-primary); stroke-width: 1.5; }
+.w30-course .node { fill: var(--number-bg); }
+.w30-course .num { fill: var(--number-fg); font: 700 11px var(--font-mono); text-anchor: middle; }
+.w30-course .goal-n { fill: var(--accent); } .w30-course .goal-s { fill: var(--text-primary); }
+.w30-course .cap { fill: var(--text-muted); font: 700 11px var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+.w30-course .note { fill: var(--text-muted); font: 10.5px var(--font-mono); }
+.w30-course .key { stroke: var(--text-primary); stroke-width: 1.5; }
+
+/* Plate: a drawing sheet. Flat, framed in hairline, closed by a title block. No shadow, no tilt. */
+.w30-plate { border: var(--stroke-hair) solid var(--tick-major); background: var(--surface-page); }
+.w30-plate-body { padding: var(--space-22) var(--space-28); }
+.w30-plate-plot .w30-scale { border-top: 0; }
+.w30-plate-plot { border-bottom: var(--stroke-hair) solid var(--line); }
+.w30-ledger { list-style: none; margin: 0; padding: 0; }
+.w30-ledger li { display: grid; grid-template-columns: var(--node) minmax(0, 1fr) auto; gap: var(--space-14); align-items: center; padding: var(--space-10) var(--space-28); border-bottom: var(--stroke-hair) solid var(--line); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.w30-ledger small { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); }
+.w30-titleblock { display: grid; grid-template-columns: 2.2fr 1fr 1fr auto; margin: 0; border-top: var(--stroke-hair) solid var(--tick-major); }
+.w30-titleblock > div { padding: var(--space-10) var(--space-14); border-left: var(--stroke-hair) solid var(--tick-major); min-width: 0; }
+.w30-titleblock > div:first-child { border-left: 0; padding-left: var(--space-28); }
+.w30-titleblock dt { font: 700 10.5px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.w30-titleblock dd { margin: 3px 0 0; font: 12.5px/1.3 var(--font-mono); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w30-titleblock dd.big { white-space: normal; font: 700 19px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
+.w30-titleblock .mark { display: grid; place-items: center; padding-inline: var(--space-22); }
+.w30-mk { display: block; height: auto; width: 84px; } .w30-mk .k { fill: var(--text-primary); } .w30-mk .a { fill: var(--accent); }
+
+/* Readout: label, value, note. Words, never figures about money. */
+.w30-readout { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; border-block: var(--stroke-hair) solid var(--line); }
+.w30-readout > div { padding: var(--space-18) var(--space-22); border-left: var(--stroke-hair) solid var(--line); }
+.w30-readout > div:first-child { border-left: 0; padding-left: 0; }
+.w30-readout dt { font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.w30-readout dd { margin: var(--space-8) 0 0; font: 700 35px/.98 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
+.w30-readout dd small { display: block; margin-top: var(--space-8); font: 400 13px/1.5 var(--font-mono); letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+
+/* Track: where something stands. A scale with a stage at each major tick and the needle over the current one. */
+.w30-track { list-style: none; margin: 0; padding: 26px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.w30-track li { position: relative; padding: 20px var(--space-14) 0 0; border-top: var(--stroke-hair) solid var(--tick-minor); font: 700 13px/1.25 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted);
+  background: repeating-linear-gradient(90deg, var(--tick-minor) 0 1px, transparent 1px 10%) 0 0 / 100% var(--tick-minor-length) no-repeat; }
+.w30-track li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: var(--tick-major-length); background: var(--tick-major); }
+.w30-track li small { display: block; margin-top: 3px; font: 400 12px/1.4 var(--font-mono); letter-spacing: 0; text-transform: none; }
+.w30-track li.is-done { border-top: 2px solid var(--signal); color: var(--text-primary); margin-top: -.5px; }
+.w30-track li[aria-current] { color: var(--text-primary); }
+.w30-track li[aria-current]::after { content: ""; position: absolute; left: -4px; top: -27px; width: 8px; height: 21px; background: linear-gradient(var(--text-primary) 50%, var(--accent) 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.w30-track li:last-child { background: none; border-top-color: transparent; }
+
+/* Register: lines of work, steps. Columns under one scale. */
+.w30-register { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-40); }
+.w30-register li { display: grid; gap: var(--space-10); align-content: start; }
+.w30-register h3 { margin: var(--space-8) 0 0; font: 700 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
+.w30-register p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+
+/* Controls */
+.w30-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-10); min-height: 48px; padding: 0 var(--space-22); border: var(--stroke-mark) solid var(--button-bg); border-radius: var(--radius-md); background: var(--button-bg); color: var(--button-fg); font: 650 16px/1 var(--font-body); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.w30-button:hover, .w30-button.is-hover { background: var(--button-bg-hover); border-color: var(--button-bg-hover); }
+.w30-button--quiet { background: none; color: var(--text-primary); border-color: var(--text-primary); }
+.w30-button--quiet:hover, .w30-button--quiet.is-hover { background: var(--surface-tint); border-color: var(--text-primary); }
+.w30-button:disabled, .w30-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.w30-button.is-sending { cursor: progress; }
+.w30-button svg { width: 18px; height: 18px; fill: currentColor; }
+.w30-button .w30-needle { background: linear-gradient(var(--accent) 50%, var(--button-fg) 50%); height: 16px; width: 6px; }
+.w30-button.is-sending .w30-needle { animation: w30-hunt 1.6s ease-in-out infinite; }
+@keyframes w30-hunt { 0%, 100% { transform: rotate(-34deg); } 50% { transform: rotate(34deg); } }
+@media (prefers-reduced-motion: reduce) { .w30-button.is-sending .w30-needle { animation: none; } }
+.w30-link { display: inline-flex; align-items: center; gap: var(--space-8); font-weight: 600; color: var(--text-primary); text-decoration: none; border-bottom: var(--stroke-mark) solid var(--accent); padding-bottom: 3px; }
+.w30-link:hover, .w30-link.is-hover { color: var(--accent-text); }
+.w30-link svg { width: 16px; height: 16px; fill: currentColor; }
+:where(.w30-button, .w30-link, .w30-input):focus-visible, .is-focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+.w30-field { display: grid; gap: var(--space-8); align-content: start; }
+.w30-field label { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.w30-input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px var(--space-14); font: 400 16px/1.4 var(--font-body); color: var(--text-primary); background: var(--surface-field); border: var(--stroke-mark) solid var(--line-control); border-radius: var(--radius-md); }
+.w30-input::placeholder { color: var(--text-muted); opacity: 1; }
+.w30-input:hover, .w30-input.is-hover { border-color: var(--text-muted); }
+.w30-input:focus, .w30-input.is-focus { border-color: var(--text-primary); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.w30-input[aria-invalid="true"] { border-color: var(--accent); }
+.w30-input:disabled { opacity: .55; }
+textarea.w30-input { min-height: 104px; resize: vertical; }
+.w30-hint { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.w30-error { display: flex; align-items: flex-start; gap: var(--space-8); font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--text-primary); }
+.w30-error .w30-needle { height: 12px; width: 5px; margin-top: 4px; background: var(--accent); }
+
+/* Page structure */
+.w30-wrap { width: min(100% - 48px, var(--container)); margin-inline: auto; }
+.w30-section { padding: clamp(56px, 7vw, 96px) 0; }
+.w30-band { background: var(--surface-band); border-block: var(--stroke-hair) solid var(--line); }
+.w30-two { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.w30-two--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.w30-section .w30-head { margin-bottom: var(--space-34); }
+.w30-lede { margin: var(--space-18) 0 0; font-size: 19px; line-height: 1.55; color: var(--text-muted); max-width: 32em; }
+.w30-prose { margin: var(--space-18) 0 0; max-width: 30em; color: var(--text-muted); }
+.w30-prose + .w30-prose { margin-top: var(--space-14); }
+.w30-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-18) var(--space-28); margin-top: var(--space-34); }
+
+/* Header and footer */
+.w30-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-28); padding: var(--space-28) 0; }
+.w30-header .w30-mk { width: 132px; }
+.w30-nav { display: flex; align-items: center; gap: var(--space-28); font-size: 15px; }
+.w30-nav a { color: var(--text-muted); text-decoration: none; padding: var(--space-10) 0; }
+.w30-nav a:hover, .w30-nav a[aria-current] { color: var(--text-primary); }
+.w30-nav .w30-button { min-height: 44px; padding: 0 var(--space-18); font-size: 15px; color: var(--button-fg); }
+.w30-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-14) var(--space-28); padding: var(--space-40) 0 var(--space-48); font-size: 15px; color: var(--text-muted); }
+.w30-footer .w30-mk { width: 96px; margin-right: auto; }
+.w30-footer a { color: inherit; text-decoration: none; border-bottom: var(--stroke-hair) solid var(--line); }
+.w30-footer a:hover { color: var(--text-primary); }
+.w30-toggle { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-14); border: var(--stroke-hair) solid var(--line-control); border-radius: var(--radius-pill); background: none; color: var(--text-muted); font: inherit; cursor: pointer; }
+.w30-toggle:hover { color: var(--text-primary); border-color: var(--text-primary); }
+.w30-skip { position: absolute; left: 16px; top: -60px; z-index: 9; background: var(--text-primary); color: var(--surface-page); padding: 10px 14px; border-radius: var(--radius-md); }
+.w30-skip:focus { top: 12px; }
+
+/* Hero */
+.w30-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding: var(--space-28) 0 clamp(64px, 8vw, 112px); }
+.w30-hero h1 { margin: var(--space-14) 0 0; font: 700 clamp(48px, 5.6vw, 76px)/.92 var(--font-display); letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+.w30-compass { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-inline: auto; touch-action: pan-y; }
+.w30-compass canvas, .w30-compass .still { position: absolute; left: -14%; top: -14%; width: 128%; height: 128%; max-width: none; display: block; pointer-events: none; }
+.w30-compass canvas, .w30-compass.is-live .still { visibility: hidden; }
+.w30-compass.is-live canvas { visibility: visible; }
+.w30-compass .still.dark, [data-theme="dark"] .w30-compass .still.light { display: none; }
+[data-theme="dark"] .w30-compass .still.dark { display: block; }
+.w30-compass .turn-label { position: absolute; left: 38%; top: 7.37%; transform: translate(-50%, -50%); font: 700 12.5px/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; pointer-events: none; }
+.w30-compass .turn-marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.w30-compass .turn-marks line, .w30-compass .turn-marks path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.w30-compass .turn-marks .tick { stroke: var(--text-muted); }
+.w30-compass .turn-marks circle { fill: var(--accent); }
+
+/* Footings: what a business stands on. Solid stands today; dashed is still to build. */
+.w30-footings { display: block; width: 100%; height: auto; }
+.w30-footings .ground { stroke: var(--text-primary); stroke-width: 1; }
+.w30-footings .hatch { stroke: var(--tick-minor); stroke-width: 1; }
+.w30-footings .beam { fill: var(--text-primary); }
+.w30-footings .pier { fill: var(--surface-page); stroke: var(--text-primary); stroke-width: 1.5; }
+.w30-footings .pier.q { stroke-dasharray: 5 5; fill: none; }
+.w30-footings .node { fill: var(--number-bg); }
+.w30-footings .num { fill: var(--number-fg); font: 700 11px var(--font-mono); text-anchor: middle; }
+.w30-footings .cap { fill: var(--text-muted); font: 700 11px var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+.w30-footings .note { fill: var(--text-muted); font: 10.5px var(--font-mono); }
+.w30-footings .key { stroke: var(--text-primary); stroke-width: 1.5; fill: none; }
+.w30-band .w30-footings .pier { fill: var(--surface-band); }
+.w30-band .w30-footings .pier.q { fill: none; }
+
+/* Ledger used outside a Plate, and with a line of explanation */
+.w30-ledger--open li { padding-inline: 0; grid-template-columns: var(--node) minmax(0, 1fr); align-items: start; padding-block: var(--space-14); font-size: 17px; }
+.w30-ledger--open li:first-child { border-top: var(--stroke-hair) solid var(--line); }
+.w30-ledger--open small { margin-top: 2px; font-size: 15px; line-height: 1.5; }
+.w30-ledger--open .w30-n { margin-top: 2px; }
+
+/* People */
+.w30-people { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-block: var(--stroke-hair) solid var(--line); }
+.w30-people > div { padding: var(--space-22) var(--space-22) var(--space-22) 0; }
+.w30-people > div + div { border-left: var(--stroke-hair) solid var(--line); padding-left: var(--space-22); }
+.w30-people dt { font: 700 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: .005em; }
+.w30-people dd { margin: var(--space-8) 0 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.w30-people dd b { display: block; margin-bottom: 2px; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }

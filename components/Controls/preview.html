@@ -1,0 +1,47 @@
+<!-- @dsCard group="Controls" height=560 subtitle="Buttons, link and fields with every state. Shown static: hover and focus are forced with classes." -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Controls — preview</title>
+<style>
+.wrap { padding: var(--space-34) var(--space-48); display: grid; gap: var(--space-28); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-14); align-items: center; }
+.cap { width: 100%; margin: 0 0 calc(-1 * var(--space-10)); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-22); align-items: start; }
+.dial { padding: var(--space-22) var(--space-28); margin: 0 calc(-1 * var(--space-28)); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <p class="w30-eyebrow cap">Primary, quiet and link · default, hover, focus, sending, disabled</p>
+    <button class="w30-button">Review my website <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+    <button class="w30-button is-hover">Review my website <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+    <button class="w30-button is-focus">Review my website <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+    <button class="w30-button is-sending" aria-busy="true"><span class="w30-needle w30-needle--east" aria-hidden="true"></span> Sending</button>
+    <button class="w30-button" disabled>Review my website <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+  </div>
+  <div class="row">
+    <button class="w30-button w30-button--quiet">Talk to the office</button>
+    <button class="w30-button w30-button--quiet is-hover">Talk to the office</button>
+    <a class="w30-link" href="#">Read a full sample report <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    <a class="w30-link is-hover" href="#">Read a full sample report <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+  </div>
+  <div class="grid">
+    <div class="w30-field"><label for="a">Your website</label><input class="w30-input" id="a" placeholder="yourbusiness.com"></div>
+    <div class="w30-field"><label for="b">Your website</label><input class="w30-input is-focus" id="b" value="sampleheatingandair.example"></div>
+    <div class="w30-field"><label for="c">Email address</label><input class="w30-input" id="c" value="pat@sample" aria-invalid="true" aria-describedby="ce"><span class="w30-error" id="ce"><span class="w30-needle" aria-hidden="true"></span>Check the address: it needs a domain.</span></div>
+    <div class="w30-field"><label for="d">Email address</label><input class="w30-input" id="d" placeholder="you@yourbusiness.com" aria-describedby="dh"><span class="w30-hint" id="dh">Where we’ll follow up with you.</span></div>
+  </div>
+  <div class="w30-dial dial" data-theme="dark">
+    <div class="row">
+      <button class="w30-button">Review my website <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+      <button class="w30-button w30-button--quiet">Talk to the office</button>
+      <a class="w30-link" href="#">Read a full sample report <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+      <div class="w30-field" style="flex:1;min-width:200px"><input class="w30-input is-focus" aria-label="Your website" value="sampleheatingandair.example"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

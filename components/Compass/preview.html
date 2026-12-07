@@ -1,0 +1,72 @@
+<!-- @dsCard group="3D and depth" height=520 subtitle="Live three.js scene behind its still. Move the pointer, click it, switch the theme." -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compass — preview</title>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--surface-page); color: var(--text-primary); font-family: var(--font-body); overflow: hidden; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-28); align-items: center; padding: var(--space-40) var(--space-48); }
+  /* From the site: the still first; the live canvas takes over once it has drawn. Both overhang the box by 14% a side. */
+  .compass3d { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1; margin-inline: auto; touch-action: pan-y; }
+  .compass3d canvas, .compass3d .still { position: absolute; left: -14%; top: -14%; width: 128%; height: 128%; max-width: none; display: block; pointer-events: none; }
+  .compass3d canvas, .compass3d.is-live .still { visibility: hidden; }
+  .compass3d.is-live canvas { visibility: visible; }
+  .compass3d .still.dark, :root[data-theme="dark"] .compass3d .still.light { display: none; }
+  :root[data-theme="dark"] .compass3d .still.dark { display: block; }
+  .turn-label { position: absolute; left: 38%; top: 7.37%; transform: translate(-50%, -50%); font: 700 .78rem/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; pointer-events: none; }
+  .turn-marks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .turn-marks line, .turn-marks path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .turn-marks .tick { stroke: var(--text-muted); }
+  .turn-marks circle { fill: var(--accent); }
+  .side { position: relative; z-index: 1; }
+  .kicker { margin: 0; font: 700 13px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+  .state { margin: var(--space-8) 0 var(--space-22); font: 13px/1.5 var(--font-mono); color: var(--text-primary); }
+  .side p { margin: 0 0 var(--space-10); font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+  .replay { display: inline-flex; align-items: center; min-height: 44px; gap: .55em; border: 0; border-radius: var(--radius-md); background: var(--button-bg); color: var(--button-fg); font: 650 15px/1 var(--font-body); padding: 0 1.2em; cursor: pointer; margin-top: var(--space-8); }
+  .replay:hover { background: var(--button-bg-hover); }
+  .replay:disabled { opacity: .7; cursor: default; }
+  .replay:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="compass3d" id="host" role="img" aria-label="A compass turned 30 degrees west, with those 30 degrees marked in red. Its needle rests on north.">
+    <img class="still light" src="./runtime/compass-light.webp" alt="" width="1600" height="1600">
+    <img class="still dark" src="./runtime/compass-dark.webp" alt="" width="1600" height="1600">
+    <canvas></canvas>
+    <svg class="turn-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="arc" d="M50.00 10.68L48.48 10.70L46.97 10.76L45.45 10.86L43.94 11.00L42.44 11.18L40.94 11.40L39.45 11.66L37.98 11.95L36.51 12.29L35.06 12.67L33.62 13.08L32.19 13.54L30.79 14.03L29.40 14.56"></path><line class="tick" x1="50" y1="11.70" x2="50" y2="8.86"></line><circle r="0.55" cx="29.40" cy="14.56"></circle></svg>
+    <span class="turn-label" aria-hidden="true">30° W</span>
+  </div>
+  <div class="side">
+    <p class="kicker">Showing</p>
+    <p class="state" id="state">Still image</p>
+    <p>Move the pointer across the card to lean the needle. Click the compass to flick it. Switch the theme to relight it.</p>
+    <button class="replay" id="replay" type="button" disabled>Replay entrance</button>
+  </div>
+</div>
+<script>
+(function () {
+  var host = document.getElementById('host');
+  var stateEl = document.getElementById('state');
+  var replay = document.getElementById('replay');
+  function say(s) { stateEl.textContent = s; host.dataset.compass = s; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return say('Still image: reduced motion is on');
+  try { if (!document.createElement('canvas').getContext('webgl2')) return say('Still image: no WebGL2'); } catch (e) { return say('Still image: no WebGL2'); }
+  say('Still image: loading the 3D scene');
+  var base = new URL('./runtime/', location.href).href;
+  import(base + 'compass.min.js').then(function (m) {
+    return m.mountCompass(host, { assets: base, entrance: 'still', checks: false });
+  }).then(function (compass) {
+    host.classList.add('is-live');
+    say('Live 3D');
+    setTimeout(compass.enter, 400);
+    replay.disabled = false;
+    replay.addEventListener('click', function () { compass.enter(); });
+    setTimeout(function () { say('Live 3D: ' + Math.round(compass.fps()) + ' fps, detail ' + compass.quality()); }, 5000);
+  }).catch(function (err) { say('Still image: the 3D scene failed (' + ((err && err.message) || err) + ')'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>30West</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface-page); color: var(--text-primary); font-family: var(--font-body); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .slab { fill: var(--text-primary); }
+  .gray { fill: var(--line); }
+  .needle { fill: var(--accent); }
+  .blk { rx: var(--radius-md); }
+  .arc { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
+  .arc.hot { stroke: var(--accent); }
+  .tick { stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
+  .dot { fill: var(--accent); }
+  .words { position: absolute; left: var(--space-40); bottom: var(--space-34); max-width: 440px; }
+  .name { margin: 0; font: 700 120px/.9 var(--font-display); letter-spacing: .005em; color: var(--text-primary); }
+  .tag { margin: var(--space-10) 0 0 3px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      text-primary slab 240x316 bled off top and right (the black of the dial and form band) · line block 112x112 (the warm gray band) · accent 56x56 once (the needle) — about 30% of 960x288
+  arrangement one tall slab with satellites, bottoms on one line space-28 above the edge, gutters space-28 and space-34
+  pattern     literal motif, from "a compass turned 30 degrees west": four hairline arcs, each from straight up round 30 degrees west, a tick at north on the outer arc, the outer arc and its dot in accent, as the turn-marks draw it on the site
+  scales      sides space-56 multiples (56, 112, 224) and space-28; arc radii 56, 112, 168, 224 (space-56 steps); stroke 1.5 as turn-marks; corners radius-md
+-->
+<rect class="gray blk" x="16" y="148" width="112" height="112" rx="4"/>
+<rect class="needle blk" x="192" y="204" width="56" height="56" rx="4"/>
+<rect class="slab blk" x="276" y="-56" width="240" height="316" rx="4"/>
+<path class="arc" d="M160 204 A56 56 0 0 0 132 211.5"/>
+<path class="arc" d="M160 148 A112 112 0 0 0 104 163"/>
+<path class="arc" d="M160 92 A168 168 0 0 0 76 114.5"/>
+<path class="arc hot" d="M160 36 A224 224 0 0 0 48 66"/>
+<line class="tick" x1="160" y1="28" x2="160" y2="44"/>
+<circle class="dot" cx="48" cy="66" r="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">30West</h1>
+<p class="tag">Which way is your website pulling?</p>
+</div>
+</div>
+</body>
+</html>
