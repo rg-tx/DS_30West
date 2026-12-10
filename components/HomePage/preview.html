@@ -1,150 +1,203 @@
-<!-- @dsCard group="Pages" page height=4000 width=1280 subtitle="The landing page, built only from system components. Copy is written in the house voice for Travis to review." -->
 <!doctype html>
-<html lang="en">
+<!-- @dsCard group="Pages" page height=2800 width=1280 subtitle="The 30West office homepage." -->
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<title>HomePage — preview</title>
-<style>
-main { overflow-x: clip; }
-.w30-ledger li:last-child { border-bottom: 0; }
-.w30-ledger--open { margin-top: var(--space-22); }
-.w30-ledger--open li:last-child { border-bottom: 1px solid var(--line); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="30West is a Fort Worth consulting team helping owners improve how their business runs and explore new sources of income.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>30West · Business consulting in Fort Worth, Texas</title>
+  <link rel="icon" href="../../assets/Logos/favicon.svg">
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../../components/bundle.css">
+  <link rel="stylesheet" href="../../examples/homepage/homepage.css">
+  <script defer src="../../assets/Lucide/lucide-homepage.js"></script>
+  <script defer src="../../components/bundle.js"></script>
+  <script defer src="../../examples/homepage/homepage.js"></script>
 </head>
-<body>
-<a class="w30-skip" href="#talk">Skip to start the conversation</a>
-<header class="w30-wrap w30-header"><a href="#" aria-label="30West home"><svg class="w30-mk" viewBox="-1.00 -79.32 283.44 87.44" role="img" aria-label="30West"><path class="k" d="M 12.10 -41.20 Q 16.70 -41.20 18.45 -42.30 Q 20.20 -43.40 20.20 -47.40 L 20.20 -56.60 Q 20.20 -58.80 18.85 -60.20 Q 17.50 -61.60 15.20 -61.60 Q 12.50 -61.60 11.35 -59.90 Q 10.20 -58.20 10.20 -56.60 L 10.20 -50.80 L 0.00 -50.80 L 0.00 -56.70 Q 0.00 -59.80 1.20 -62.60 Q 2.40 -65.40 4.50 -67.40 Q 6.60 -69.40 9.40 -70.60 Q 12.20 -71.80 15.40 -71.80 Q 19.60 -71.80 22.35 -70.15 Q 25.10 -68.50 26.50 -66.80 Q 27.50 -65.60 28.25 -64.40 Q 29.00 -63.20 29.50 -61.50 Q 30.40 -58.20 30.40 -51.70 Q 30.40 -48.00 30.25 -45.70 Q 30.10 -43.40 29.50 -41.90 Q 28.80 -40.30 27.55 -39.20 Q 26.30 -38.10 24.10 -36.80 Q 26.50 -35.30 27.75 -34.00 Q 29.00 -32.70 29.60 -31.00 Q 30.20 -29.20 30.30 -26.75 Q 30.40 -24.30 30.40 -20.50 Q 30.40 -17.00 30.25 -14.70 Q 30.10 -12.40 29.80 -10.90 Q 29.50 -9.30 29.00 -8.20 Q 28.50 -7.10 27.70 -5.90 Q 25.80 -3.10 22.85 -1.25 Q 19.90 0.60 15.10 0.60 Q 12.70 0.60 10.00 -0.20 Q 7.30 -1.00 5.10 -2.80 Q 2.90 -4.60 1.45 -7.50 Q 0.00 -10.40 0.00 -14.60 L 0.00 -20.40 L 10.20 -20.40 L 10.20 -15.10 Q 10.20 -12.70 11.55 -11.15 Q 12.90 -9.60 15.20 -9.60 Q 17.50 -9.60 18.85 -11.15 Q 20.20 -12.70 20.20 -15.30 L 20.20 -25.50 Q 20.20 -29.70 18.60 -31.00 Q 17.70 -31.80 16.15 -32.00 Q 14.60 -32.20 12.10 -32.20 Z M 37.20 -56.50 Q 37.20 -60.10 38.45 -62.90 Q 39.70 -65.70 41.80 -67.70 Q 43.90 -69.70 46.65 -70.75 Q 49.40 -71.80 52.40 -71.80 Q 55.40 -71.80 58.15 -70.75 Q 60.90 -69.70 63.00 -67.70 Q 65.10 -65.70 66.35 -62.90 Q 67.60 -60.10 67.60 -56.50 L 67.60 -14.70 Q 67.60 -11.10 66.35 -8.30 Q 65.10 -5.50 63.00 -3.50 Q 60.90 -1.50 58.15 -0.45 Q 55.40 0.60 52.40 0.60 Q 49.40 0.60 46.65 -0.45 Q 43.90 -1.50 41.80 -3.50 Q 39.70 -5.50 38.45 -8.30 Q 37.20 -11.10 37.20 -14.70 Z M 47.40 -14.70 Q 47.40 -12.50 48.80 -11.05 Q 50.20 -9.60 52.40 -9.60 Q 54.60 -9.60 56.00 -11.05 Q 57.40 -12.50 57.40 -14.70 L 57.40 -56.50 Q 57.40 -58.70 56.00 -60.15 Q 54.60 -61.60 52.40 -61.60 Q 50.20 -61.60 48.80 -60.15 Q 47.40 -58.70 47.40 -56.50 Z M 166.84 -71.20 L 156.24 0.00 L 146.64 0.00 L 138.84 -46.20 L 138.64 -46.20 L 130.94 0.00 L 121.34 0.00 L 110.74 -71.20 L 121.54 -71.20 L 126.64 -26.00 L 126.84 -26.00 L 134.84 -71.20 L 142.64 -71.20 L 150.94 -24.90 L 151.14 -24.90 L 156.04 -71.20 Z M 173.24 0.00 L 173.24 -71.20 L 203.64 -71.20 L 203.64 -61.60 L 183.44 -61.60 L 183.44 -40.70 L 201.04 -40.70 L 201.04 -31.10 L 183.44 -31.10 L 183.44 -10.20 L 203.64 -10.20 L 203.64 0.00 Z M 244.04 -50.70 L 233.84 -50.70 L 233.84 -53.00 Q 233.84 -56.50 232.19 -59.05 Q 230.54 -61.60 226.64 -61.60 Q 224.54 -61.60 223.24 -60.80 Q 221.94 -60.00 221.14 -58.80 Q 220.34 -57.50 220.04 -55.85 Q 219.74 -54.20 219.74 -52.40 Q 219.74 -50.30 219.89 -48.90 Q 220.04 -47.50 220.64 -46.40 Q 221.24 -45.30 222.39 -44.50 Q 223.54 -43.70 225.54 -42.90 L 233.34 -39.80 Q 236.74 -38.50 238.84 -36.75 Q 240.94 -35.00 242.14 -32.70 Q 243.24 -30.30 243.64 -27.25 Q 244.04 -24.20 244.04 -20.30 Q 244.04 -15.80 243.14 -11.95 Q 242.24 -8.10 240.24 -5.40 Q 238.14 -2.60 234.74 -1.00 Q 231.34 0.60 226.44 0.60 Q 222.74 0.60 219.54 -0.70 Q 216.34 -2.00 214.04 -4.30 Q 211.74 -6.60 210.39 -9.65 Q 209.04 -12.70 209.04 -16.30 L 209.04 -20.10 L 219.24 -20.10 L 219.24 -16.90 Q 219.24 -14.10 220.89 -11.85 Q 222.54 -9.60 226.44 -9.60 Q 229.04 -9.60 230.49 -10.35 Q 231.94 -11.10 232.74 -12.50 Q 233.54 -13.90 233.69 -15.85 Q 233.84 -17.80 233.84 -20.20 Q 233.84 -23.00 233.64 -24.80 Q 233.44 -26.60 232.84 -27.70 Q 232.14 -28.80 230.99 -29.50 Q 229.84 -30.20 227.94 -31.00 L 220.64 -34.00 Q 214.04 -36.70 211.79 -41.15 Q 209.54 -45.60 209.54 -52.30 Q 209.54 -56.30 210.64 -59.90 Q 211.74 -63.50 213.94 -66.10 Q 216.04 -68.70 219.29 -70.25 Q 222.54 -71.80 227.04 -71.80 Q 230.84 -71.80 233.99 -70.40 Q 237.14 -69.00 239.44 -66.70 Q 244.04 -61.90 244.04 -55.70 Z M 259.44 0.00 L 259.44 -61.60 L 247.64 -61.60 L 247.64 -71.20 L 281.44 -71.20 L 281.44 -61.60 L 269.64 -61.60 L 269.64 0.00 Z"/><path class="a" d="M69.81 -78.32L99.49 -38.50L96.81 -36.95A2.7 2.7 0 0 0 92.13 -34.25L89.45 -32.70Z"/><path class="k" d="M119.13 7.12L89.45 -32.70L92.13 -34.25A2.7 2.7 0 0 0 96.81 -36.95L99.49 -38.50Z"/></svg></a><nav class="w30-nav" aria-label="Main"><a href="#do">What we do</a><a href="#how">How we work</a><a href="#who">Who we are</a><a class="w30-button" href="#talk" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span></a></nav></header>
-<main>
-<section class="w30-wrap w30-hero">
-  <div>
-    <p class="w30-eyebrow">30West · Fort Worth</p>
-    <h1>What does your business earn on a day nobody walks in?</h1>
-    <p class="w30-lede">Most businesses stand on one thing: the next sale. We help owners get more out of what they have already built, so the business stands on more than that.</p>
-    <div class="w30-actions"><a class="w30-button" href="#talk" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a><a class="w30-link" href="#review" aria-label="Or start with a free website review"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>O</b></span><span class="c" style="--i:1"><b>r</b></span></span><span class="w"><span class="c" style="--i:2"><b>s</b></span><span class="c" style="--i:3"><b>t</b></span><span class="c" style="--i:4"><b>a</b></span><span class="c" style="--i:5"><b>r</b></span><span class="c" style="--i:6"><b>t</b></span></span><span class="w"><span class="c" style="--i:7"><b>w</b></span><span class="c" style="--i:8"><b>i</b></span><span class="c" style="--i:9"><b>t</b></span><span class="c" style="--i:10"><b>h</b></span></span><span class="w"><span class="c" style="--i:11"><b>a</b></span></span><span class="w"><span class="c" style="--i:12"><b>f</b></span><span class="c" style="--i:13"><b>r</b></span><span class="c" style="--i:14"><b>e</b></span><span class="c" style="--i:15"><b>e</b></span></span><span class="w"><span class="c" style="--i:16"><b>w</b></span><span class="c" style="--i:17"><b>e</b></span><span class="c" style="--i:18"><b>b</b></span><span class="c" style="--i:19"><b>s</b></span><span class="c" style="--i:20"><b>i</b></span><span class="c" style="--i:21"><b>t</b></span><span class="c" style="--i:22"><b>e</b></span></span><span class="w"><span class="c" style="--i:23"><b>r</b></span><span class="c" style="--i:24"><b>e</b></span><span class="c" style="--i:25"><b>v</b></span><span class="c" style="--i:26"><b>i</b></span><span class="c" style="--i:27"><b>e</b></span><span class="c" style="--i:28"><b>w</b></span></span></span></a></div>
-  </div>
-  <div class="w30-compass" id="compass" role="img" aria-label="A compass turned 30 degrees west, with those 30 degrees marked in red. Its needle rests on north.">
-    <img class="still light" src="../Compass/runtime/compass-light.webp" alt="" width="1600" height="1600">
-    <img class="still dark" src="../Compass/runtime/compass-dark.webp" alt="" width="1600" height="1600">
-    <canvas></canvas>
+<body id="top">
+<a class="w30-skip" href="#main">Skip to main content</a>
+<header class="w30-wrap w30-header">
+  <a href="#top" aria-label="30West home"><img class="w30-mk" alt="" src="../../assets/Logos/30west-wordmark.svg"></a>
+  <nav class="w30-nav" aria-label="Main">
+    <a href="#work">What we do</a>
+    <a href="#how">How we work</a>
+    <a href="#office">Who we are</a>
+    <details class="w30-mobile-nav">
+      <summary>Menu</summary>
+      <div class="w30-mobile-links">
+        <a href="#work">What we do</a>
+        <a href="#how">How we work</a>
+        <a href="#pressure">Financial decisions</a>
+        <a href="#office">Who we are</a>
+      </div>
+    </details>
+    <a class="contact-link w30-link" href="#talk">Contact us</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="w30-wrap w30-hero">
+    <div class="hero-copy">
+      <p class="w30-eyebrow">Business consulting &nbsp; / &nbsp; Fort Worth, Texas</p>
+      <h1>Grow beyond <span class="hook-line">the next sale.</span></h1>
+      <p class="w30-lede">We help owners of established businesses improve how their teams work and find new ways to earn from what they’ve already built.</p>
+      <div class="w30-actions">
+        <a class="w30-button" href="#talk">Contact us <span data-lucide="arrow-right" aria-hidden="true"></span></a>
+        <a class="w30-link" href="#how">How we work</a>
+      </div>
+    </div>
+    <div class="w30-compass" id="compass" data-compass-runtime="../../components/Compass/runtime/" role="img" aria-label="A compass turned 30 degrees west, with those 30 degrees marked in red. Its needle rests on north.">
+    <img class="still light" src="../../components/Compass/runtime/compass-light.webp" alt="" width="1600" height="1600">
     <svg class="turn-marks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="arc" d="M50.00 10.68L48.48 10.70L46.97 10.76L45.45 10.86L43.94 11.00L42.44 11.18L40.94 11.40L39.45 11.66L37.98 11.95L36.51 12.29L35.06 12.67L33.62 13.08L32.19 13.54L30.79 14.03L29.40 14.56"></path><line class="tick" x1="50" y1="11.70" x2="50" y2="8.86"></line><circle r="0.55" cx="29.40" cy="14.56"></circle></svg>
     <span class="turn-label" aria-hidden="true">30° W</span>
   </div>
-</section>
-<section class="w30-band w30-section"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">01</span><p class="w30-eyebrow">The problem</p></div></div>
-  <div class="w30-two w30-two--even">
-    <div><h2 class="w30-display">One footing is a lot to stand on.</h2>
-      <p class="w30-prose">When every dollar depends on a customer walking through the door, a slow month threatens the whole business. Most owners know it. Few have had the time, the people or the capital to change it.</p>
-      <p class="w30-prose">That is the work we do: more footings under a business that already stands.</p></div>
-    <div><svg class="w30-footings" viewBox="0 0 600 236" role="img" aria-label="Two drawings of a business as a beam. Today it rests on one footing, sales. The aim is four footings: sales, costs that come back, cash that works harder, and things the business owns. The last three are dashed because they are still to build.">
-  <text class="cap" x="30" y="40">Today</text>
-  <text class="cap" x="320" y="40">The aim</text>
-  <text class="note" x="60" y="76">Your business</text>
-  <text class="note" x="330" y="76">Your business</text>
-  <rect class="beam" x="60" y="84" width="160" height="16"/>
-  <rect class="pier" x="125" y="100" width="30" height="68"/><rect class="pier" x="117" y="168" width="46" height="8"/><rect class="node" x="130" y="124" width="20" height="20" rx="3"/><text class="num" x="140" y="138">1</text>
-  <path class="hatch" d="M38 176l-6 8M48 176l-6 8M58 176l-6 8M68 176l-6 8M78 176l-6 8M88 176l-6 8M98 176l-6 8M108 176l-6 8M118 176l-6 8M128 176l-6 8M138 176l-6 8M148 176l-6 8M158 176l-6 8M168 176l-6 8M178 176l-6 8M188 176l-6 8M198 176l-6 8M208 176l-6 8M218 176l-6 8M228 176l-6 8M238 176l-6 8M248 176l-6 8"/><path class="ground" d="M30 176H250"/>
-  <rect class="beam" x="330" y="84" width="240" height="16"/>
-  <rect class="pier" x="345" y="100" width="30" height="68"/><rect class="pier" x="337" y="168" width="46" height="8"/><rect class="node" x="350" y="124" width="20" height="20" rx="3"/><text class="num" x="360" y="138">1</text><rect class="pier q" x="405" y="100" width="30" height="68"/><rect class="pier q" x="397" y="168" width="46" height="8"/><rect class="node" x="410" y="124" width="20" height="20" rx="3"/><text class="num" x="420" y="138">2</text><rect class="pier q" x="465" y="100" width="30" height="68"/><rect class="pier q" x="457" y="168" width="46" height="8"/><rect class="node" x="470" y="124" width="20" height="20" rx="3"/><text class="num" x="480" y="138">3</text><rect class="pier q" x="525" y="100" width="30" height="68"/><rect class="pier q" x="517" y="168" width="46" height="8"/><rect class="node" x="530" y="124" width="20" height="20" rx="3"/><text class="num" x="540" y="138">4</text>
-  <path class="hatch" d="M328 176l-6 8M338 176l-6 8M348 176l-6 8M358 176l-6 8M368 176l-6 8M378 176l-6 8M388 176l-6 8M398 176l-6 8M408 176l-6 8M418 176l-6 8M428 176l-6 8M438 176l-6 8M448 176l-6 8M458 176l-6 8M468 176l-6 8M478 176l-6 8M488 176l-6 8M498 176l-6 8M508 176l-6 8M518 176l-6 8M528 176l-6 8M538 176l-6 8M548 176l-6 8M558 176l-6 8M568 176l-6 8M578 176l-6 8"/><path class="ground" d="M320 176H580"/>
-  <rect class="key" x="30" y="212" width="14" height="14"/><text class="note" x="54" y="223">Standing today.</text>
-  <rect class="key" x="190" y="212" width="14" height="14" stroke-dasharray="4 4"/><text class="note" x="214" y="223">Still to build.</text>
-</svg><ol class="w30-ledger w30-ledger--open"><li><span class="w30-n">1</span><span>Sales<small>Customers walking through the door. Every business starts here.</small></span></li><li><span class="w30-n">2</span><span>Costs that come back<small>Recurring expenses reduced or offset.</small></span></li><li><span class="w30-n">3</span><span>Cash that works harder<small>The timing and order of money already moving through the business.</small></span></li><li><span class="w30-n">4</span><span>Things the business owns<small>Property, equipment, or another business with its own operator.</small></span></li></ol></div>
-  </div>
-</div></section>
-<section class="w30-section" id="do"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">02</span><p class="w30-eyebrow">What we do</p></div></div>
-  <h2 class="w30-display" style="max-width:14em;margin-bottom:var(--space-40)">We line up the right people, capital and model. In that order.</h2>
-  <ol class="w30-register">
-    <li><div class="w30-scale"></div><span class="w30-mono">01</span><h3>The right people</h3><p>A plan is only as good as whoever runs it. We start with the operator: what you carry, what you would hand off, and who could take it.</p></li>
-    <li><div class="w30-scale"></div><span class="w30-mono">02</span><h3>The right capital</h3><p>A loan, a partner, an acquisition, or better use of the cash already moving through the business. We help you find the structure that fits, and we say so when none does.</p></li>
-    <li><div class="w30-scale"></div><span class="w30-mono">03</span><h3>The right model</h3><p>How the business makes money today, and what else it could stand on so that a slow month is only a slow month.</p></li>
-  </ol>
-</div></section>
-<section class="w30-band w30-section" id="how"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">03</span><p class="w30-eyebrow">How we work</p></div></div>
-  <div class="w30-two w30-two--even">
-    <div><h2 class="w30-display">We find the constraint before we talk about money.</h2>
-      <p class="w30-prose">Picture a busy service company: two technicians, no dispatch system, an owner working every hour there is. It looks like it needs funding. But money would only hire a third technician, and someone still has to schedule the work.</p>
-      <p class="w30-prose">So we start with the person running the business and the thing that would break first. What follows depends on what we find.</p></div>
-    <div><svg class="w30-course" viewBox="0 0 600 264" role="img" aria-label="A course of five numbered steps from today toward where you want the business to be. The first three legs are solid: what we always do. The last two are dashed: they depend on what we find.">
-  <defs><pattern id="gratp" width="40" height="40" patternUnits="userSpaceOnUse"><path class="grat" d="M20 17v6M17 20h6" fill="none"/></pattern></defs>
-  <rect width="600" height="264" fill="url(#gratp)"/>
-  <path class="bearing" d="M52 214L540 38"/>
-  <path class="leg" d="M52 214 L120 178 L204 170 L268 120"/>
-  <path class="leg q" d="M268 120 L372 104 L462 58"/>
-  <circle class="origin" cx="52" cy="214" r="6"/>
-  <rect class="node" x="110" y="168" width="20" height="20" rx="3"/><text class="num" x="120" y="182">1</text><rect class="node" x="194" y="160" width="20" height="20" rx="3"/><text class="num" x="204" y="174">2</text><rect class="node" x="258" y="110" width="20" height="20" rx="3"/><text class="num" x="268" y="124">3</text><rect class="node" x="362" y="94" width="20" height="20" rx="3"/><text class="num" x="372" y="108">4</text><rect class="node" x="452" y="48" width="20" height="20" rx="3"/><text class="num" x="462" y="62">5</text>
-  <g transform="translate(540 38) rotate(70)"><path class="goal-n" d="M0 -14L3.6 0H-3.6Z"/><path class="goal-s" d="M0 14L3.6 0H-3.6Z"/></g>
-  <text class="cap" x="52" y="240" text-anchor="middle">Today</text>
-  <text class="cap" x="552" y="16" text-anchor="end">Where you’re headed</text>
-  <path class="key" d="M388 220h30"/><text class="note" x="428" y="223.5">What we always do.</text>
-  <path class="key" d="M388 240h30" stroke-dasharray="5 5"/><text class="note" x="428" y="243.5">Depends on what we find.</text>
-</svg><ol class="w30-ledger w30-ledger--open"><li><span class="w30-n">1</span><span>A conversation<small>You tell us what the business is and where you want it to go.</small></span></li><li><span class="w30-n">2</span><span>The operator<small>Who runs it today, what only you can do, and what you would hand off.</small></span></li><li><span class="w30-n">3</span><span>The constraint<small>The thing that would break first if the business grew.</small></span></li><li><span class="w30-n">4</span><span>The structure<small>Operational help, a loan, a partner, or a mix. Sometimes the answer is not yet.</small></span></li><li><span class="w30-n">5</span><span>Follow-through<small>We stay with the plan after the paperwork.</small></span></li></ol></div>
-  </div>
-</div></section>
-<section class="w30-section"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">04</span><p class="w30-eyebrow">Who we work with</p></div></div>
-  <div class="w30-two">
-    <h2 class="w30-display">Owners and operators first.</h2>
-    <dl class="w30-readout" style="grid-auto-flow:row">
-      <div style="border-left:0;padding-left:0"><dt>Owners</dt><dd class="w30-display--xs" style="font-size:26px">You built something that works<small>A small or midsize business, and you want more from it than the next sale.</small></dd></div>
-      <div style="border-left:0;padding-left:0;border-top:1px solid var(--line)"><dt>Operators</dt><dd style="font-size:26px">You can run a business<small>And you are looking for the right one, or the people and capital to grow the one you have.</small></dd></div>
-      <div style="border-left:0;padding-left:0;border-top:1px solid var(--line)"><dt>Families, churches and nonprofits</dt><dd style="font-size:26px">You share a goal<small>And need a way to organize people and money around it.</small></dd></div>
-    </dl>
-  </div>
-</div></section>
-<section class="w30-band w30-section" id="review"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">05</span><p class="w30-eyebrow">A smaller first step</p></div></div>
-  <div class="w30-two w30-two--even">
-    <div><h2 class="w30-display">Not ready to talk? Start with your website.</h2>
-      <p class="w30-prose">Tell us what you want the business to do this year. We read your site the way a new customer would and email you five changes pointed at that goal, each rated by effort. It is free, and it is a fair sample of how we think.</p>
-      <div class="w30-actions"><a class="w30-button w30-button--quiet" href="#" aria-label="Review my website"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>v</b></span><span class="c" style="--i:3"><b>i</b></span><span class="c" style="--i:4"><b>e</b></span><span class="c" style="--i:5"><b>w</b></span></span><span class="w"><span class="c" style="--i:6"><b>m</b></span><span class="c" style="--i:7"><b>y</b></span></span><span class="w"><span class="c" style="--i:8"><b>w</b></span><span class="c" style="--i:9"><b>e</b></span><span class="c" style="--i:10"><b>b</b></span><span class="c" style="--i:11"><b>s</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>t</b></span><span class="c" style="--i:14"><b>e</b></span></span></span></a><a class="w30-link" href="#" aria-label="Read a sample report"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>a</b></span><span class="c" style="--i:3"><b>d</b></span></span><span class="w"><span class="c" style="--i:4"><b>a</b></span></span><span class="w"><span class="c" style="--i:5"><b>s</b></span><span class="c" style="--i:6"><b>a</b></span><span class="c" style="--i:7"><b>m</b></span><span class="c" style="--i:8"><b>p</b></span><span class="c" style="--i:9"><b>l</b></span><span class="c" style="--i:10"><b>e</b></span></span><span class="w"><span class="c" style="--i:11"><b>r</b></span><span class="c" style="--i:12"><b>e</b></span><span class="c" style="--i:13"><b>p</b></span><span class="c" style="--i:14"><b>o</b></span><span class="c" style="--i:15"><b>r</b></span><span class="c" style="--i:16"><b>t</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a></div></div>
-    <figure class="w30-plate" style="margin:0" aria-label="Sample website review"><ol class="w30-ledger"><li><span class="w30-n">1</span><span>Put the estimate request on the first screen<small>Website</small></span><span class="w30-gauge"><span class="w30-gauge-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Small change</span></li><li><span class="w30-n">2</span><span>Make the phone number tappable<small>Website</small></span><span class="w30-gauge"><span class="w30-gauge-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Small change</span></li><li><span class="w30-n">3</span><span>Name the towns you serve near the top<small>Website</small></span><span class="w30-gauge"><span class="w30-gauge-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Small change</span></li><li><span class="w30-n">4</span><span>Let homeowners outside your area find out early<small>Business goal</small></span><span class="w30-gauge"><span class="w30-gauge-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Moderate change</span></li><li><span class="w30-n">5</span><span>Explore an after-hours reply to estimate requests<small>Automation</small></span><span class="w30-gauge"><span class="w30-gauge-bars" aria-hidden="true"><i class="q"></i><i class="q"></i><i class="q"></i></span>Discovery first</span></li></ol><dl class="w30-titleblock">
-  <div><dt>Prepared for</dt><dd class="big">Sample Heating &amp; Air</dd></div>
-  <div><dt>Issued</dt><dd>Sample</dd></div>
-  <div><dt>Sheet</dt><dd>1 of 6</dd></div>
-  <div class="mark"><svg class="w30-mk" viewBox="-1.00 -79.32 283.44 87.44" role="img" aria-label="30West"><path class="k" d="M 12.10 -41.20 Q 16.70 -41.20 18.45 -42.30 Q 20.20 -43.40 20.20 -47.40 L 20.20 -56.60 Q 20.20 -58.80 18.85 -60.20 Q 17.50 -61.60 15.20 -61.60 Q 12.50 -61.60 11.35 -59.90 Q 10.20 -58.20 10.20 -56.60 L 10.20 -50.80 L 0.00 -50.80 L 0.00 -56.70 Q 0.00 -59.80 1.20 -62.60 Q 2.40 -65.40 4.50 -67.40 Q 6.60 -69.40 9.40 -70.60 Q 12.20 -71.80 15.40 -71.80 Q 19.60 -71.80 22.35 -70.15 Q 25.10 -68.50 26.50 -66.80 Q 27.50 -65.60 28.25 -64.40 Q 29.00 -63.20 29.50 -61.50 Q 30.40 -58.20 30.40 -51.70 Q 30.40 -48.00 30.25 -45.70 Q 30.10 -43.40 29.50 -41.90 Q 28.80 -40.30 27.55 -39.20 Q 26.30 -38.10 24.10 -36.80 Q 26.50 -35.30 27.75 -34.00 Q 29.00 -32.70 29.60 -31.00 Q 30.20 -29.20 30.30 -26.75 Q 30.40 -24.30 30.40 -20.50 Q 30.40 -17.00 30.25 -14.70 Q 30.10 -12.40 29.80 -10.90 Q 29.50 -9.30 29.00 -8.20 Q 28.50 -7.10 27.70 -5.90 Q 25.80 -3.10 22.85 -1.25 Q 19.90 0.60 15.10 0.60 Q 12.70 0.60 10.00 -0.20 Q 7.30 -1.00 5.10 -2.80 Q 2.90 -4.60 1.45 -7.50 Q 0.00 -10.40 0.00 -14.60 L 0.00 -20.40 L 10.20 -20.40 L 10.20 -15.10 Q 10.20 -12.70 11.55 -11.15 Q 12.90 -9.60 15.20 -9.60 Q 17.50 -9.60 18.85 -11.15 Q 20.20 -12.70 20.20 -15.30 L 20.20 -25.50 Q 20.20 -29.70 18.60 -31.00 Q 17.70 -31.80 16.15 -32.00 Q 14.60 -32.20 12.10 -32.20 Z M 37.20 -56.50 Q 37.20 -60.10 38.45 -62.90 Q 39.70 -65.70 41.80 -67.70 Q 43.90 -69.70 46.65 -70.75 Q 49.40 -71.80 52.40 -71.80 Q 55.40 -71.80 58.15 -70.75 Q 60.90 -69.70 63.00 -67.70 Q 65.10 -65.70 66.35 -62.90 Q 67.60 -60.10 67.60 -56.50 L 67.60 -14.70 Q 67.60 -11.10 66.35 -8.30 Q 65.10 -5.50 63.00 -3.50 Q 60.90 -1.50 58.15 -0.45 Q 55.40 0.60 52.40 0.60 Q 49.40 0.60 46.65 -0.45 Q 43.90 -1.50 41.80 -3.50 Q 39.70 -5.50 38.45 -8.30 Q 37.20 -11.10 37.20 -14.70 Z M 47.40 -14.70 Q 47.40 -12.50 48.80 -11.05 Q 50.20 -9.60 52.40 -9.60 Q 54.60 -9.60 56.00 -11.05 Q 57.40 -12.50 57.40 -14.70 L 57.40 -56.50 Q 57.40 -58.70 56.00 -60.15 Q 54.60 -61.60 52.40 -61.60 Q 50.20 -61.60 48.80 -60.15 Q 47.40 -58.70 47.40 -56.50 Z M 166.84 -71.20 L 156.24 0.00 L 146.64 0.00 L 138.84 -46.20 L 138.64 -46.20 L 130.94 0.00 L 121.34 0.00 L 110.74 -71.20 L 121.54 -71.20 L 126.64 -26.00 L 126.84 -26.00 L 134.84 -71.20 L 142.64 -71.20 L 150.94 -24.90 L 151.14 -24.90 L 156.04 -71.20 Z M 173.24 0.00 L 173.24 -71.20 L 203.64 -71.20 L 203.64 -61.60 L 183.44 -61.60 L 183.44 -40.70 L 201.04 -40.70 L 201.04 -31.10 L 183.44 -31.10 L 183.44 -10.20 L 203.64 -10.20 L 203.64 0.00 Z M 244.04 -50.70 L 233.84 -50.70 L 233.84 -53.00 Q 233.84 -56.50 232.19 -59.05 Q 230.54 -61.60 226.64 -61.60 Q 224.54 -61.60 223.24 -60.80 Q 221.94 -60.00 221.14 -58.80 Q 220.34 -57.50 220.04 -55.85 Q 219.74 -54.20 219.74 -52.40 Q 219.74 -50.30 219.89 -48.90 Q 220.04 -47.50 220.64 -46.40 Q 221.24 -45.30 222.39 -44.50 Q 223.54 -43.70 225.54 -42.90 L 233.34 -39.80 Q 236.74 -38.50 238.84 -36.75 Q 240.94 -35.00 242.14 -32.70 Q 243.24 -30.30 243.64 -27.25 Q 244.04 -24.20 244.04 -20.30 Q 244.04 -15.80 243.14 -11.95 Q 242.24 -8.10 240.24 -5.40 Q 238.14 -2.60 234.74 -1.00 Q 231.34 0.60 226.44 0.60 Q 222.74 0.60 219.54 -0.70 Q 216.34 -2.00 214.04 -4.30 Q 211.74 -6.60 210.39 -9.65 Q 209.04 -12.70 209.04 -16.30 L 209.04 -20.10 L 219.24 -20.10 L 219.24 -16.90 Q 219.24 -14.10 220.89 -11.85 Q 222.54 -9.60 226.44 -9.60 Q 229.04 -9.60 230.49 -10.35 Q 231.94 -11.10 232.74 -12.50 Q 233.54 -13.90 233.69 -15.85 Q 233.84 -17.80 233.84 -20.20 Q 233.84 -23.00 233.64 -24.80 Q 233.44 -26.60 232.84 -27.70 Q 232.14 -28.80 230.99 -29.50 Q 229.84 -30.20 227.94 -31.00 L 220.64 -34.00 Q 214.04 -36.70 211.79 -41.15 Q 209.54 -45.60 209.54 -52.30 Q 209.54 -56.30 210.64 -59.90 Q 211.74 -63.50 213.94 -66.10 Q 216.04 -68.70 219.29 -70.25 Q 222.54 -71.80 227.04 -71.80 Q 230.84 -71.80 233.99 -70.40 Q 237.14 -69.00 239.44 -66.70 Q 244.04 -61.90 244.04 -55.70 Z M 259.44 0.00 L 259.44 -61.60 L 247.64 -61.60 L 247.64 -71.20 L 281.44 -71.20 L 281.44 -61.60 L 269.64 -61.60 L 269.64 0.00 Z"/><path class="a" d="M69.81 -78.32L99.49 -38.50L96.81 -36.95A2.7 2.7 0 0 0 92.13 -34.25L89.45 -32.70Z"/><path class="k" d="M119.13 7.12L89.45 -32.70L92.13 -34.25A2.7 2.7 0 0 0 96.81 -36.95L99.49 -38.50Z"/></svg></div>
-</dl></figure>
-  </div>
-</div></section>
-<section class="w30-section" id="who"><div class="w30-wrap">
-  <div class="w30-head"><div class="w30-scale"></div><div class="w30-head-row"><span class="w30-mono">06</span><p class="w30-eyebrow">Who we are</p></div></div>
-  <div class="w30-two">
-    <div><h2 class="w30-display">An office in Fort Worth, with two names on the door.</h2>
-      <p class="w30-prose">30West is the local office of a wider network of offices that share capital, tools and experience. When a project needs more than we have here, that is where we take it.</p></div>
-    <dl class="w30-people">
-      <div><dt>Travis Fairbairn</dt><dd><b>Capital and partnerships</b>Finds the people and the structure a project needs, and stays with it.</dd></div>
-      <div><dt>Reed Garrett</dt><dd><b>Operations and AI</b>Fixes how the work gets done: intake, scheduling, the admin that eats an owner’s week.</dd></div>
-    </dl>
-  </div>
-</div></section>
-<section class="w30-dial w30-section" data-theme="dark" id="talk">
-  <div class="w30-wrap">
-    <div class="w30-head"><div class="w30-scale w30-scale--signal"></div><div class="w30-head-row"><span class="w30-mono">07</span><p class="w30-eyebrow">Start the conversation</p></div></div>
-    <div class="w30-two">
-      <div><h2 class="w30-display">Tell us where you’re headed.</h2><p class="w30-prose">No pitch and no paperwork. Tell us about the business and what you want from it, and we’ll tell you honestly whether we can help.</p></div>
-      <form onsubmit="return false" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-18)">
-      <div class="w30-field"><label for="cn">Your name</label><input class="w30-input" id="cn" autocomplete="name"></div>
-      <div class="w30-field"><label for="ce">Email address</label><input class="w30-input" id="ce" type="email" autocomplete="email"></div>
-      <div class="w30-field" style="grid-column:1/-1"><label for="cb">Your business</label><input class="w30-input" id="cb" placeholder="Name or website"></div>
-      <div class="w30-field" style="grid-column:1/-1"><label for="cm">What’s on your mind?</label><textarea class="w30-input" id="cm" aria-describedby="cmh"></textarea><span class="w30-hint" id="cmh">A sentence or two is enough. For example: we’re turning away work because I can’t hire fast enough.</span></div>
-      <div style="grid-column:1/-1" class="w30-actions"><button class="w30-button" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button><span class="w30-hint">A person from the office replies by email.</span></div>
-    </form>
+  </section>
+  <section class="w30-offer" id="work" aria-labelledby="work-title">
+    <div class="w30-wrap practice-intro">
+      <div class="practice-copy">
+        <h2 id="work-title">What we do</h2>
+        <div class="practice-service">
+          <h3>Run the business better</h3>
+          <p>We work alongside your team to fix slow handoffs and automate repeat tasks, so the next job can move without another call to you.</p>
+        </div>
+        <div class="practice-service">
+          <h3>Put its value to work</h3>
+          <p>We help you weigh new sources of income, expansion or an acquisition against the cash, time and people each would take.</p>
+        </div>
+      </div>
+      <img class="practice-photo w30-photo" src="../../assets/Photography/office-editorial/offer.webp" alt="Three colleagues discuss a plan at a table in a sunlit office." width="1344" height="896" loading="lazy">
     </div>
-  </div>
-</section>
+  </section>
+  <section class="w30-method" id="how" aria-labelledby="how-title" data-theme="dark">
+    <header class="method-opening">
+      <div class="method-heading"><h2 id="how-title">How we work</h2></div>
+      <img class="method-city w30-photo" src="../../assets/Photography/fort-worth-stockyards.webp" width="2300" height="1559" alt="The Fort Worth Stock Yards sign spans Exchange Avenue beside the Stockyards Hotel." loading="lazy">
+    </header>
+    <div class="w30-wrap method-content">
+      <div class="method-story">
+        <div class="method-stage">
+          <ol class="method-steps" role="list">
+            <li>
+              <div class="method-step-copy">
+                <svg class="lucide" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+                <h3>Start with the work.</h3>
+                <p>Show us where work gets stuck or what you’d like to take on. We listen to you and the people doing the work.</p>
+              </div>
+              <img class="method-frame w30-photo" src="../../assets/Photography/office-editorial/listen.webp" width="1344" height="896" alt="A man turns a printed schedule toward a colleague and meets her eyes." loading="lazy">
+            </li>
+            <li>
+              <div class="method-step-copy">
+                <svg class="lucide" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                <h3>Work through the options.</h3>
+                <p>We can test a simpler handoff with your team, or compare what each way to grow would take in people, time and money.</p>
+              </div>
+              <img class="method-frame w30-photo" src="../../assets/Photography/office-editorial/test.webp" width="1344" height="896" alt="A colleague slides an index card into a row beside a laptop." loading="lazy">
+            </li>
+            <li>
+              <div class="method-step-copy">
+                <svg class="lucide" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4m-6-8 2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
+                <h3>Choose the next move.</h3>
+                <p>Agree on the first change to try, or the question to answer before you invest.</p>
+              </div>
+              <img class="method-frame w30-photo" src="../../assets/Photography/office-editorial/choose.webp" width="1344" height="896" alt="Two colleagues compare floor plans as one circles a spot with a pen." loading="lazy">
+            </li>
+          </ol>
+        </div>
+      </div>
+      <a class="w30-link method-contact" href="#talk">Contact us <span data-lucide="arrow-right" aria-hidden="true"></span></a>
+    </div>
+  </section>
+  <section class="w30-pressure" id="pressure" aria-labelledby="pressure-title">
+    <div class="w30-wrap">
+      <div class="pressure-intro">
+        <h2 id="pressure-title">What can you afford when costs rise?</h2>
+        <p>Before you commit to a purchase, we can compare what it would cost with when customers pay and what the business already owes.</p>
+        <a class="w30-link pressure-question" href="#talk">Ask about a growth decision <span data-lucide="arrow-right" aria-hidden="true"></span></a>
+      </div>
+      <figure class="w30-comparison" aria-labelledby="pressure-finding" aria-describedby="pressure-source">
+        <p class="comparison-finding" id="pressure-finding">Rising costs were the most common financial challenge.</p>
+        <p class="comparison-unit" id="pressure-unit">Share of surveyed firms</p>
+        <div class="comparison-plot">
+          <div class="comparison-scale" aria-hidden="true">
+            <span style="--mark:0%">0%</span><span style="--mark:25%">25%</span><span style="--mark:50%">50%</span><span style="--mark:75%">75%</span><span style="--mark:100%">100%</span>
+          </div>
+          <dl class="comparison-data" aria-labelledby="pressure-unit">
+            <div class="is-highlighted" style="--share:73%">
+              <dt>Rising costs of goods, services or wages</dt>
+              <dd><strong>73%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+            </div>
+            <div style="--share:54%">
+              <dt>Paying operating expenses</dt>
+              <dd><strong>54%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+            </div>
+            <div style="--share:50%">
+              <dt>Uneven cash flow</dt>
+              <dd><strong>50%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+            </div>
+          </dl>
+        </div>
+        <figcaption id="pressure-source">6,500 U.S. small employers reported challenges from the previous 12 months and could select multiple answers. Weighted results from the Federal Reserve Banks’ <a href="https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-report-on-employer-firms/2026-report-on-employer-firms.pdf#page=9">2025 Small Business Credit Survey</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="team-section" id="office" aria-labelledby="office-title">
+    <div class="w30-wrap team-layout">
+      <div class="team-copy">
+        <h2 id="office-title">Who we are</h2>
+        <p class="team-intro">We’re a Fort Worth consulting team working alongside owners and the people who run the business with them.</p>
+        <p>Our operations team builds workflows and automation with your staff. Our managing partner helps you weigh growth decisions against what the business can support.</p>
+      </div>
+      <figure class="team-profile">
+        <img class="office-portrait w30-photo" src="../../assets/Photography/travis-fairbairn.webp" width="512" height="512" alt="The managing partner of 30West." loading="lazy">
+        <figcaption>
+          <blockquote cite="https://30west.us/"><p>“I tried the solo entrepreneur path once. It's not me. I get lonely. I think in terms of community.”</p></blockquote>
+          <strong>Travis Fairbairn</strong>
+          <span>Managing Partner</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="contact-section" id="talk" aria-labelledby="talk-title" data-theme="dark" tabindex="-1">
+    <div class="w30-wrap contact-layout">
+      <div class="contact-intro">
+        <h2 id="talk-title">Contact us</h2>
+        <p>What keeps coming back to your desk, or what are you considering next? A sentence or two is enough.</p>
+      </div>
+      <form class="contact-form" id="consulting-contact" aria-labelledby="talk-title">
+        <div class="w30-field">
+          <label for="contact-name">Name</label>
+          <input class="w30-input" id="contact-name" type="text" autocomplete="name">
+        </div>
+        <div class="w30-field">
+          <label for="contact-email">Email</label>
+          <input class="w30-input" id="contact-email" type="email" autocomplete="email">
+        </div>
+        <div class="w30-field contact-message">
+          <label for="contact-message">Message</label>
+          <textarea class="w30-input" id="contact-message" rows="4"></textarea>
+        </div>
+        <button class="w30-button" type="submit" disabled title="Message delivery is currently unavailable">Send message <span data-lucide="arrow-right" aria-hidden="true"></span></button>
+      </form>
+    </div>
+  </section>
 </main>
-<footer class="w30-wrap w30-footer"><svg class="w30-mk" viewBox="-1.00 -72.80 282.81 74.40" role="img" aria-label="30West"><path class="k" d="M 12.10 -41.20 Q 16.70 -41.20 18.45 -42.30 Q 20.20 -43.40 20.20 -47.40 L 20.20 -56.60 Q 20.20 -58.80 18.85 -60.20 Q 17.50 -61.60 15.20 -61.60 Q 12.50 -61.60 11.35 -59.90 Q 10.20 -58.20 10.20 -56.60 L 10.20 -50.80 L 0.00 -50.80 L 0.00 -56.70 Q 0.00 -59.80 1.20 -62.60 Q 2.40 -65.40 4.50 -67.40 Q 6.60 -69.40 9.40 -70.60 Q 12.20 -71.80 15.40 -71.80 Q 19.60 -71.80 22.35 -70.15 Q 25.10 -68.50 26.50 -66.80 Q 27.50 -65.60 28.25 -64.40 Q 29.00 -63.20 29.50 -61.50 Q 30.40 -58.20 30.40 -51.70 Q 30.40 -48.00 30.25 -45.70 Q 30.10 -43.40 29.50 -41.90 Q 28.80 -40.30 27.55 -39.20 Q 26.30 -38.10 24.10 -36.80 Q 26.50 -35.30 27.75 -34.00 Q 29.00 -32.70 29.60 -31.00 Q 30.20 -29.20 30.30 -26.75 Q 30.40 -24.30 30.40 -20.50 Q 30.40 -17.00 30.25 -14.70 Q 30.10 -12.40 29.80 -10.90 Q 29.50 -9.30 29.00 -8.20 Q 28.50 -7.10 27.70 -5.90 Q 25.80 -3.10 22.85 -1.25 Q 19.90 0.60 15.10 0.60 Q 12.70 0.60 10.00 -0.20 Q 7.30 -1.00 5.10 -2.80 Q 2.90 -4.60 1.45 -7.50 Q 0.00 -10.40 0.00 -14.60 L 0.00 -20.40 L 10.20 -20.40 L 10.20 -15.10 Q 10.20 -12.70 11.55 -11.15 Q 12.90 -9.60 15.20 -9.60 Q 17.50 -9.60 18.85 -11.15 Q 20.20 -12.70 20.20 -15.30 L 20.20 -25.50 Q 20.20 -29.70 18.60 -31.00 Q 17.70 -31.80 16.15 -32.00 Q 14.60 -32.20 12.10 -32.20 Z M 37.20 -56.50 Q 37.20 -60.10 38.45 -62.90 Q 39.70 -65.70 41.80 -67.70 Q 43.90 -69.70 46.65 -70.75 Q 49.40 -71.80 52.40 -71.80 Q 55.40 -71.80 58.15 -70.75 Q 60.90 -69.70 63.00 -67.70 Q 65.10 -65.70 66.35 -62.90 Q 67.60 -60.10 67.60 -56.50 L 67.60 -14.70 Q 67.60 -11.10 66.35 -8.30 Q 65.10 -5.50 63.00 -3.50 Q 60.90 -1.50 58.15 -0.45 Q 55.40 0.60 52.40 0.60 Q 49.40 0.60 46.65 -0.45 Q 43.90 -1.50 41.80 -3.50 Q 39.70 -5.50 38.45 -8.30 Q 37.20 -11.10 37.20 -14.70 Z M 47.40 -14.70 Q 47.40 -12.50 48.80 -11.05 Q 50.20 -9.60 52.40 -9.60 Q 54.60 -9.60 56.00 -11.05 Q 57.40 -12.50 57.40 -14.70 L 57.40 -56.50 Q 57.40 -58.70 56.00 -60.15 Q 54.60 -61.60 52.40 -61.60 Q 50.20 -61.60 48.80 -60.15 Q 47.40 -58.70 47.40 -56.50 Z M 166.21 -71.20 L 155.61 0.00 L 146.01 0.00 L 138.21 -46.20 L 138.01 -46.20 L 130.31 0.00 L 120.71 0.00 L 110.11 -71.20 L 120.91 -71.20 L 126.01 -26.00 L 126.21 -26.00 L 134.21 -71.20 L 142.01 -71.20 L 150.31 -24.90 L 150.51 -24.90 L 155.41 -71.20 Z M 172.61 0.00 L 172.61 -71.20 L 203.01 -71.20 L 203.01 -61.60 L 182.81 -61.60 L 182.81 -40.70 L 200.41 -40.70 L 200.41 -31.10 L 182.81 -31.10 L 182.81 -10.20 L 203.01 -10.20 L 203.01 0.00 Z M 243.41 -50.70 L 233.21 -50.70 L 233.21 -53.00 Q 233.21 -56.50 231.56 -59.05 Q 229.91 -61.60 226.01 -61.60 Q 223.91 -61.60 222.61 -60.80 Q 221.31 -60.00 220.51 -58.80 Q 219.71 -57.50 219.41 -55.85 Q 219.11 -54.20 219.11 -52.40 Q 219.11 -50.30 219.26 -48.90 Q 219.41 -47.50 220.01 -46.40 Q 220.61 -45.30 221.76 -44.50 Q 222.91 -43.70 224.91 -42.90 L 232.71 -39.80 Q 236.11 -38.50 238.21 -36.75 Q 240.31 -35.00 241.51 -32.70 Q 242.61 -30.30 243.01 -27.25 Q 243.41 -24.20 243.41 -20.30 Q 243.41 -15.80 242.51 -11.95 Q 241.61 -8.10 239.61 -5.40 Q 237.51 -2.60 234.11 -1.00 Q 230.71 0.60 225.81 0.60 Q 222.11 0.60 218.91 -0.70 Q 215.71 -2.00 213.41 -4.30 Q 211.11 -6.60 209.76 -9.65 Q 208.41 -12.70 208.41 -16.30 L 208.41 -20.10 L 218.61 -20.10 L 218.61 -16.90 Q 218.61 -14.10 220.26 -11.85 Q 221.91 -9.60 225.81 -9.60 Q 228.41 -9.60 229.86 -10.35 Q 231.31 -11.10 232.11 -12.50 Q 232.91 -13.90 233.06 -15.85 Q 233.21 -17.80 233.21 -20.20 Q 233.21 -23.00 233.01 -24.80 Q 232.81 -26.60 232.21 -27.70 Q 231.51 -28.80 230.36 -29.50 Q 229.21 -30.20 227.31 -31.00 L 220.01 -34.00 Q 213.41 -36.70 211.16 -41.15 Q 208.91 -45.60 208.91 -52.30 Q 208.91 -56.30 210.01 -59.90 Q 211.11 -63.50 213.31 -66.10 Q 215.41 -68.70 218.66 -70.25 Q 221.91 -71.80 226.41 -71.80 Q 230.21 -71.80 233.36 -70.40 Q 236.51 -69.00 238.81 -66.70 Q 243.41 -61.90 243.41 -55.70 Z M 258.81 0.00 L 258.81 -61.60 L 247.01 -61.60 L 247.01 -71.20 L 280.81 -71.20 L 280.81 -61.60 L 269.01 -61.60 L 269.01 0.00 Z"/><path class="a" d="M73.60 -71.20L98.57 -38.15L89.74 -33.05Z"/><path class="k" d="M114.71 0.00L98.57 -38.15L89.74 -33.05Z"/></svg><span>Fort Worth, Texas</span><a href="mailto:travis@30west.us">travis@30west.us</a><span class="w30-mono">N 30° W</span><button class="w30-toggle" type="button">Dark mode</button><span>© 2026 30West</span></footer>
-<script>
-(function () {
-  var host = document.getElementById('compass');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try { if (!document.createElement('canvas').getContext('webgl2')) return; } catch (e) { return; }
-  var base = new URL('../Compass/runtime/', location.href).href;
-  import(base + 'compass.min.js').then(function (m) { return m.mountCompass(host, { assets: base, entrance: 'still', checks: false }); })
-    .then(function (c) { host.classList.add('is-live'); setTimeout(c.enter, 400); }).catch(function () {});
-})();
-</script>
+<nav class="page-index" aria-label="On this page">
+  <span class="index-scale" aria-hidden="true"></span>
+  <a href="#top"><span>Home</span></a>
+  <a href="#work"><span>What we do</span></a>
+  <a href="#how"><span>How we work</span></a>
+  <a href="#pressure"><span>Financial decisions</span></a>
+  <a href="#office"><span>Who we are</span></a>
+  <a href="#talk"><span>Contact us</span></a>
+</nav>
+<footer class="w30-wrap w30-footer">
+  <div class="footer-place">
+    <img class="w30-mk" alt="30West" src="../../assets/Logos/30west-wordmark-small.svg">
+    <span>Fort Worth, Texas</span>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a class="w30-link review-link" href="https://30west-review.rmgtx.workers.dev/review/">Free website review</a>
+  </nav>
+</footer>
 </body>
 </html>

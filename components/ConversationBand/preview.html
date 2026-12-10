@@ -1,35 +1,42 @@
-<!-- @dsCard group="Compositions" height=760 subtitle="The dial band that ends a page: start a conversation with the office. Below it, the sent state." -->
 <!doctype html>
-<html lang="en">
+<!-- @dsCard group="Compositions" height=540 subtitle="Contact us on the consulting homepage." -->
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<title>ConversationBand — preview</title>
-<style>
-.after { padding: 0 0 var(--space-48); } .after .w30-wrap { max-width: 560px; margin-left: max(24px, calc((100% - var(--container)) / 2)); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us · 30West</title>
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../bundle.css">
+  <link rel="stylesheet" href="../../examples/homepage/homepage.css">
+  <script defer src="../../assets/Lucide/lucide-homepage.js"></script>
+  <script defer src="../bundle.js"></script>
+  <script defer src="../../examples/homepage/homepage.js"></script>
 </head>
 <body>
-<section class="w30-dial w30-section" data-theme="dark" id="talk">
-  <div class="w30-wrap">
-    <div class="w30-head"><div class="w30-scale w30-scale--signal"></div><div class="w30-head-row"><span class="w30-mono">07</span><p class="w30-eyebrow">Start the conversation</p></div></div>
-    <div class="w30-two">
-      <div><h2 class="w30-display">Tell us where you’re headed.</h2><p class="w30-prose">No pitch and no paperwork. Tell us about the business and what you want from it, and we’ll tell you honestly whether we can help.</p></div>
-      <form onsubmit="return false" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-18)">
-      <div class="w30-field"><label for="cn">Your name</label><input class="w30-input" id="cn" autocomplete="name"></div>
-      <div class="w30-field"><label for="ce">Email address</label><input class="w30-input" id="ce" type="email" autocomplete="email"></div>
-      <div class="w30-field" style="grid-column:1/-1"><label for="cb">Your business</label><input class="w30-input" id="cb" placeholder="Name or website"></div>
-      <div class="w30-field" style="grid-column:1/-1"><label for="cm">What’s on your mind?</label><textarea class="w30-input" id="cm" aria-describedby="cmh"></textarea><span class="w30-hint" id="cmh">A sentence or two is enough. For example: we’re turning away work because I can’t hire fast enough.</span></div>
-      <div style="grid-column:1/-1" class="w30-actions"><button class="w30-button" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button><span class="w30-hint">A person from the office replies by email.</span></div>
-    </form>
+<main>
+  <section class="contact-section" id="talk" aria-labelledby="talk-title" data-theme="dark" tabindex="-1">
+    <div class="w30-wrap contact-layout">
+      <div class="contact-intro">
+        <h2 id="talk-title">Contact us</h2>
+        <p>What keeps coming back to your desk, or what are you considering next? A sentence or two is enough.</p>
+      </div>
+      <form class="contact-form" id="consulting-contact" aria-labelledby="talk-title">
+        <div class="w30-field">
+          <label for="contact-name">Name</label>
+          <input class="w30-input" id="contact-name" type="text" autocomplete="name">
+        </div>
+        <div class="w30-field">
+          <label for="contact-email">Email</label>
+          <input class="w30-input" id="contact-email" type="email" autocomplete="email">
+        </div>
+        <div class="w30-field contact-message">
+          <label for="contact-message">Message</label>
+          <textarea class="w30-input" id="contact-message" rows="4"></textarea>
+        </div>
+        <button class="w30-button" type="submit" disabled title="Message delivery is currently unavailable">Send message <span data-lucide="arrow-right" aria-hidden="true"></span></button>
+      </form>
     </div>
-  </div>
-</section><div class="w30-dial after" data-theme="dark"><div class="w30-wrap"><p class="w30-eyebrow" style="margin-bottom:var(--space-14)">After sending</p><div class="w30-plate" role="status">
-  <div style="padding:var(--space-22) var(--space-28) var(--space-28)">
-    <h3 class="w30-display w30-display--sm">We have your note.</h3>
-    <p class="w30-muted" style="margin:var(--space-10) 0 0;font-size:15px">A person from the office will read it and reply by email.</p>
-    <ol class="w30-track" aria-label="What happens next" style="margin-top:var(--space-22)"><li aria-current="step">Received</li><li>Read by the office</li><li>Reply</li><li>Conversation</li></ol>
-  </div>
-  <dl class="w30-titleblock" style="grid-template-columns:1fr 1fr auto"><div><dt>Reference</dt><dd>30W-2612-0042</dd></div><div><dt>Questions</dt><dd>travis@30west.us</dd></div><div class="mark"><svg class="w30-mk" viewBox="-1.00 -79.32 283.44 87.44" role="img" aria-label="30West"><path class="k" d="M 12.10 -41.20 Q 16.70 -41.20 18.45 -42.30 Q 20.20 -43.40 20.20 -47.40 L 20.20 -56.60 Q 20.20 -58.80 18.85 -60.20 Q 17.50 -61.60 15.20 -61.60 Q 12.50 -61.60 11.35 -59.90 Q 10.20 -58.20 10.20 -56.60 L 10.20 -50.80 L 0.00 -50.80 L 0.00 -56.70 Q 0.00 -59.80 1.20 -62.60 Q 2.40 -65.40 4.50 -67.40 Q 6.60 -69.40 9.40 -70.60 Q 12.20 -71.80 15.40 -71.80 Q 19.60 -71.80 22.35 -70.15 Q 25.10 -68.50 26.50 -66.80 Q 27.50 -65.60 28.25 -64.40 Q 29.00 -63.20 29.50 -61.50 Q 30.40 -58.20 30.40 -51.70 Q 30.40 -48.00 30.25 -45.70 Q 30.10 -43.40 29.50 -41.90 Q 28.80 -40.30 27.55 -39.20 Q 26.30 -38.10 24.10 -36.80 Q 26.50 -35.30 27.75 -34.00 Q 29.00 -32.70 29.60 -31.00 Q 30.20 -29.20 30.30 -26.75 Q 30.40 -24.30 30.40 -20.50 Q 30.40 -17.00 30.25 -14.70 Q 30.10 -12.40 29.80 -10.90 Q 29.50 -9.30 29.00 -8.20 Q 28.50 -7.10 27.70 -5.90 Q 25.80 -3.10 22.85 -1.25 Q 19.90 0.60 15.10 0.60 Q 12.70 0.60 10.00 -0.20 Q 7.30 -1.00 5.10 -2.80 Q 2.90 -4.60 1.45 -7.50 Q 0.00 -10.40 0.00 -14.60 L 0.00 -20.40 L 10.20 -20.40 L 10.20 -15.10 Q 10.20 -12.70 11.55 -11.15 Q 12.90 -9.60 15.20 -9.60 Q 17.50 -9.60 18.85 -11.15 Q 20.20 -12.70 20.20 -15.30 L 20.20 -25.50 Q 20.20 -29.70 18.60 -31.00 Q 17.70 -31.80 16.15 -32.00 Q 14.60 -32.20 12.10 -32.20 Z M 37.20 -56.50 Q 37.20 -60.10 38.45 -62.90 Q 39.70 -65.70 41.80 -67.70 Q 43.90 -69.70 46.65 -70.75 Q 49.40 -71.80 52.40 -71.80 Q 55.40 -71.80 58.15 -70.75 Q 60.90 -69.70 63.00 -67.70 Q 65.10 -65.70 66.35 -62.90 Q 67.60 -60.10 67.60 -56.50 L 67.60 -14.70 Q 67.60 -11.10 66.35 -8.30 Q 65.10 -5.50 63.00 -3.50 Q 60.90 -1.50 58.15 -0.45 Q 55.40 0.60 52.40 0.60 Q 49.40 0.60 46.65 -0.45 Q 43.90 -1.50 41.80 -3.50 Q 39.70 -5.50 38.45 -8.30 Q 37.20 -11.10 37.20 -14.70 Z M 47.40 -14.70 Q 47.40 -12.50 48.80 -11.05 Q 50.20 -9.60 52.40 -9.60 Q 54.60 -9.60 56.00 -11.05 Q 57.40 -12.50 57.40 -14.70 L 57.40 -56.50 Q 57.40 -58.70 56.00 -60.15 Q 54.60 -61.60 52.40 -61.60 Q 50.20 -61.60 48.80 -60.15 Q 47.40 -58.70 47.40 -56.50 Z M 166.84 -71.20 L 156.24 0.00 L 146.64 0.00 L 138.84 -46.20 L 138.64 -46.20 L 130.94 0.00 L 121.34 0.00 L 110.74 -71.20 L 121.54 -71.20 L 126.64 -26.00 L 126.84 -26.00 L 134.84 -71.20 L 142.64 -71.20 L 150.94 -24.90 L 151.14 -24.90 L 156.04 -71.20 Z M 173.24 0.00 L 173.24 -71.20 L 203.64 -71.20 L 203.64 -61.60 L 183.44 -61.60 L 183.44 -40.70 L 201.04 -40.70 L 201.04 -31.10 L 183.44 -31.10 L 183.44 -10.20 L 203.64 -10.20 L 203.64 0.00 Z M 244.04 -50.70 L 233.84 -50.70 L 233.84 -53.00 Q 233.84 -56.50 232.19 -59.05 Q 230.54 -61.60 226.64 -61.60 Q 224.54 -61.60 223.24 -60.80 Q 221.94 -60.00 221.14 -58.80 Q 220.34 -57.50 220.04 -55.85 Q 219.74 -54.20 219.74 -52.40 Q 219.74 -50.30 219.89 -48.90 Q 220.04 -47.50 220.64 -46.40 Q 221.24 -45.30 222.39 -44.50 Q 223.54 -43.70 225.54 -42.90 L 233.34 -39.80 Q 236.74 -38.50 238.84 -36.75 Q 240.94 -35.00 242.14 -32.70 Q 243.24 -30.30 243.64 -27.25 Q 244.04 -24.20 244.04 -20.30 Q 244.04 -15.80 243.14 -11.95 Q 242.24 -8.10 240.24 -5.40 Q 238.14 -2.60 234.74 -1.00 Q 231.34 0.60 226.44 0.60 Q 222.74 0.60 219.54 -0.70 Q 216.34 -2.00 214.04 -4.30 Q 211.74 -6.60 210.39 -9.65 Q 209.04 -12.70 209.04 -16.30 L 209.04 -20.10 L 219.24 -20.10 L 219.24 -16.90 Q 219.24 -14.10 220.89 -11.85 Q 222.54 -9.60 226.44 -9.60 Q 229.04 -9.60 230.49 -10.35 Q 231.94 -11.10 232.74 -12.50 Q 233.54 -13.90 233.69 -15.85 Q 233.84 -17.80 233.84 -20.20 Q 233.84 -23.00 233.64 -24.80 Q 233.44 -26.60 232.84 -27.70 Q 232.14 -28.80 230.99 -29.50 Q 229.84 -30.20 227.94 -31.00 L 220.64 -34.00 Q 214.04 -36.70 211.79 -41.15 Q 209.54 -45.60 209.54 -52.30 Q 209.54 -56.30 210.64 -59.90 Q 211.74 -63.50 213.94 -66.10 Q 216.04 -68.70 219.29 -70.25 Q 222.54 -71.80 227.04 -71.80 Q 230.84 -71.80 233.99 -70.40 Q 237.14 -69.00 239.44 -66.70 Q 244.04 -61.90 244.04 -55.70 Z M 259.44 0.00 L 259.44 -61.60 L 247.64 -61.60 L 247.64 -71.20 L 281.44 -71.20 L 281.44 -61.60 L 269.64 -61.60 L 269.64 0.00 Z"/><path class="a" d="M69.81 -78.32L99.49 -38.50L96.81 -36.95A2.7 2.7 0 0 0 92.13 -34.25L89.45 -32.70Z"/><path class="k" d="M119.13 7.12L89.45 -32.70L92.13 -34.25A2.7 2.7 0 0 0 96.81 -36.95L99.49 -38.50Z"/></svg></div></dl>
-</div></div></div>
+  </section>
+</main>
 </body>
 </html>

@@ -1,39 +1,24 @@
-# Drawing layer
+# Drawings and reports
 
-Everything in 2D is the survey sheet laid beside the instrument. It is drawn, not decorated, and each part comes from a part of the compass.
+The office homepage uses the compass as its signature image. Headings, line length and the space between sections carry the rest of the page. The drawing components serve a different part of the work. Use one in a report or working session when it helps someone read a measurement, compare alternatives or see the state of a decision.
 
-| From the compass | In the drawing layer | Component |
+| What the reader needs to know | Component | What the drawing must explain |
 | --- | --- | --- |
-| The bezel's degree ring | A rule with minor ticks and a major every fifth | Scale |
-| The needle: red-orange north, bone south | The only pointer and the only red-orange | the needle glyph, on Course, Track and errors |
-| The 30° W arc drawn over the object | Routes plotted from origin toward a goal | Course |
-| The dial: matte black, bone lettering, lume ticks | The black band where the reader acts; lume for what is live | ConversationBand, `signal` |
-| The engraved lettering | Condensed uppercase display type, mono for annotation | type styles |
-| The case, standing on the table | A structure drawn on its ground line | Footings |
-| The case: one machined edge | One hairline frame, closed by a title block | Plate |
+| How much or how far | Scale | The unit, extent and interval of the measure |
+| Which step depends on another | Course | The starting point, destination and meaning of each leg |
+| Where work stands | Track | The actual stages and the current stage in words |
+| How an observation was assessed | Readout or Gauge | The observation, its basis and the meaning of any rating |
+| Which document they are reading | Plate | The title and any date, owner or reference that helps identify it |
+| How findings compare | Register | The shared question answered by each entry |
+| How often respondents reported each challenge | [Survey chart](components/SurveyChart/README.md) | Direct labels, a common percentage scale and the source of the responses |
+| What supports an individual business | Footings | The supports it has today and those the owner is considering |
 
-## The parts
+## Drawing conventions
 
-- **Scale** opens a section and heads a column. It is how the system draws a line that matters.
-- **Course** plots a sequence toward a goal: solid legs are known and their length is effort; a dashed leg is discovery first; the route may stop short of the goal.
-- **Footings** draws what a business stands on: solid footings stand today, dashed ones are still to build.
-- **Plate** frames a document in one hairline and closes it with a title block: who it is for, when, which sheet.
-- **Track** says where something stands: a scale with a stage at each major tick and the needle over the current one.
-- **Readout** states qualities in words, each with the note it rests on. The Gauge shows effort in three bars.
-- **Register** sets parallel things side by side under one measure.
+- The compass bezel supplies the major and minor ticks. Choose an interval that corresponds to the unit shown and provide a readable key.
+- Use `stroke-hair` for rules and frames, and `stroke-mark` for the subject. A completed run on a Track may carry more weight.
+- On a Course or Footings drawing, a solid line describes what is known or in place. A dashed line identifies an unresolved step or possibility. Explain that distinction in the adjacent text.
+- A needle can mark a destination, the current stage or one point that needs attention. One point of emphasis is enough.
+- Keep the information readable as text. On small screens, retain labels and reading order even when the graphic takes less space.
 
-## Rules for drawing
-
-1. **Measure something.** A tick, a length or a position on a drawing means what the key says it means. Do not add degrees, coordinates or scales as texture.
-2. **Two line weights.** `stroke-hair` (1px) for rules and frames, `stroke-mark` (1.5px) for the thing being shown. Nothing heavier except the done run of a Track.
-3. **Dashed means not yet.** A dashed leg depends on what is found; a dashed footing is still to build. Never dash a line for style.
-4. **Flat.** No shadow, tilt, blur, gradient or rounded card anywhere in 2D. Corners are `radius-md` on controls and square on Plates.
-5. **One needle per drawing.** It marks the single most important point: the goal, the current stage, the thing to fix.
-6. **Text carries it too.** Every Course and Track has the same content in words beside it and in its accessible name.
-
-## What this replaces from the current site
-
-- The tilted white report card with a drop shadow becomes a Plate holding a Course and a ledger.
-- Callouts with a colored bar down the left side (the form error, the receipt, the sample banner) become a needle-marked message or a Plate.
-- Icons above each step become a Register: a Scale and an index.
-- Plain eyebrow section headers become a Scale, an index and an eyebrow.
+For the office homepage, use the offer, method, office and contact components documented in the [system guide](README.md).

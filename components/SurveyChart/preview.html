@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- @dsCard group="Drawing layer" height=610 width=760 subtitle="Survey responses on a shared percentage scale." -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey chart · 30West</title>
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../bundle.css">
+  <style>
+    main { width: min(calc(100% - 2 * var(--gutter-phone)), 44rem); margin: var(--space-28) auto; }
+    h1 { margin: 0; font: var(--text-display-sm); }
+    main > p { max-width: 60ch; margin: var(--space-10) 0 var(--space-28); color: var(--text-muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="pressure-title">What can you afford when costs rise?</h1>
+  <p>We can compare the cost of a hire or an equipment purchase with the cash coming in and the bills you need to cover.</p>
+  <figure class="w30-comparison" aria-labelledby="pressure-finding" aria-describedby="pressure-source">
+    <p class="comparison-finding" id="pressure-finding">Rising costs were the most common financial challenge.</p>
+        <p class="comparison-unit" id="pressure-unit">Share of surveyed firms</p>
+    <div class="comparison-plot">
+      <div class="comparison-scale" aria-hidden="true">
+        <span style="--mark:0%">0%</span><span style="--mark:25%">25%</span><span style="--mark:50%">50%</span><span style="--mark:75%">75%</span><span style="--mark:100%">100%</span>
+      </div>
+      <dl class="comparison-data" aria-labelledby="pressure-unit">
+        <div class="is-highlighted" style="--share:73%">
+          <dt>Rising costs of goods, services or wages</dt>
+          <dd><strong>73%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+        </div>
+        <div style="--share:54%">
+          <dt>Paying operating expenses</dt>
+          <dd><strong>54%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+        </div>
+        <div style="--share:50%">
+          <dt>Uneven cash flow</dt>
+          <dd><strong>50%</strong><span class="comparison-bar" aria-hidden="true"><span class="comparison-fill"></span></span></dd>
+        </div>
+      </dl>
+    </div>
+    <figcaption id="pressure-source">6,500 U.S. small employers reported challenges from the previous 12 months and could select multiple answers. Weighted results from the Federal Reserve Banks’ <a href="https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-report-on-employer-firms/2026-report-on-employer-firms.pdf#page=9">2025 Small Business Credit Survey</a>.</figcaption>
+  </figure>
+</main>
+</body>
+</html>

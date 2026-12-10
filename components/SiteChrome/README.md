@@ -1,17 +1,7 @@
 # SiteChrome
 
-The header and footer every page shares.
+The consulting header combines the 30West wordmark with “What we do,” “How we work,” “Who we are” and the contact action “Contact us.” Keep the skip link before the header and point the contact action to the conversation form. On a narrow screen the section links move into a native Menu disclosure while the contact action stays visible. [Working example](preview.html)
 
-## Use it
+The footer pairs the small wordmark with Fort Worth, Texas. The free website review at `/review/` is its only link. Keep the 44-pixel target and the shared tertiary hover and focus treatment. Apply `ThirtyWest.cascade()` once the markup is present. [Consulting homepage](../../examples/homepage/index.html)
 
-- **Header:** the logo at 132px, three plain links and one primary button, "Talk to the office", which jumps to the ConversationBand. A skip link (`.w30-skip`) comes before it.
-- **Footer:** the logo at 96px, the place, an email link, the bearing in mono, the theme toggle (the only pill in the system) and the copyright line.
-
-## Don't
-
-- Add a second button, a dropdown or social icons to the header.
-- Let the header stick or shrink on scroll.
-
-## What the consumer provides
-
-Link targets, and the theme script: toggle `data-theme="dark"` on `<html>` and remember it in `localStorage` under `30west-theme`.
+On desktop the right margin provides graduated ruler marks for the page sections. The current stop has a label and longer mark. Reserve the rail for viewports with room for its own margin.

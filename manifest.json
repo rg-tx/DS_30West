@@ -7,8 +7,11 @@
     "2-drawing-layer.md",
     "3-3d-objects.md",
     "4-accessibility-and-changes.md",
+    "README.md",
     "assets/Compass/README.md",
     "assets/Logos/README.md",
+    "assets/Photography/CREDITS.md",
+    "assets/Photography/STYLE.md",
     "components/Compass/README.md",
     "components/Compass/runtime/compass.min.js",
     "components/Compass/runtime/three-LICENSE.txt",
@@ -18,25 +21,35 @@
     "components/Course/README.md",
     "components/Footings/README.md",
     "components/HomePage/README.md",
+    "components/Method/README.md",
+    "components/Offer/README.md",
+    "components/Office/README.md",
     "components/Plate/README.md",
     "components/Readout/README.md",
     "components/Register/README.md",
     "components/Scale/README.md",
     "components/SiteChrome/README.md",
+    "components/SurveyChart/README.md",
     "components/Track/README.md",
     "components/bundle.css",
+    "components/bundle.js",
     "fonts/OFL-barlow-condensed.txt",
+    "fonts/OFL-ibm-plex.txt",
     "fonts/barlow-condensed-latin-500-normal.woff2",
     "fonts/barlow-condensed-latin-600-normal.woff2",
     "fonts/barlow-condensed-latin-700-normal.woff2",
+    "fonts/ibm-plex-mono-latin-400-normal.woff2",
+    "fonts/ibm-plex-mono-latin-700-normal.woff2",
+    "fonts/ibm-plex-sans-latin-400-normal.woff2",
+    "fonts/ibm-plex-sans-latin-600-normal.woff2",
     "tokens.css"
   ],
   "libraries": [],
   "components": [
     {
       "name": "Compass",
-      "group": "3D and depth",
-      "summary": "The hero instrument: a machined field compass turned 30° west, rendered live in three.js behind a still image, with the 30° W arc drawn over it in the page."
+      "group": "3D",
+      "summary": "The machined compass opens the page with its red 30° bearing. A calibrated still supports reduced motion."
     },
     {
       "name": "CompassViews",
@@ -51,22 +64,38 @@
     {
       "name": "ConversationBand",
       "group": "Compositions",
-      "summary": "The black band that ends a page: a Scale in lume, one heading, a short form and one button."
+      "summary": "A dedicated Contact us section has visible Name, Email and Message fields and a single Send message action. Delivery is deferred in the review build."
     },
     {
       "name": "Course",
+      "group": "Drawing layer",
       "summary": "A route plotted from where someone is toward where they want to be: numbered waypoints, legs between them, and the goal marked with the needle."
     },
     {
       "name": "Footings",
       "group": "Drawing layer",
-      "summary": "A structural drawing of a business as a beam on its footings: one today, several as the aim."
+      "summary": "A structural drawing used in a documented owner discussion or report."
     },
     {
       "name": "HomePage",
       "group": "Pages",
-      "summary": "The landing page for 30West: what the office is, the problem it works on, how it works, who it is for, and how to start a conversation.",
+      "summary": "The compass opening leads to operations and growth services, the Fort Worth process, a sourced financial chart, the team and Contact us.",
       "page": true
+    },
+    {
+      "name": "Method",
+      "group": "Compositions",
+      "summary": "The Fort Worth gateway introduces three short passages paired with office photography. On desktop, the text and photos move in opposite directions as the reader scrolls."
+    },
+    {
+      "name": "Offer",
+      "group": "Compositions",
+      "summary": "Two services explain how the team improves operations and helps owners weigh growth opportunities, beside a daylight office photograph."
+    },
+    {
+      "name": "Office",
+      "group": "Compositions",
+      "summary": "The consulting team and its operations work are introduced beside the managing partner’s portrait, role and published words."
     },
     {
       "name": "Plate",
@@ -81,17 +110,22 @@
     {
       "name": "Register",
       "group": "Drawing layer",
-      "summary": "Two to four columns, each under its own Scale, with a mono index, a short display title and a few lines of body."
+      "summary": "A column register for comparing items in a report."
     },
     {
       "name": "Scale",
       "group": "Drawing layer",
-      "summary": "A hairline rule with graduated ticks, taken from the compass bezel: a minor tick every tick-pitch, a major tick every fifth."
+      "summary": "A labelled scale for reading a measurement in a technical drawing."
     },
     {
       "name": "SiteChrome",
       "group": "Compositions",
-      "summary": "The header and footer every page shares."
+      "summary": "The wordmark, section navigation and contact link lead from the header. The footer links to the separate website review."
+    },
+    {
+      "name": "SurveyChart",
+      "group": "Drawing layer",
+      "summary": "Directly labelled survey percentages use a graduated 0–100% scale, one green result and horizontal rows on narrow figures."
     },
     {
       "name": "Track",

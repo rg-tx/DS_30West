@@ -1,116 +1,109 @@
 /* 30West — generated from tokens.json */
 :root, [data-theme="light"] {
-  --warm-50: #fafaf8; /* Raw. Warm off-white; the site's theme color. Use through surface-page, never directly. */
+  --antique-gold: #b08d57; /* A quiet editorial rule on the consulting homepage, drawn from the supplied 30West palette. */
+  --warm-50: #fafaf8; /* Raw. Warm off-white: the page ground in light mode. Use through surface-page, never directly. */
   --warm-100: #efefeb; /* Raw. Light warm gray of the alternating bands. Use through surface-band. */
-  --warm-150: #edede9; /* Raw. Warm tint for callouts, the goal block, status chips and the sample banner. Use through surface-tint. */
+  --warm-150: #edede9; /* Raw. Warm tint from the old site's callouts. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
   --warm-300: #d6d6d1; /* Raw. Rules and dividers in light mode. Use through line. */
-  --gray-450: #8a8b8d; /* Raw. ADDED: control borders in light mode, 3.4:1 on white. Use through line-control. */
+  --gray-450: #8a8b8d; /* Raw. Control borders in light mode, 3.4:1 on white. Use through line-control. */
   --gray-600: #5f6064; /* Raw. Secondary text in light mode. Use through text-muted. */
-  --gray-350: #9a9b9f; /* Raw. Secondary text on black. Use through text-muted (dark) and text-inverse-muted. */
-  --gray-650: #686b70; /* Raw. ADDED: control borders in dark mode, 3.6:1 on the field. Use through line-control. */
+  --gray-350: #9a9b9f; /* Raw. Secondary text on black. Use through text-muted (dark). */
+  --gray-650: #686b70; /* Raw. Control borders in dark mode, 3.6:1 on the field. Use through line-control. */
   --ink-900: #17181a; /* Raw. Near-black text, buttons and number squares in light mode. Use through text-primary. */
-  --bone-100: #eceae4; /* Raw. Warm off-white text on black. Use through text-primary (dark) and text-inverse. */
+  --bone-100: #eceae4; /* Raw. Warm off-white text on black. Use through text-primary (dark). */
   --black-950: #0c0d0f; /* Raw. Field fill on black. Use through surface-field (dark). */
-  --black-900: #111214; /* Raw. The black: dark page, the request-form band, the report footer: the dial. Use through surface-page (dark) and surface-inverse. */
+  --black-900: #111214; /* Raw. The black of the dial: the dark page and the dial band. Use through surface-page (dark). */
   --black-850: #17191c; /* Raw. Raised band on black. Use through surface-band (dark). */
-  --black-800: #1c1e21; /* Raw. Tint on black. Use through surface-tint (dark). */
-  --black-700: #2e3135; /* Raw. Rules on black. Use through line (dark) and line-inverse. */
+  --black-800: #1c1e21; /* Raw. Tint on black. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
+  --black-700: #2e3135; /* Raw. Rules on black. Use through line (dark). */
   --white: #ffffff; /* Raw. Light field fill. Use through surface-field. */
   --needle-500: #d8432b; /* Raw. The red-orange accent in light mode: logo slash, 30-degree arc, link underlines. Use through accent. */
   --needle-400: #f0583d; /* Raw. The red-orange accent on black; also the enamel of the compass's 30-degree bezel sector. Use through accent (dark). */
-  --needle-600: #c13b24; /* Raw. ADDED: the accent darkened just enough to be read as text (4.6:1 on surface-tint). Use through accent-text. */
-  --lume-200: #bde5b3; /* Raw. Watch-lume green: focus ring and success mark on black, and the luminous ticks baked into the compass dial. Use through focus-ring and signal. */
-  --surface-page: var(--warm-50); /* Page background. Bands alternate surface-page, surface-band, surface-page, surface-inverse. */
-  --surface-band: var(--warm-100); /* Full-width band (How it works). Carries a 1px line top and bottom. */
-  --surface-tint: var(--warm-150); /* Quiet fill inside a section: title-block cells, status chips. */
+  --needle-600: #c13b24; /* Raw. The accent darkened enough to be read as text (5.1:1 on surface-page, 4.6:1 on surface-band). Not aliased: accent-text was removed because the system sets no red-orange text. Kept until the palette is next reviewed. */
+  --lume-200: #bde5b3; /* Raw. Watch-lume green: the focus ring and the live mark on black, and the luminous ticks baked into the compass dial. Use through focus-ring and signal. */
+  --surface-page: var(--warm-50); /* Page background, and the ground of a dial band under data-theme="dark". Bands alternate surface-page and surface-band; a page ends with one dial band. */
+  --surface-band: var(--warm-100); /* Full-width band that alternates with surface-page. Carries a 1px line top and bottom. */
   --surface-field: var(--white); /* Inputs, selects and text areas. */
-  --surface-inverse: var(--black-900); /* The black band (request form, report footer, Where to start). Same in both themes; in dark mode it is told apart from the page by line rules. */
-  --text-primary: var(--ink-900); /* Body copy, headings, labels. 17:1 on surface-page, 15:1 on surface-band, 15:1 on surface-tint (light); 15.6, 14.6, 13.9:1 (dark). */
-  --text-muted: var(--gray-600); /* Lede, eyebrows, hints, footer, the 30° W label. 6.0:1 on surface-page, 5.4:1 on surface-band, 5.3:1 on surface-tint (light); 6.7, 6.3, 6.0:1 (dark). Placeholders use it at full strength. */
-  --text-inverse: var(--bone-100); /* Text on surface-inverse in light mode. 15.6:1. */
-  --text-inverse-muted: var(--gray-350); /* Secondary text on surface-inverse. 6.7:1. */
-  --line: var(--warm-300); /* Decorative rules: band edges, the rule above each step, footer rule, report dividers. Not for control borders (1.5:1). */
-  --line-control: var(--gray-450); /* ADDED. Borders of inputs, selects and text areas, so the field edge meets 3:1 (3.4:1 light, 3.6:1 dark). Replaces line on fields. */
-  --line-inverse: var(--black-700); /* Rules and pill borders on surface-inverse. */
-  --accent: var(--needle-500); /* The one red-orange. Marks only: logo slash, 30-degree arc and dot, link underline, the north half of every needle glyph, the goal mark of a Course, an invalid field border. 4.2:1 on surface-page in light mode, so never body-size text. */
-  --accent-text: var(--needle-600); /* ADDED. Red-orange used as text, for example a link on hover. 4.6:1 on surface-tint and 5.1:1 on surface-page (light); 4.9:1 and up (dark). */
-  --focus-ring: var(--ink-900); /* 2px solid outline, 3px offset (2px on fields) on every interactive element. 17:1 light, 13.4:1 dark. */
-  --focus-ring-inverse: var(--lume-200); /* Focus ring inside surface-inverse sections in light mode. 13.4:1 on black. */
-  --signal: var(--ink-900); /* The live mark: the completed run of a Track, the check on a receipt, major ticks on a dial band. Ink on light grounds, lume on black, as on the compass dial. Always paired with words. */
-  --tick-major: var(--ink-900); /* Major ticks of a Scale and the frame of a Plate. */
-  --tick-minor: var(--gray-450); /* Minor ticks of a Scale; 3:1 on every surface. */
-  --graticule: var(--warm-300); /* The plus-mark grid behind a Course plot. Decorative. */
+  --text-primary: var(--ink-900); /* Body copy, headings, labels. 17:1 on surface-page, 15.4:1 on surface-band (light); 15.6:1 and 14.6:1 (dark). */
+  --text-muted: var(--gray-600); /* Lede, eyebrows, hints, footer, the 30° W label. 6.0:1 on surface-page, 5.4:1 on surface-band (light); 6.7:1 and 6.3:1 (dark). Placeholders use it at full strength: 6.3:1 on surface-field (light), 7.0:1 (dark). */
+  --line: var(--warm-300); /* Decorative rules: band edges, ledger rows, Readout and people-list dividers, the rule under a Plate's plot, the footer link underline. Not for control borders (1.5:1). */
+  --line-control: var(--gray-450); /* Borders of inputs, selects and text areas. Against surface-field: 3.4:1 light, 3.6:1 dark. Against the ground outside: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark), so keep fields off a light band. Replaces line on fields. */
+  --accent: var(--needle-500); /* The one red-orange. Marks only, never text: logo slash, 30-degree arc and dot, link underline, the north half of every needle glyph, the goal mark of a Course, an invalid field border, the error diamond. As a mark: 4.2:1 on surface-page, 3.8:1 on surface-band, 4.4:1 on surface-field (light); 5.5:1, 5.2:1, 5.7:1 (dark). */
+  --focus-ring: var(--ink-900); /* 2px solid outline, 3px offset (2px on fields) on every interactive element. 17:1 on surface-page and 15.4:1 on surface-band (light); 13.4:1 and 12.6:1 (dark). Lume inside a dial band. */
+  --signal: var(--ink-900); /* The live mark: the completed run of a Track, and the rule and major ticks of a Scale on a dial band. Ink on light grounds, lume on black, as on the compass dial. Always paired with words. */
+  --tick-major: var(--text-primary); /* Major ticks of a Scale; the frame and title-block rules of a Plate. Same value as text-primary. */
+  --tick-minor: var(--line-control); /* Minor ticks of a Scale and a Track, the bearing line of a Course, the ground hatch of Footings. Decorative: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark). Same value as line-control. */
+  --graticule: var(--line); /* The plus-mark grid behind a Course plot. Decorative. Same value as line. */
   --number-fg: var(--surface-page); /* The numeral in a number square, in mono bold. */
-  --button-bg: var(--text-primary); /* Primary button fill (Review my website). On surface-inverse sections it flips to bone, as the site does. */
+  --button-bg: var(--text-primary); /* Primary action fill. Uses the current theme’s primary text color on both light and dark surfaces. */
   --button-fg: var(--surface-page); /* Primary button label. 17:1 light, 15.6:1 dark. */
-  --button-bg-hover: #373839; /* Primary button on hover: button-bg mixed 86% with the page. Label stays 11:1 or better. */
-  --number-bg: var(--text-primary); /* The black number square of a finding row. */
+  --number-bg: var(--text-primary); /* Fill of a number square: ledger rows, the waypoints of a Course and the footings of Footings. Ink on light grounds, bone on black. */
 }
 [data-theme="dark"] {
   --surface-page: var(--black-900);
   --surface-band: var(--black-850);
-  --surface-tint: var(--black-800);
   --surface-field: var(--black-950);
-  --surface-inverse: var(--black-900);
   --text-primary: var(--bone-100);
   --text-muted: var(--gray-350);
-  --text-inverse: var(--bone-100);
-  --text-inverse-muted: var(--gray-350);
   --line: var(--black-700);
   --line-control: var(--gray-650);
-  --line-inverse: var(--black-700);
   --accent: var(--needle-400);
-  --accent-text: var(--needle-400);
   --focus-ring: var(--lume-200);
-  --focus-ring-inverse: var(--lume-200);
   --signal: var(--lume-200);
-  --tick-major: var(--bone-100);
-  --tick-minor: var(--gray-650);
-  --graticule: var(--black-700);
+  --tick-major: var(--text-primary);
+  --tick-minor: var(--line-control);
+  --graticule: var(--line);
   --number-fg: var(--surface-page);
   --button-bg: var(--text-primary);
   --button-fg: var(--surface-page);
-  --button-bg-hover: #cdccc7;
   --number-bg: var(--text-primary);
 }
 :root {
-  --space-2: 2px; /* Gap between effort bars; underline padding under the nav link. */
-  --space-4: 4px; /* Hairline gaps; top margin of the submit row. */
-  --space-8: 8px; /* Label to field (site: 7px). */
-  --space-10: 10px; /* Hero website field to its arrow button; receipt icon to heading. */
-  --space-14: 14px; /* Icon to text in bullet lists and finding rows; submit row gap. */
-  --space-18: 18px; /* Form column gap; stacked step padding on phones. */
-  --space-22: 22px; /* Form row gap; rule to content in a step. */
-  --space-28: 28px; /* Nav padding; receipt padding; steps top margin. */
-  --space-34: 34px; /* Plate padding; inner padding of a dial band form. */
-  --space-40: 40px; /* Footer top padding. */
-  --space-48: 48px; /* Minimum band padding; footer bottom padding. */
-  --space-56: 56px; /* Step-row column gap at full width; minimum sample padding. */
-  --space-72: 72px; /* Hero column gap at full width. */
-  --space-88: 88px; /* Maximum band padding; intake column gap. */
-  --space-104: 104px; /* Hero bottom padding at full width. */
-  --space-112: 112px; /* Sample section padding at full width. */
-  --radius-xs: 1px; /* Effort bars. */
+  --space-2: 2px; /* Gap between the bars of a Gauge. Also between the two lines of a pair in body type (ledger note, People label). */
+  --space-4: 4px; /* Display label to its mono value: title-block cell, Track note. */
+  --space-8: 8px; /* Label to field; a value to its note; a mark or icon to its words. */
+  --space-10: 10px; /* Scale to its index line; label to arrow in a button; row padding in a ledger and a title block. Top and bottom padding of a field. */
+  --space-14: 14px; /* Number square to its text; index to eyebrow in a section head; side padding of a field; one paragraph to the next. */
+  --space-18: 18px; /* Heading to lede; padding above and below a Readout cell; row gap between wrapped actions. */
+  --space-22: 22px; /* Side padding of a button and a Readout cell; padding of a people cell; top and bottom padding of a Plate body. A rule to its label on a Track. */
+  --space-28: 28px; /* Header padding and the gap between nav links; side padding inside a Plate; gap between actions. */
+  --space-34: 34px; /* Section head to its content; content to its row of actions. Lower end of the column gaps. */
+  --space-40: 40px; /* Footer top padding; gap between Register columns. */
+  --space-48: 48px; /* Footer bottom padding; side padding of a preview card. */
+  --space-56: 56px; /* Smallest section padding, the low end of its clamp. Lower end of the hero's bottom padding. */
+  --space-72: 72px; /* Upper end of the hero column gap. */
+  --space-88: 88px; /* Not read by any rule. The 88px column gap of a two-column section is the top of gap-columns. */
+  --space-112: 112px; /* Hero bottom padding at full width. */
+  --radius-xs: 1px; /* Bars of a Gauge. */
   --radius-sm: 3px; /* Number squares. */
-  --radius-md: 4px; /* Buttons, fields, skip link, receipt. */
-  --radius-pill: 999px; /* Theme toggle and Print button only. */
-  --container: 1180px; /* Page column: width min(100% - 48px, 1180px). */
-  --container-report: 860px; /* Report column: min(100% - 32px, 860px). */
+  --radius-md: 4px; /* Buttons, fields and the skip link. */
+  --radius-pill: 999px; /* Pill radius retained for existing compact controls. */
+  --container: 1180px; /* Page column: width min(100% - 2 x gutter, container). At bp-phone and below the gutter is gutter-phone. */
+  --container-report: 860px; /* A narrower column for a long document: min(100% - 32px, 860px). No component uses it yet. */
   --gutter: 24px; /* Side margin of the page column. */
-  --gutter-phone: 16px; /* Side margin at 560px and below. */
+  --gutter-phone: 16px; /* Side margin of the page column at bp-phone and below. */
+  --band-pad: clamp(56px, 7vw, 96px); /* Top and bottom padding of every section. Fluid, so it lives here and not in spacing: 56px up to 800px wide, 96px from 1372px. */
+  --gap-columns: clamp(34px, 6vw, 88px); /* Gap between the two columns of a section, and between the two halves once they stack: 34px up to 567px wide, 88px from 1467px. */
   --tap-target: 44px; /* Minimum height and width of anything tappable. */
-  --bp-hero: 1200px; /* From here the compass is an object beside the headline (big hero). */
-  --bp-stack: 860px; /* Below this two-column sections stack. */
-  --bp-phone: 560px; /* Below this the hero stacks, compass on top, and buttons go full width. */
+  --control-height: 48px; /* Height of a button and of a single-line field. The header button alone sits at tap-target. */
+  --bp-hero: 1200px; /* Reserved: from this width up the compass becomes the big object beside the headline (object-hero-min to object-hero-max). Not built yet; no rule reads it. */
+  --bp-stack: 860px; /* At this width and below two-column sections and the Register stack, the header wraps its links under the logo when they no longer fit, and a drawing stops at drawing-max. */
+  --bp-phone: 560px; /* At this width and below: gutter-phone, the header keeps only the logo (112px) and the primary button, the hero stacks with the compass on top at object-phone, buttons in an actions row go full width, and the Readout, People list, form and Track turn to rows. */
+  --bp-plate: 440px; /* Measured on the Plate, not the window (a container query). At this sheet width and below the gauge drops under its ledger line and the title block puts its first cell on a row of its own. */
+  --drawing-max: 600px; /* Natural width of a Course or Footings drawing (its viewBox width). From bp-stack down a drawing, the ledger under it and a Plate in a two-column section stop here, so a number square in a plot is the same node as in the ledger. */
+  --fluid-display-xl: clamp(44px, 6vw, 78px); /* Fluid size of display-xl, the page headline. Set as font-size straight after font: var(--text-display-xl). 44px to 733px wide, then 6vw, 78px from 1300px. Its maximum must equal the style's fontSize. */
+  --fluid-display-md: clamp(38px, 4.22vw, 54px); /* Fluid size of display-md, section headings. Set as font-size straight after font: var(--text-display-md). 38px to 900px wide, then 4.22vw, 54px from 1280px. Its maximum must equal the style's fontSize. */
+  --tracking-display: 0.005em; /* Letter-spacing of the display styles, display-xl to display-xs, and of the sheet title in a title block. Set beside font: var(--text-<style>), because the font shorthand cannot carry it. */
+  --tracking-eyebrow: 0.14em; /* Letter-spacing of eyebrow and caption. Set beside font: var(--text-<style>). */
   --stroke-hair: 1px; /* Rules, Plate frames, title-block dividers, graticule. */
-  --stroke-mark: 1.5px; /* Course legs, the 30 degree arc, leaders, gauge outlines, control borders. */
+  --stroke-mark: 1.5px; /* Course legs, Footings piers, the 30 degree arc, leaders, gauge outlines, control borders and the link underline. */
   --tick-pitch: 8px; /* Distance between minor ticks on a Scale. */
   --tick-major-every: 5; /* A major tick every fifth minor: 40px. */
   --tick-minor-length: 5px; /* Length of a minor tick. */
   --tick-major-length: 11px; /* Length of a major tick. */
   --graticule-pitch: 40px; /* Spacing of plus marks behind a Course; equals one major tick. */
   --node: 20px; /* Number square on a Course and in a ledger row. */
-  --needle-ratio: 1 / 2.6; /* Width to length of the needle glyph, north half accent, south half ink. */
+  --needle-ratio: 1 / 2.6; /* Width to length of the needle glyph. North half accent, south half text-primary: ink on light, bone on the dial. Set a needle's height; its width follows by aspect-ratio. Never divide by it in calc(). */
   --object-overhang: 14%; /* How far a 3D canvas and its still extend past their box on each side, so the ground shadow can fade out. */
   --object-max: 520px; /* Largest 3D object box beside text below bp-hero. */
   --object-hero-min: 560px; /* Smallest big-hero object box (from bp-hero). */
@@ -139,6 +132,15 @@
   --view-top: polar 0.01, azim 0, dist 7, aperture 0; /* Straight down, no depth of field. Small sizes, the thank-you screen, icons. */
   --view-side: polar 68, azim 24, dist 6.4, aperture 0.03; /* Low and turned: a dramatic band image for inner pages. */
   --view-macro: polar 52, azim -22, dist 2.7, aperture 0.022; /* Close detail of the bezel and needle: About and craft moments. */
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* The landing of a letter in the spring cascade: it passes its line by about 7% (1.3px at 16px), comes back once and stops. Letters only. A drawn curve, not a simulated spring: see dyn-spring-needle for the object. */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1); /* Fast away, long stop, never past the mark. The arrow swap and the press. */
+  --ease-swing: ease-in-out; /* Slow at both ends, like a needle swinging about its mark. The hunting needle while a form sends. */
+  --motion-roll: 600ms; /* Time one letter takes to roll up one line, landing included. */
+  --motion-stagger: 26ms; /* Wait added per letter, by its index --i, so a label rolls left to right. A label is done after motion-roll plus this for each letter after the first. Keep the unit: it is multiplied inside calc(). */
+  --motion-swap: 500ms; /* The arrow leaving while its copy arrives. Starts with the first letter. */
+  --motion-press: 180ms; /* A pressed button setting down 1px, and coming back on release. */
+  --motion-hunt: 1600ms; /* One full swing of the needle on a sending button, there and back. The only motion that repeats, and only until the request settles. */
+  --motion-hunt-swing: 34deg; /* How far the sending needle swings to each side of north. A figure for a 16px glyph (4.5px at the tip); it is not dyn-needle-limit. */
   --dyn-turn: 30deg; /* How far the instrument is turned west. Never changes. */
   --dyn-needle-lean: 9deg; /* Most the needle leans toward the pointer or a finger. */
   --dyn-needle-limit: 22deg; /* Hard clamp on the needle swing under any kick. */
@@ -162,33 +164,29 @@
   --font-display: "DIN Condensed", "Barlow Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text-display-xl: 700 78px/0.9 var(--font-display); /* The one page headline (h1). Uppercase, balanced wrap. Fluid: clamp(44px, 6vw, 78px). */
-  --text-display-lg: 700 70px/0.92 var(--font-display); /* Report title. Fluid: clamp(2.6rem, 7vw, 4.4rem). */
-  --text-display-md: 700 54px/0.95 var(--font-display); /* Section headings (h2). Fluid: clamp(2.2rem, 4.4vw, 3.4rem). */
-  --text-display-sm: 700 32px/0.98 var(--font-display); /* Finding titles; Readout values; Plate titles. */
-  --text-display-xs: 700 30px/1 var(--font-display); /* Receipt heading; report section headings. */
-  --text-eyebrow: 700 16px/1.2 var(--font-display); /* Kicker above a heading, in text-muted. Uppercase. */
-  --text-eyebrow-sm: 700 13px/1.2 var(--font-display); /* Labels on the report: goal, Where to start, label and answer pairs, Page evidence. */
-  --text-lede: 400 19px/1.55 var(--font-body); /* Paragraph under the headline, text-muted, max 34em. */
+  --text-display-xl: 700 78px/0.92 var(--font-display); /* The one page headline (h1). Uppercase, balanced wrap. Fluid through fluid-display-xl. */
+  --text-display-md: 700 54px/0.95 var(--font-display); /* Display headings for Offer and Contact. Fluid through fluid-display-md. */
+  --text-display-sm: 700 32px/0.98 var(--font-display); /* Readout values, Register titles, People names, a heading on a Plate. */
+  --text-display-xs: 700 26px/1 var(--font-display); /* Stacked Readout values; a small heading beside a drawing. */
+  --text-eyebrow: 700 13px/1.2 var(--font-display); /* Short hero qualifier, Readout labels, Track stages and roles. Uppercase in text-muted. */
+  --text-caption: 700 11px/1.2 var(--font-display); /* Captions on a drawing and labels in a title block, in text-muted. Uppercase. The smallest lettering in the system. */
+  --text-section-title: 600 34px/1.12 var(--font-body); /* Sentence-case title for an editorial section. Also holds the name of the person behind the office. */
+  --text-entry-title: 600 24px/1.22 var(--font-body); /* An offer term or a short heading within a process. */
+  --text-lede: 400 19px/1.55 var(--font-body); /* Paragraph under a headline, in text-muted, at most 32em wide. */
   --text-body: 400 17px/1.55 var(--font-body); /* Page body copy. */
-  --text-body-report: 400 16.5px/1.6 var(--font-body); /* Report body copy; 10.5pt in print. */
-  --text-heading-sm: 600 17px/1.3 var(--font-body); /* Step titles and small headings (h3). */
-  --text-label: 600 16px/1.3 var(--font-body); /* Form labels; link text; finding titles in the index. */
-  --text-small: 400 15px/1.5 var(--font-body); /* Microcopy, hints, footer, nav link. */
-  --text-mono-sm: 400 13px/1.5 var(--font-mono); /* Effort tags, page evidence, report meta, the 30° W label (bold). */
-  --text-mono-md: 400 15px/1.4 var(--font-mono); /* Receipt reference. */
-  --text-mono-number: 700 15px/1 var(--font-mono); /* Numerals in the number square. */
+  --text-heading-sm: 600 17px/1.3 var(--font-body); /* Open ledger titles and small headings (h3). */
+  --text-label: 600 16px/1.3 var(--font-body); /* Form labels, button labels, text links. */
+  --text-label-sm: 600 15px/1.3 var(--font-body); /* Compact labels: a ledger row title in a Plate, the header button, an error message. */
+  --text-field: 400 16px/1.4 var(--font-body); /* Text typed into an input, select or text area. 16px is a floor: iOS zooms the page when a focused field is smaller. */
+  --text-small: 400 15px/1.5 var(--font-body); /* Hints, Register and People body, open ledger explanations, nav, footer. */
+  --text-mono-sm: 400 13px/1.5 var(--font-mono); /* Indexes, Readout notes, the footer bearing. */
+  --text-mono-sm-bold: 700 13px/1.5 var(--font-mono); /* The 30° W label over the compass and compact technical annotations. */
+  --text-mono-xs: 400 12px/1.4 var(--font-mono); /* Notes on a drawing: key lines on a Course and Footings, the line under a Track stage, Gauge words, title-block values. No sentence is set smaller. */
+  --text-mono-number: 700 11px/1 var(--font-mono); /* Numerals in a number square, on a Course and in a ledger. */
 }
 .display-xl {
   font-family: var(--font-display);
   font-size: 78px;
-  line-height: 0.9;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-}
-.display-lg {
-  font-family: var(--font-display);
-  font-size: 70px;
   line-height: 0.92;
   font-weight: 700;
   letter-spacing: 0.005em;
@@ -209,24 +207,38 @@
 }
 .display-xs {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1;
   font-weight: 700;
   letter-spacing: 0.005em;
 }
 .eyebrow {
   font-family: var(--font-display);
-  font-size: 16px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-.eyebrow-sm {
-  font-family: var(--font-display);
   font-size: 13px;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: 0.14em;
+}
+.caption {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.section-title {
+  font-family: var(--font-body);
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.entry-title {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .lede {
   font-family: var(--font-body);
@@ -239,13 +251,6 @@
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.55;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.body-report {
-  font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.6;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -263,6 +268,20 @@
   font-weight: 600;
   letter-spacing: 0;
 }
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.field {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .small {
   font-family: var(--font-body);
   font-size: 15px;
@@ -277,16 +296,23 @@
   font-weight: 400;
   letter-spacing: 0;
 }
-.mono-md {
+.mono-sm-bold {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.mono-xs {
+  font-family: var(--font-mono);
+  font-size: 12px;
   line-height: 1.4;
   font-weight: 400;
   letter-spacing: 0;
 }
 .mono-number {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 11px;
   line-height: 1;
   font-weight: 700;
   letter-spacing: 0;
