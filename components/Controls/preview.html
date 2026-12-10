@@ -1,47 +1,79 @@
-<!-- @dsCard group="Controls" height=500 subtitle="Buttons, link and fields with every state. Hover any button or link to see the spring cascade; focus is forced with a class." -->
 <!doctype html>
-<html lang="en">
+<!-- @dsCard group="Controls" height=600 subtitle="Filled primary, outlined secondary and text tertiary. Try keyboard focus or view at phone width." -->
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<title>Controls — preview</title>
-<style>
-.wrap { padding: var(--space-34) var(--space-48); display: grid; gap: var(--space-28); }
-.row { display: flex; flex-wrap: wrap; gap: var(--space-14); align-items: center; }
-.cap { width: 100%; margin: 0 0 calc(-1 * var(--space-10)); }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-22); align-items: start; }
-.dial { padding: var(--space-22) var(--space-28); margin: 0 calc(-1 * var(--space-28)); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controls · 30West</title>
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../bundle.css">
+  <script defer src="../bundle.js"></script>
+  <style>
+    .controls-preview { width: min(var(--container), 100% - 2 * var(--gutter-phone)); margin-inline: auto; padding-block: var(--space-40); }
+    .controls-preview h1 { margin-bottom: var(--space-28); }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: var(--stroke-hair) solid var(--line); }
+    .tier { display: grid; grid-template-rows: auto 1fr auto; align-items: start; justify-items: start; padding: var(--space-22); min-width: 0; }
+    .tier + .tier { border-inline-start: var(--stroke-hair) solid var(--line); }
+    .tier h2, .states h2 { margin: 0; font: var(--text-heading-sm); }
+    .tier p { margin: var(--space-8) 0 var(--space-18); color: var(--text-muted); }
+    .tier .w30-link { align-self: end; margin-block-end: var(--space-10); }
+    .tier .w30-button { max-width: 100%; padding-inline: var(--space-14); white-space: normal; }
+    .states { display: grid; gap: var(--space-18); padding-block: var(--space-28); }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-18); }
+    .sending { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-14); }
+    @media (max-width: 740px) {
+      .tiers, .fields { grid-template-columns: 1fr; }
+      .tier { padding-inline: 0; }
+      .tier + .tier { border-inline-start: 0; border-block-start: var(--stroke-hair) solid var(--line); }
+      .tier .w30-button { width: 100%; }
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => window.ThirtyWest?.cascade());
+  </script>
 </head>
 <body>
-<div class="wrap">
-  <div class="row">
-    <p class="w30-eyebrow cap">Primary, quiet and link · default, hover, focus, sending, disabled</p>
-    <button class="w30-button" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button>
-    <button class="w30-button is-hover" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button>
-    <button class="w30-button is-focus" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button>
-    <button class="w30-button is-sending" aria-busy="true"><span class="w30-needle w30-needle--east" aria-hidden="true"></span> Sending</button>
-    <button class="w30-button" disabled aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button>
-  </div>
-  <div class="row">
-    <button class="w30-button w30-button--quiet" aria-label="Review my website"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>v</b></span><span class="c" style="--i:3"><b>i</b></span><span class="c" style="--i:4"><b>e</b></span><span class="c" style="--i:5"><b>w</b></span></span><span class="w"><span class="c" style="--i:6"><b>m</b></span><span class="c" style="--i:7"><b>y</b></span></span><span class="w"><span class="c" style="--i:8"><b>w</b></span><span class="c" style="--i:9"><b>e</b></span><span class="c" style="--i:10"><b>b</b></span><span class="c" style="--i:11"><b>s</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>t</b></span><span class="c" style="--i:14"><b>e</b></span></span></span></button>
-    <button class="w30-button w30-button--quiet is-hover" aria-label="Review my website"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>v</b></span><span class="c" style="--i:3"><b>i</b></span><span class="c" style="--i:4"><b>e</b></span><span class="c" style="--i:5"><b>w</b></span></span><span class="w"><span class="c" style="--i:6"><b>m</b></span><span class="c" style="--i:7"><b>y</b></span></span><span class="w"><span class="c" style="--i:8"><b>w</b></span><span class="c" style="--i:9"><b>e</b></span><span class="c" style="--i:10"><b>b</b></span><span class="c" style="--i:11"><b>s</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>t</b></span><span class="c" style="--i:14"><b>e</b></span></span></span></button>
-    <a class="w30-link" href="#" aria-label="Read a full sample report"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>a</b></span><span class="c" style="--i:3"><b>d</b></span></span><span class="w"><span class="c" style="--i:4"><b>a</b></span></span><span class="w"><span class="c" style="--i:5"><b>f</b></span><span class="c" style="--i:6"><b>u</b></span><span class="c" style="--i:7"><b>l</b></span><span class="c" style="--i:8"><b>l</b></span></span><span class="w"><span class="c" style="--i:9"><b>s</b></span><span class="c" style="--i:10"><b>a</b></span><span class="c" style="--i:11"><b>m</b></span><span class="c" style="--i:12"><b>p</b></span><span class="c" style="--i:13"><b>l</b></span><span class="c" style="--i:14"><b>e</b></span></span><span class="w"><span class="c" style="--i:15"><b>r</b></span><span class="c" style="--i:16"><b>e</b></span><span class="c" style="--i:17"><b>p</b></span><span class="c" style="--i:18"><b>o</b></span><span class="c" style="--i:19"><b>r</b></span><span class="c" style="--i:20"><b>t</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
-    <a class="w30-link is-hover" href="#" aria-label="Read a full sample report"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>a</b></span><span class="c" style="--i:3"><b>d</b></span></span><span class="w"><span class="c" style="--i:4"><b>a</b></span></span><span class="w"><span class="c" style="--i:5"><b>f</b></span><span class="c" style="--i:6"><b>u</b></span><span class="c" style="--i:7"><b>l</b></span><span class="c" style="--i:8"><b>l</b></span></span><span class="w"><span class="c" style="--i:9"><b>s</b></span><span class="c" style="--i:10"><b>a</b></span><span class="c" style="--i:11"><b>m</b></span><span class="c" style="--i:12"><b>p</b></span><span class="c" style="--i:13"><b>l</b></span><span class="c" style="--i:14"><b>e</b></span></span><span class="w"><span class="c" style="--i:15"><b>r</b></span><span class="c" style="--i:16"><b>e</b></span><span class="c" style="--i:17"><b>p</b></span><span class="c" style="--i:18"><b>o</b></span><span class="c" style="--i:19"><b>r</b></span><span class="c" style="--i:20"><b>t</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
-  </div>
-  <div class="grid">
-    <div class="w30-field"><label for="a">Your website</label><input class="w30-input" id="a" placeholder="yourbusiness.com"></div>
-    <div class="w30-field"><label for="b">Your website</label><input class="w30-input is-focus" id="b" value="sampleheatingandair.example"></div>
-    <div class="w30-field"><label for="c">Email address</label><input class="w30-input" id="c" value="pat@sample" aria-invalid="true" aria-describedby="ce"><span class="w30-error" id="ce"><span class="w30-needle" aria-hidden="true"></span>Check the address: it needs a domain.</span></div>
-    <div class="w30-field"><label for="d">Email address</label><input class="w30-input" id="d" placeholder="you@yourbusiness.com" aria-describedby="dh"><span class="w30-hint" id="dh">Where we’ll follow up with you.</span></div>
-  </div>
-  <div class="w30-dial dial" data-theme="dark">
-    <div class="row">
-      <button class="w30-button" aria-label="Talk to the office"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>T</b></span><span class="c" style="--i:1"><b>a</b></span><span class="c" style="--i:2"><b>l</b></span><span class="c" style="--i:3"><b>k</b></span></span><span class="w"><span class="c" style="--i:4"><b>t</b></span><span class="c" style="--i:5"><b>o</b></span></span><span class="w"><span class="c" style="--i:6"><b>t</b></span><span class="c" style="--i:7"><b>h</b></span><span class="c" style="--i:8"><b>e</b></span></span><span class="w"><span class="c" style="--i:9"><b>o</b></span><span class="c" style="--i:10"><b>f</b></span><span class="c" style="--i:11"><b>f</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>c</b></span><span class="c" style="--i:14"><b>e</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></button>
-      <button class="w30-button w30-button--quiet" aria-label="Review my website"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>v</b></span><span class="c" style="--i:3"><b>i</b></span><span class="c" style="--i:4"><b>e</b></span><span class="c" style="--i:5"><b>w</b></span></span><span class="w"><span class="c" style="--i:6"><b>m</b></span><span class="c" style="--i:7"><b>y</b></span></span><span class="w"><span class="c" style="--i:8"><b>w</b></span><span class="c" style="--i:9"><b>e</b></span><span class="c" style="--i:10"><b>b</b></span><span class="c" style="--i:11"><b>s</b></span><span class="c" style="--i:12"><b>i</b></span><span class="c" style="--i:13"><b>t</b></span><span class="c" style="--i:14"><b>e</b></span></span></span></button>
-      <a class="w30-link" href="#" aria-label="Read a full sample report"><span class="w30-cas" aria-hidden="true"><span class="w"><span class="c" style="--i:0"><b>R</b></span><span class="c" style="--i:1"><b>e</b></span><span class="c" style="--i:2"><b>a</b></span><span class="c" style="--i:3"><b>d</b></span></span><span class="w"><span class="c" style="--i:4"><b>a</b></span></span><span class="w"><span class="c" style="--i:5"><b>f</b></span><span class="c" style="--i:6"><b>u</b></span><span class="c" style="--i:7"><b>l</b></span><span class="c" style="--i:8"><b>l</b></span></span><span class="w"><span class="c" style="--i:9"><b>s</b></span><span class="c" style="--i:10"><b>a</b></span><span class="c" style="--i:11"><b>m</b></span><span class="c" style="--i:12"><b>p</b></span><span class="c" style="--i:13"><b>l</b></span><span class="c" style="--i:14"><b>e</b></span></span><span class="w"><span class="c" style="--i:15"><b>r</b></span><span class="c" style="--i:16"><b>e</b></span><span class="c" style="--i:17"><b>p</b></span><span class="c" style="--i:18"><b>o</b></span><span class="c" style="--i:19"><b>r</b></span><span class="c" style="--i:20"><b>t</b></span></span></span><span class="w30-ico" aria-hidden="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
-      <div class="w30-field" style="flex:1;min-width:200px"><input class="w30-input is-focus" aria-label="Your website" value="sampleheatingandair.example"></div>
+  <main class="controls-preview">
+    <h1 class="w30-display">CTA hierarchy</h1>
+    <div class="tiers">
+      <section class="tier" aria-labelledby="primary-title">
+        <h2 id="primary-title">Primary</h2>
+        <p>Start the main task of the section.</p>
+        <a class="w30-button" href="https://30west-review.rmgtx.workers.dev/#talk">
+          Contact us
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h13.17l-4.58-4.59L14 5l7 7-7 7-1.41-1.41L17.17 13H4z"/></svg>
+        </a>
+      </section>
+      <section class="tier" aria-labelledby="secondary-title">
+        <h2 id="secondary-title">Secondary</h2>
+        <p>Offer a distinct alternative, such as exporting a report.</p>
+        <button class="w30-button w30-button--quiet" type="button" onclick="window.print()">Print or save as PDF</button>
+      </section>
+      <section class="tier" aria-labelledby="tertiary-title">
+        <h2 id="tertiary-title">Tertiary</h2>
+        <p>Offer a next step beside the cost survey.</p>
+        <a class="w30-link" href="https://30west-review.rmgtx.workers.dev/#talk">Ask about a growth decision</a>
+      </section>
     </div>
-  </div>
-</div>
+    <section class="states" aria-labelledby="form-states">
+      <h2 id="form-states">Form states</h2>
+      <div class="fields">
+        <div class="w30-field">
+          <label for="review-website">Your website</label>
+          <input class="w30-input" id="review-website" placeholder="yourbusiness.com" aria-describedby="website-hint">
+          <span class="w30-hint" id="website-hint">The current site you’d like us to review.</span>
+        </div>
+        <div class="w30-field">
+          <label for="contact-email">Email</label>
+          <input class="w30-input" type="email" id="contact-email" value="pat" aria-invalid="true" aria-describedby="email-error">
+          <span class="w30-error" id="email-error"><span class="w30-needle" aria-hidden="true"></span>Enter an email address with a domain.</span>
+        </div>
+      </div>
+      <div class="sending">
+        <button class="w30-button" type="button" disabled aria-busy="true">Send message</button>
+        <span class="w30-hint" role="status">Sending your message…</span>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

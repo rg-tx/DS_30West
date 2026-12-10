@@ -333,7 +333,7 @@
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
 }
-.practice-service { margin-top: var(--space-22); border-top: 1px solid var(--antique-gold); padding-top: var(--space-18); }
+.practice-service { margin-top: var(--space-22); border-top: 1px solid #b08d57; padding-top: var(--space-18); }
 .practice-service h3 { margin: 0; font: var(--text-display-sm); font-size: clamp(27px, 2.45vw, 36px); letter-spacing: -.015em; }
 .practice-service p { max-width: 49ch; margin: var(--space-10) 0 0; color: var(--text-muted); font: var(--text-body); text-wrap: pretty; }
 .practice-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.38; object-fit: cover; }

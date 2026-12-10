@@ -9,8 +9,13 @@
     for (var n = 0; n < list.length; n++) {
       var el = list[n];
       if (el.querySelector(".w30-cas") || el.querySelector(".w30-needle")) continue;
-      var svg = el.querySelector("svg");
-      var label = el.textContent.replace(/\s+/g, " ").trim();
+      var svg = el.querySelector(":scope > svg");
+      var labelSource = el.querySelector("[data-cascade-label]") || el;
+      var labelNodes = Array.from(labelSource.childNodes).filter(node =>
+        node.nodeType === Node.TEXT_NODE ||
+        (node.nodeType === Node.ELEMENT_NODE && !node.matches('svg, [aria-hidden="true"]'))
+      );
+      var label = labelNodes.map(node => node.textContent).join("").replace(/\s+/g, " ").trim();
       if (!label) continue;
       var cas = document.createElement("span");
       cas.className = "w30-cas";
@@ -32,16 +37,19 @@
         }
         cas.appendChild(word);
       }
-      el.textContent = "";
-      el.setAttribute("aria-label", label);
-      el.appendChild(cas);
+      if (!el.hasAttribute("aria-label")) {
+        var accessibleLabel = labelSource === el ? label : el.innerText.replace(/\s+/g, " ").trim();
+        el.setAttribute("aria-label", accessibleLabel);
+      }
+      labelNodes[0].before(cas);
+      labelNodes.forEach(node => node.remove());
       if (svg) {
         var ico = document.createElement("span");
         ico.className = "w30-ico";
         ico.setAttribute("aria-hidden", "true");
+        svg.replaceWith(ico);
         ico.appendChild(svg);
         ico.appendChild(svg.cloneNode(true));
-        el.appendChild(ico);
       }
     }
   }

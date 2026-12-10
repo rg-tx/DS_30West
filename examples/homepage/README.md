@@ -1,6 +1,6 @@
-# 30West consulting homepage example
+# Archived 30West consulting homepage example
 
-This example preserves the homepage at the point when the website and Worker moved into their own repository. For component work, the example consists of [index.html](index.html), [homepage.css](homepage.css) and [homepage.js](homepage.js). Production website changes belong in the dedicated website repository.
+This example preserves the homepage at the point when the website and Worker moved into their own repository. Use the [current composition](../../components/HomePage/README.md), [Editorial Index preview](../../components/SiteChrome/preview.html) and [CTA examples](../../components/Controls/preview.html) for new work. The archive consists of [index.html](index.html), [homepage.css](homepage.css) and [homepage.js](homepage.js). Production website changes belong in the dedicated website repository.
 
 ## Build and serve
 

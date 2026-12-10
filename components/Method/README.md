@@ -1,9 +1,11 @@
-# How we work
+# Full Lume · How we work
 
-The Fort Worth Stock Yards sign opens the section. The owner and team listen to the people doing the work, test an operating change or compare growth options, then choose the next move. Keep each passage, its white Lucide icon and its editorial photograph in the same ordered list item. “Contact us” follows the final pair.
+Use a continuous `lume-200` field with ink text. On desktop, set the large heading and one service-counter photograph on the left and the complete three-step sequence on the right. Ink rules separate the rows. On phones, read the heading, image and steps in that order in one column.
 
-On a roomy desktop with motion enabled, both columns share a sticky frame. Each pixel of scroll lifts the left text panels one pixel and lowers the right photographs one pixel. The middle text panel uses the light paper surface so its leading edge is visible during the transition. Scrolling back reverses both movements and brings each passage back to its photograph.
+1. **Bring one snag or decision.** Start with an example from the business and listen to the people doing the work.
+2. **Compare the options together.** Test a handoff or compare what a growth choice takes in cash, time and people.
+3. **Agree on the next move.** Choose one change to try or name the question to answer before committing.
 
-Compact views, reduced motion, printing and script-free pages keep each photograph alongside its passage in normal reading order. The full landmark lettering, schedule, card and pen should remain legible at 320px.
+The approved image shows three people reviewing a job schedule and work orders at a service counter. Preserve enough of the people and the paperwork to make the work recognizable. Keep the three steps together and let the whole section participate in the homepage stack. Use the global navigation and dedicated contact section for the consultation route.
 
-Review the [component](preview.html) and [complete homepage](../../examples/homepage/index.html#how). [Photography guide](../../assets/Photography/STYLE.md)
+[Live Full Lume](https://30west-review.rmgtx.workers.dev/#how) · [Photography guide](../../assets/Photography/STYLE.md) · [Earlier process example](preview.html)

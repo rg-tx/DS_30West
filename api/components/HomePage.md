@@ -1,3 +1,3 @@
 # HomePage
 
-[Usage and source](../../components/HomePage/README.md) · [Working example](../../components/HomePage/preview.html)
+[Current composition](../../components/HomePage/README.md) · [Archived browser example](../../components/HomePage/preview.html)

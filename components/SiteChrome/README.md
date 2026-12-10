@@ -1,7 +1,42 @@
 # SiteChrome
 
-The consulting header combines the 30West wordmark with “What we do,” “How we work,” “Who we are” and the contact action “Contact us.” Keep the skip link before the header and point the contact action to the conversation form. On a narrow screen the section links move into a native Menu disclosure while the contact action stays visible. [Working example](preview.html)
+## Editorial Index
 
-The footer pairs the small wordmark with Fort Worth, Texas. The free website review at `/review/` is its only link. Keep the 44-pixel target and the shared tertiary hover and focus treatment. Apply `ThirtyWest.cascade()` once the markup is present. [Consulting homepage](../../examples/homepage/index.html)
+Editorial Index is the standard global navigation for the consulting homepage. Use the current 30West wordmark, warm paper, a single hairline, and compact IBM Plex Sans labels. Keep the header in document flow. The wordmark returns to the top on the homepage and to the homepage from a supporting route. Leave a keyboard skip link before the header. [Shipped homepage](https://30west-review.rmgtx.workers.dev/) · [Interactive preview](preview.html)
 
-On desktop the right margin provides graduated ruler marks for the page sections. The current stop has a label and longer mark. Reserve the rail for viewports with room for its own margin.
+### Desktop · 741 px and wider
+
+Place the 132 px wordmark at the left, the three section links in the center, and **Contact us →** at the right on the same baseline. Keep the right link a quiet route to the form. Give only the section selected by the current URL fragment an accent rule.
+
+![Editorial Index at 1440 px with the 30West wordmark, centered section links and Contact us on the right](desktop.png)
+
+### Mobile · 740 px and narrower
+
+Show the wordmark and a single two-line **Menu** icon with a 44 × 44 px hit area. The icon becomes an X when expanded. Open a tray in the page flow beneath that row. Keep every label left-aligned in one column with matching padding and at least 44 px of row height. Finish with a full-width **Contact us** row in `ink-900` with white text. The mobile contact row has a text-only label.
+
+| Closed | Open |
+| --- | --- |
+| ![Wordmark and two-line Menu icon at 390 px](mobile-closed.png) | ![Open mobile tray with three section links above the black Contact us row](mobile-open.png) |
+
+### Routes and interaction
+
+| Order | Label | Destination |
+| --- | --- | --- |
+| 1 | What we do | `#work` |
+| 2 | How we work | `#how` |
+| 3 | Who we are | `#office` |
+| 4 | Contact us | `#talk` |
+
+- Share one set of links across both layouts. Keep the cost survey in the page sequence. On a supporting route with a local task, use the same wordmark, spacing and compact type with the relevant local link, such as **See what you get** on Website Review.
+- Keep section links as native anchors. Set `aria-current="location"` from the matching fragment. On an unfragmented URL, all section links use the resting state.
+- Use a native button with the accessible name **Menu**, `aria-expanded` and `aria-controls`. When closed, its tray is hidden from sight, keyboard and assistive technology. With JavaScript unavailable, all four links stay reachable and the toggle stays hidden.
+- Enter and Space operate the toggle. Escape closes the tray and returns focus to Menu. Clicking outside or moving focus beyond the header closes it. Selecting a link closes the tray and puts focus on the destination. Preserve browser history and repeat fragment navigation.
+- Keep each text action’s accessible label stable and apply the shared letter roll on hover and keyboard focus. Follow the reduced-motion preference. The Menu icon switches states instantly. [CTA hierarchy and controls](../Controls/README.md)
+
+In the interactive preview, check 1440, 390 and 320 px. Verify the single-column layout, focus return on Escape, section routing, reduced motion, and the link fallback without JavaScript. [Preview source](preview.html) · [Styles](header.css) · [Behavior](header.js)
+
+## Lume Field footer
+
+Use `lume-200` as the full-width surface with an oversized ink 30West wordmark as the return-to-top link. Keep the utility line compact, with Fort Worth, Texas, **Free website review** as a tertiary link, and **Photo credits** as a quieter underlined utility. Align the links beside the location at desktop sizes and below it on narrow screens. The footer is the final overlapping panel and uses the same grain edge and motion preferences as the other homepage panels. [Shipped footer](https://30west-review.rmgtx.workers.dev/#footer)
+
+Open attribution in a titled **Photo credits** interstitial with a visible Close action and Escape support. Restore focus to the footer link when it closes. Keep the anchor’s standalone credits destination working without dialog support, with **Back to footer** returning to `#footer`. [Standalone photo credits](https://30west-review.rmgtx.workers.dev/photo-credits/)

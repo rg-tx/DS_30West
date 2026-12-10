@@ -1,13 +1,13 @@
 # Accessibility and changes
 
-The consulting homepage uses warm paper, a dark Fort Worth process section and an ink contact section. The following figures are the recorded palette checks. Each color token includes its source ratio.
+The consulting homepage combines warm paper, ink, a Full Lume process section and a warm-paper City Frame contact form. The following figures are the recorded palette checks. Each color token includes its source ratio.
 
 ## Reading and interaction on the office page
 
 - Give each section an informative heading and keep its content next in the reading order. Check the order again in the single-column layout.
-- Label the required message and optional name visibly. Keep the direct email link reachable by keyboard. Associate an error with its field and keep its explanation available as text.
-- Preserve the visible keyboard focus ring on links, fields and buttons. Keep the compass still under reduced motion.
-- The page starts with the hero and reads as ordinary HTML when scripting is unavailable.
+- Use visible labels for required Name, Email and message fields. Mark Business type and Company name optional. Focus the receipt after a confirmed send, or the error with a retry path after a failure.
+- Preserve visible focus on links, fields and buttons. Editorial Index supports Escape and moves focus to the chosen section. The Photo credits dialog returns focus to its opener when closed.
+- Keep the compass still and the sections in normal flow under reduced motion. The mobile nav links, section reading order and direct email fallback stay available with JavaScript off.
 
 ## Recorded palette comparisons
 

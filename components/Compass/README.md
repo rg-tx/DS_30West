@@ -5,7 +5,7 @@ The hero instrument: a machined field compass turned 30° west, rendered live in
 ## Use it
 
 - On the home page hero, as the page's one live 3D scene.
-- As a still (no script) anywhere the brand needs its mark as an object: thank-you screen, inner pages, social crops. Pick a camera view from the 3D system.
+- As a still on inner pages that need the instrument as an object. Pick a camera view from the 3D system. Use the approved wordmark artwork for the homepage share card. [Share artwork](../../assets/Logos/README.md#homepage-share-card)
 
 ## Don't
 

@@ -1,5 +1,17 @@
-# Contact us
+# City Frame · Contact us
 
-Use a distinct section with a visible heading, Name, Email and Message labels and one primary action. On desktop the introduction and fields sit side by side. On phones the heading and fields follow in reading order. Keep the keyboard focus outline and the dark section's readable field borders.
+Set a full-width monochrome Fort Worth skyline behind the leading edge of an opaque warm-paper form sheet. The heading and short invitation sit beside the form on wide screens. Stack the heading above the form at 760px and switch the fields to a single column at 480px. Keep labels and field borders readable over the paper.
 
-The review build allows typing and keeps Send message disabled. This component has no delivery endpoint or mail-app action. Edit the [canonical section](../../examples/homepage/index.html#talk) and run the preview sync tool. [Working example](preview.html)
+| Field | Rule |
+| --- | --- |
+| Name | Required |
+| Email | Required, with email input and autocomplete |
+| Business type | Optional, visibly marked |
+| Company name | Optional, visibly marked |
+| What would you like to talk through? | Required, multiline |
+
+**Send message** is the sole primary action. During submission, announce the pending state and temporarily disable the button. The consulting Worker accepts the request when it can send the internal email. Only then replace the form with the **Message sent** receipt and move focus to it. Tell the visitor 30West will reply by email.
+
+On failure, preserve entered values, re-enable the submit action and focus a message with a retry path. When JavaScript is unavailable, give the visitor the direct office email. Keep this consulting flow distinct from the [website review intake](https://30west-review.rmgtx.workers.dev/review/).
+
+[Live City Frame](https://30west-review.rmgtx.workers.dev/#talk) · [CTA rules](../Controls/README.md) · [Earlier non-submitting contact example](preview.html)

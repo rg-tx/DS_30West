@@ -17,6 +17,8 @@
     "components/Compass/runtime/three-LICENSE.txt",
     "components/CompassViews/README.md",
     "components/Controls/README.md",
+    "components/Controls/desktop.png",
+    "components/Controls/mobile.png",
     "components/ConversationBand/README.md",
     "components/Course/README.md",
     "components/Footings/README.md",
@@ -29,6 +31,11 @@
     "components/Register/README.md",
     "components/Scale/README.md",
     "components/SiteChrome/README.md",
+    "components/SiteChrome/desktop.png",
+    "components/SiteChrome/header.css",
+    "components/SiteChrome/header.js",
+    "components/SiteChrome/mobile-closed.png",
+    "components/SiteChrome/mobile-open.png",
     "components/SurveyChart/README.md",
     "components/Track/README.md",
     "components/bundle.css",
@@ -59,12 +66,12 @@
     {
       "name": "Controls",
       "group": "Controls",
-      "summary": "Buttons, the text link and form fields, with their states."
+      "summary": "Primary filled actions, secondary outlines and contextual tertiary links share a keyboard-accessible letter roll."
     },
     {
       "name": "ConversationBand",
       "group": "Compositions",
-      "summary": "A dedicated Contact us section has visible Name, Email and Message fields and a single Send message action. Delivery is deferred in the review build."
+      "summary": "City Frame places a five-field consulting form over a Fort Worth skyline, with a single Send message action and a focused confirmation."
     },
     {
       "name": "Course",
@@ -79,23 +86,23 @@
     {
       "name": "HomePage",
       "group": "Pages",
-      "summary": "The compass opening leads to operations and growth services, the Fort Worth process, a sourced financial chart, the team and Contact us.",
+      "summary": "The archived website-split example precedes the current compass, Sundance Inset, Full Lume, Signal, team, City Frame and Lume Field composition documented in HomePage.",
       "page": true
     },
     {
       "name": "Method",
       "group": "Compositions",
-      "summary": "The Fort Worth gateway introduces three short passages paired with office photography. On desktop, the text and photos move in opposite directions as the reader scrolls."
+      "summary": "Full Lume pairs a service-counter handoff photograph with three numbered steps on a continuous lume field."
     },
     {
       "name": "Offer",
       "group": "Compositions",
-      "summary": "Two services explain how the team improves operations and helps owners weigh growth opportunities, beside a daylight office photograph."
+      "summary": "Sundance Inset presents two services in a warm-paper inset over a full-bleed Fort Worth photograph with red line icons."
     },
     {
       "name": "Office",
       "group": "Compositions",
-      "summary": "The consulting team and its operations work are introduced beside the managing partner’s portrait, role and published words."
+      "summary": "Travis Fairbairn’s supplied portrait and managing partner introduction sit alongside an explanation of the team’s operations work."
     },
     {
       "name": "Plate",
@@ -120,12 +127,12 @@
     {
       "name": "SiteChrome",
       "group": "Compositions",
-      "summary": "The wordmark, section navigation and contact link lead from the header. The footer links to the separate website review."
+      "summary": "Editorial Index centers three routes on desktop and opens from one icon on phones. Lume Field carries the oversized wordmark and Photo credits."
     },
     {
       "name": "SurveyChart",
       "group": "Drawing layer",
-      "summary": "Directly labelled survey percentages use a graduated 0–100% scale, one green result and horizontal rows on narrow figures."
+      "summary": "Signal presents an oversized lume reading and horizontal survey tracks on a common 0–100% scale. The generic chart also supports columns."
     },
     {
       "name": "Track",
