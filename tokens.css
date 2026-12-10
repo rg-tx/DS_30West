@@ -3,7 +3,6 @@
   --antique-gold: #b08d57; /* A quiet editorial rule on the consulting homepage, drawn from the supplied 30West palette. */
   --warm-50: #fafaf8; /* Raw. Warm off-white: the page ground in light mode. Use through surface-page, never directly. */
   --warm-100: #efefeb; /* Raw. Light warm gray of the alternating bands. Use through surface-band. */
-  --warm-150: #edede9; /* Raw. Warm tint from the old site's callouts. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
   --warm-300: #d6d6d1; /* Raw. Rules and dividers in light mode. Use through line. */
   --gray-450: #8a8b8d; /* Raw. Control borders in light mode, 3.4:1 on white. Use through line-control. */
   --gray-600: #5f6064; /* Raw. Secondary text in light mode. Use through text-muted. */
@@ -14,13 +13,12 @@
   --black-950: #0c0d0f; /* Raw. Field fill on black. Use through surface-field (dark). */
   --black-900: #111214; /* Raw. The black of the dial: the dark page and the dial band. Use through surface-page (dark). */
   --black-850: #17191c; /* Raw. Raised band on black. Use through surface-band (dark). */
-  --black-800: #1c1e21; /* Raw. Tint on black. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
   --black-700: #2e3135; /* Raw. Rules on black. Use through line (dark). */
   --white: #ffffff; /* Raw. Light field fill. Use through surface-field. */
   --needle-500: #d8432b; /* Raw. The red-orange accent in light mode: logo slash, 30-degree arc, link underlines. Use through accent. */
   --needle-400: #f0583d; /* Raw. The red-orange accent on black; also the enamel of the compass's 30-degree bezel sector. Use through accent (dark). */
-  --needle-600: #c13b24; /* Raw. The accent darkened enough to be read as text (5.1:1 on surface-page, 4.6:1 on surface-band). Not aliased: accent-text was removed because the system sets no red-orange text. Kept until the palette is next reviewed. */
-  --lume-200: #bde5b3; /* Raw. Watch-lume green: the focus ring and the live mark on black, and the luminous ticks baked into the compass dial. Use through focus-ring and signal. */
+  --needle-600: #c13b24; /* Raw. Dark needle red for a link underline on Full Lume. The link label stays ink. */
+  --lume-200: #bde5b3; /* Raw. Watch-lume green. The Full Lume process section uses it as its field with ink text. It also highlights the leading survey measure, lights the compass ticks and supplies focus-ring and signal on dark grounds. */
   --surface-page: var(--warm-50); /* Page background, and the ground of a dial band under data-theme="dark". Bands alternate surface-page and surface-band; a page ends with one dial band. */
   --surface-band: var(--warm-100); /* Full-width band that alternates with surface-page. Carries a 1px line top and bottom. */
   --surface-field: var(--white); /* Inputs, selects and text areas. */
@@ -86,7 +84,7 @@
   --gap-columns: clamp(34px, 6vw, 88px); /* Gap between the two columns of a section, and between the two halves once they stack: 34px up to 567px wide, 88px from 1467px. */
   --tap-target: 44px; /* Minimum height and width of anything tappable. */
   --control-height: 48px; /* Height of a button and of a single-line field. The header button alone sits at tap-target. */
-  --bp-hero: 1200px; /* Reserved: from this width up the compass becomes the big object beside the headline (object-hero-min to object-hero-max). Not built yet; no rule reads it. */
+  --bp-hero: 1200px; /* At this width the desktop hero gives the compass a larger column and sizes it between object-hero-min and object-hero-max. The homepage media query uses the matching 1200px value. */
   --bp-stack: 860px; /* At this width and below two-column sections and the Register stack, the header wraps its links under the logo when they no longer fit, and a drawing stops at drawing-max. */
   --bp-phone: 560px; /* At this width and below: gutter-phone, the header keeps only the logo (112px) and the primary button, the hero stacks with the compass on top at object-phone, buttons in an actions row go full width, and the Readout, People list, form and Track turn to rows. */
   --bp-plate: 440px; /* Measured on the Plate, not the window (a container query). At this sheet width and below the gauge drops under its ledger line and the title block puts its first cell on a row of its own. */
