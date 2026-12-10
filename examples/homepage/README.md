@@ -1,6 +1,6 @@
-# 30West consulting homepage
+# 30West consulting homepage example
 
-Edit the page in [index.html](index.html), [homepage.css](homepage.css) and [homepage.js](homepage.js).
+This example preserves the homepage at the point when the website and Worker moved into their own repository. For component work, the example consists of [index.html](index.html), [homepage.css](homepage.css) and [homepage.js](homepage.js). Production website changes belong in the dedicated website repository.
 
 ## Build and serve
 

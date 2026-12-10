@@ -2,7 +2,7 @@
 
 30West is a Fort Worth consulting office for business owners. Its homepage opens with a machined compass and the line “Grow beyond the next sale”. The reader then meets the work, the team behind it and a way to get in touch. The compass and its needle wordmark carry the identity. Below the hero the layout uses type, space and a change of ground to guide the eye.
 
-Open the [live consulting homepage](https://30west-review.rmgtx.workers.dev/) or [build and serve it locally](examples/homepage/README.md). The [homepage source](examples/homepage/index.html) and [component reference](api/README.md) show how the page is assembled.
+The live website and its Cloudflare Worker are maintained in a dedicated website repository. This design system retains the homepage as a reference composition for its components. [Live consulting homepage](https://30west-review.rmgtx.workers.dev/) · [Build the design-system example](examples/homepage/README.md) · [Component reference](api/README.md)
 
 ## The office page
 
