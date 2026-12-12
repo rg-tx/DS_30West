@@ -6,13 +6,13 @@ Editorial Index is the standard global navigation for the consulting homepage. O
 
 ### Desktop · 741 px and wider
 
-Place the 132 px wordmark at the left, the three section links in the center, and **Contact us →** at the right on the same baseline. Keep the right link a quiet route to the form. Give only the section selected by the current URL fragment an accent rule.
+Place the 132 px wordmark at the left, the three section links in the center, and **Contact us →** at the right on the same baseline. Use `text-navigation` for resting section links and `text-primary` for hover, keyboard focus and the active section. Use `gap-navigation` above 820px and 14px between 741px and 820px. Keep the right link a quiet route to the form. Give only the section selected by the current URL fragment an accent rule.
 
 ![Editorial Index at 1440 px with the 30West wordmark, centered section links and Contact us on the right](desktop.png)
 
 ### Mobile · 740 px and narrower
 
-Show the wordmark and a single two-line **Menu** icon with a 44 × 44 px hit area. The icon becomes an X when expanded. Open a tray in the page flow beneath that row. Keep every label left-aligned in one column with matching padding and at least 44 px of row height. Finish with a full-width **Contact us** row in `ink-900` with white text. The mobile contact row has a text-only label. Keep this ink row on the dark header too.
+Show the wordmark and a single two-line **Menu** icon with a 44 × 44 px hit area. The icon becomes an X when expanded. Open a tray in the page flow beneath that row. Keep every label left-aligned in one column with matching padding and at least 52 px of row height. Finish with a full-width **Contact us** row in `ink-900` with white text. The mobile contact row has a text-only label. Keep this ink row on the dark header too.
 
 | Closed | Open |
 | --- | --- |
@@ -37,6 +37,6 @@ In the interactive preview, check 1440, 390 and 320 px. Verify the single-column
 
 ## Lume Field footer
 
-Use `lume-200` as the full-width surface with an oversized ink 30West wordmark as the return-to-top link. Keep the utility line compact, with Fort Worth, Texas, **Free website review** as a tertiary link, and **Photo credits** as a quieter underlined utility. Align the links beside the location at desktop sizes and below it on narrow screens. The footer is the final overlapping panel and uses the same grain edge and motion preferences as the other homepage panels. [Shipped footer](https://30west-review.rmgtx.workers.dev/#footer)
+Use `lume-200` as the full-width surface with an oversized ink 30West wordmark as the return-to-top link. Keep the utility line compact, with Fort Worth, Texas, **Free website review** as a tertiary link, and **Photo credits** as a quieter underlined utility. Align the links with the form column and distribute them to its edges. At 760px and below, place the links below the location. The footer is the final overlapping panel and uses the same grain edge and motion preferences as the other homepage panels. [Shipped footer](https://30west-review.rmgtx.workers.dev/#footer)
 
 Open attribution in a titled **Photo credits** interstitial with a visible Close action and Escape support. Restore focus to the footer link when it closes. Keep the anchor’s standalone credits destination working without dialog support, with **Back to footer** returning to `#footer`. [Standalone photo credits](https://30west-review.rmgtx.workers.dev/photo-credits/)

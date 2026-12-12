@@ -2,9 +2,9 @@
 
 ## Consulting homepage
 
-Use [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/7d1a108/docs/gemini-hero.md) for the current camera, materials, runtime, posters and handoff. The instrument sits on matte dark slate. Match the key light, case shadow, grain and focus across glass, metal and the slab. Preserve the slow ambient orbit, fluid needle and moving reflection. Pause when covered and retain the matching poster during reduced motion, data saving or WebGL failure.
+Use [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/57257a0/docs/gemini-hero.md) for the current camera, materials, runtime, posters and handoff. The instrument sits on matte dark slate. Match the key light, case shadow, grain and focus across glass, metal and the slab. Preserve the slow ambient orbit, fluid needle and moving reflection. Pause when covered and retain the matching poster during reduced motion, data saving or WebGL failure.
 
-The header and opening fill at least the small viewport. Keep the copy clear of the right-hand bezel. Center the dial above the copy through 720px. Keep the bearing on the instrument and the text actions in the page. [Homepage composition](../HomePage/README.md)
+The header and opening fill at least the small viewport. Keep the copy clear of the right-hand bezel. Center the dial above the copy through 720px. Use `fluid-hero-title` for the wide composition and `fluid-hero-title-stacked` for the stacked one. On the stacked title, reset text stroke to zero, text shadow to none and paint order to normal. Both lines share the same 700 weight. Keep the bearing on the instrument and the text actions in the page. [Homepage composition](../HomePage/README.md)
 
 ---
 

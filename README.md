@@ -20,6 +20,10 @@ See [HomePage](components/HomePage/README.md) for the assembled composition. The
 
 ## Composition
 
+At 1020px and wider, pair `grid-editorial` with `gap-columns`. The service inset, numbered steps, chart, biography, contact fields and footer links all start at the same horizontal position. Follow the [desktop and phone references](components/HomePage/README.md#visual-checks) for narrower layouts. The two lines of the stacked Gemini title have the same weight and fill, with no shadow or outline.
+
+The [website review](https://30west-review.rmgtx.workers.dev/review/) uses the same form controls and Lume steps. Its sample report uses paper with ink text in both themes, neutral status labels and a Lume goal. Check the printable report separately. Keep the reading column on the report and photo credits at `container-report`.
+
 Use Swiss editorial composition with Braun-inspired instrument displays and industrial detail. Align headings, body copy and rules to a common grid. Use the condensed display face for section titles, sentence-case IBM Plex Sans for explanations and IBM Plex Mono for measured annotations.
 
 The compass sits on matte slate. The header shares its dark ground. Let the Sundance Square photograph span the service section and keep its light inset legible over the image. Full Lume places the process heading and work image on the left and three numbered steps with ink rules on the right. On phones, the heading, photograph and steps follow in one column.
@@ -36,7 +40,7 @@ The contact component uses direct, visible labels above each field, following th
 
 ## The instrument and the report
 
-Follow [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/7d1a108/docs/gemini-hero.md) for the installed camera, material, motion and stills. The [studio guide](1-3d-system.md) covers the earlier standalone instrument. Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
+Follow [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/57257a0/docs/gemini-hero.md) for the installed camera, material, motion and stills. The [studio guide](1-3d-system.md) covers the earlier standalone instrument. Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
 
 ## Name and logo
 

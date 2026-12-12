@@ -414,9 +414,9 @@ textarea.w30-input { min-height: 104px; /* about four lines of text: a size, not
 /* ==========================================================================
    Responsive layer. Desktop-first: every rule above this line is the layout from 861px up, and nothing below changes it there.
    Widths are the bp-* tokens written as literals, because a custom property cannot be used in a media or container condition.
-     bp-hero   1200px and up    reserved for the big object beside the headline (object-hero-min to object-hero-max); not built yet
+     bp-hero    720px and down  Gemini stacks in its own container in gemini-hero.css
      bp-stack   860px and down  two-column sections and the Register stack; the header may wrap; drawings hold their natural width
-     bp-phone   560px and down  phone gutter; the links leave the header; the hero stacks, compass on top; buttons go full width; rows replace columns
+     bp-phone   560px and down  phone gutter and compact controls. Editorial Index uses bp-menu (740px)
      bp-plate   440px and down  measured on the Plate itself, not the window: the ledger and the title block fold
    Nothing may be wider than the page column at any width. The one sanctioned overhang is the 3D object (object-overhang), clipped at the page edge.
    ========================================================================== */

@@ -1,6 +1,6 @@
 # City Frame · Contact us
 
-Set a full-width monochrome Fort Worth skyline behind the leading edge of an opaque warm-paper form sheet. The heading and short invitation sit beside the form on wide screens. Stack the heading above the form at 760px and switch the fields to a single column at 480px. Keep labels and field borders readable over the paper.
+Set a full-width monochrome Fort Worth skyline behind the leading edge of an opaque warm-paper form sheet. The heading and short invitation sit beside the form on wide screens. Set a short accent rule above the invitation and an ink rule above the fields. Only the warm paper extends past the wrapper. Remove the overlap through 760px. Stack the heading above the form at 760px and switch the fields to a single column at 480px. Keep labels and field borders readable over the paper.
 
 | Field | Rule |
 | --- | --- |

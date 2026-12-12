@@ -13,6 +13,12 @@ The homepage helps an owner of an established business decide whether to start a
 | Contact us | [City Frame](../ConversationBand/README.md) with a monochrome skyline, warm paper, one submission action and a focused receipt |
 | Footer | [Lume Field](../SiteChrome/README.md) with the large approved wordmark, Free website review and Photo credits |
 
+## Alignment and typography
+
+At 1020px and wider the shared 1180px wrapper uses `grid-editorial` with `gap-columns`. At 1440px, the reading edge falls 672px from the left. Check it across the service inset, process, chart, profile, contact fields and footer links. Keep the phone gutter at 16px through 560px. The menu switches at 740px and the compass stacks through 720px of container width.
+
+The introduction reads “We help business owners decide when to hire, what to automate and how much they can invest in growth.” Both lines of the stacked headline inherit the same display face, weight, size and fill. Keep shadow and stroke off both lines there. Preserve the desktop contrast treatment over the stone.
+
 ## How to carry the design forward
 
 Keep the shared edges of titles, rules and controls. Use differences in image width, subject and color to give sections their own identity. Keep DIN Condensed with Barlow Condensed fallback, IBM Plex Sans for reading and IBM Plex Mono for measurements. Use red for the needle, service icons and selected links. Lume can cover a page or pick out one important reading. Preserve the [photography choices](../../assets/Photography/STYLE.md) by placement.
@@ -23,9 +29,16 @@ The [Museum für Gestaltung Zürich redesign](https://www.liip.ch/en/blog/museum
 
 | Placement | Desktop | Phone |
 | --- | --- | --- |
+| Editorial Index | [1440px](../SiteChrome/desktop.png) | [Closed](../SiteChrome/mobile-closed.png) and [open](../SiteChrome/mobile-open.png) |
+| Gemini on slate | [1440px](opening.jpg) | [390px](opening-phone.jpg) |
+| Sundance Inset | [1440px](offer.jpg) | [390px](offer-phone.jpg) |
 | Full Lume | [1440px](process.jpg) | [390px](process-phone.jpg) |
+| Survey | [1440px](survey.jpg) | [390px](survey-phone.jpg) |
 | Who we are | [1440px](portrait.jpg) | [390px](portrait-phone.jpg) |
-| Wordmark | [Header](../SiteChrome/desktop.png) and [footer](footer.png) | [Open menu](../SiteChrome/mobile-open.png) |
+| City Frame | [1440px](contact.jpg) | [390px](contact-phone.jpg) |
+| Lume Field | [1440px](footer.png) | [390px](footer-phone.png) |
+
+These captures use the matching reduced-motion still. Check the moving compass, glass reflections and needle on the live page.
 
 ![How we work with the service-counter photograph in ink on the lume field](process.jpg)
 

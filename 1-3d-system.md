@@ -1,6 +1,6 @@
 # 3D system
 
-> **Scope** — This is the standalone studio study. For the consulting homepage, follow the [current Compass specification](components/Compass/README.md) and [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/7d1a108/docs/gemini-hero.md). They take precedence for the surface, composition, steady motion and on-dial markings.
+> **Scope** — This is the standalone studio study. For the consulting homepage, follow the [current Compass specification](components/Compass/README.md) and [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/57257a0/docs/gemini-hero.md). They take precedence for the surface, composition, steady motion and on-dial markings.
 
 Every 3D object on 30West is a precision instrument photographed in one studio. The compass in the hero is the first, and it sets the standard the rest of the system is held to. Anything that follows sits in the same room, under the same lights, made of the same materials, so two objects could stand side by side on one table. The tokens for all of this live in the `material`, `lighting`, `camera`, `dynamics` and `render` families.
 

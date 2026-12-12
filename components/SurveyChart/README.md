@@ -4,7 +4,7 @@ Use this chart to compare shares of respondents who answered the same survey que
 
 ## Signal on the consulting homepage
 
-Set the owner’s question in the editorial column and the evidence on a separate ink instrument face. Give the finding’s leading value one oversized lume readout. The current survey uses **73%** for rising costs, with **54%** for paying operating expenses and **50%** for uneven cash flow. Keep the full category names and exact printed values next to their horizontal tracks. Each track uses the same 0–100% scale at every width. The person should be able to compare lengths without relying on color.
+Set the owner’s question in the editorial column and the evidence on a separate ink instrument face. Give the finding’s leading value one oversized lume readout. The current survey uses **73%** for rising costs, with **54%** for paying operating expenses and **50%** for uneven cash flow. Align all percentages on a single right edge. Use `fill-comparison` for the two secondary tracks, `track-instrument` behind every fill and `text-instrument` for the scale. Keep the full category names and exact printed values next to their horizontal tracks. Each track uses the same 0–100% scale at every width. The person should be able to compare lengths without relying on color.
 
 At 760px and below, put the editorial copy and the instrument in one column. Preserve the three data rows and show the publisher’s link and source caption directly below the face. “Ask about a growth decision” belongs to the editorial copy as a tertiary action. The source citation stays in the figure.
 
@@ -23,7 +23,7 @@ Each bar measures one share on a common 0–100% scale. Draw one tick at each la
 | Above 490 CSS px | Equal-width columns rise from a dark zero baseline. Place the DIN Condensed percentage just above its measured end. Set the complete category in IBM Plex Sans directly below the baseline. Major rules extend from the vertical ruler. |
 | 490 CSS px and below | Place a horizontal ruler above the rows. Group each full category at left with its exact percentage at right. A 12px track below each pair spans the full range, with a dark cap at the right end of the fill. Let long categories wrap. |
 
-The breakpoint follows the **figure’s width**. At 180px and below, the 25% and 75% labels move to a second line directly above their ticks. The homepage separately stacks its introduction above the figure at 860px. Set the unit, tick values and source in IBM Plex Mono. Keep the publisher’s link immediately below the plot. The system’s Readout pairs a value with a label. Here the common scale adds the information needed to compare quantities. [Readout](../Readout/README.md)
+The breakpoint follows the **figure’s width**. At 180px and below, the 25% and 75% labels move to a second line directly above their ticks. The homepage separately stacks its introduction above the figure at 760px. Set the unit, tick values and source in IBM Plex Mono. Keep the publisher’s link immediately below the plot. The system’s Readout pairs a value with a label. Here the common scale adds the information needed to compare quantities. [Readout](../Readout/README.md)
 
 ### Accessible rendering
 
