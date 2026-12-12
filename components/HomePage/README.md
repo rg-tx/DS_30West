@@ -1,14 +1,14 @@
 # Consulting homepage
 
-The homepage helps an owner of an established business decide whether to start a consulting conversation. This table and the visual checks below record the reviewed homepage. They take precedence over older standalone examples. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
+The homepage helps an owner of an established business decide whether to start a consulting conversation. The table and reference images below show the reviewed homepage. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
 
 | Order | Approved composition |
 | --- | --- |
 | Header | [Editorial Index](../SiteChrome/README.md) on the dark ground with the full reversed mark. The mobile menu ends with a left-aligned ink Contact us row in white type, without an arrow |
-| Opening | [Gemini compass](../Compass/README.md) on matte slate, “Grow beyond the next sale.”, a filled **Contact us** and an underlined **How we work** |
+| Opening | [Gemini compass](../Compass/README.md) on matte slate, “Grow beyond the next sale.”, a filled **Contact us** and an underlined **Free website review** |
 | What we do | [Sundance Inset](../Offer/README.md) with a monochrome arch and tower, warm paper and two red service icons |
 | How we work | [Full Lume](../Method/README.md) with the service-counter image in ink on lume and three unboxed numbered steps |
-| Costs rise | [Signal](../SurveyChart/README.md#signal-on-the-consulting-homepage) with a sourced finding and a contextual growth-decision link |
+| What can your business afford next? | [Signal](../SurveyChart/README.md#signal-on-the-consulting-homepage) with a sourced finding and a contextual growth-decision link |
 | Who we are | [Travis Fairbairn and the 30West team](../Office/README.md) with his supplied portrait in natural color |
 | Contact us | [City Frame](../ConversationBand/README.md) with a monochrome skyline, warm paper, one submission action and a focused receipt |
 | Footer | [Lume Field](../SiteChrome/README.md) with the large approved wordmark, Free website review and Photo credits |
@@ -17,7 +17,9 @@ The homepage helps an owner of an established business decide whether to start a
 
 At 1020px and wider the shared 1180px wrapper uses `grid-editorial` with `gap-columns`. At 1440px, the reading edge falls 672px from the left. Check it across the service inset, process, chart, profile, contact fields and footer links. Keep the phone gutter at 16px through 560px. The menu switches at 740px and the compass stacks through 720px of container width.
 
-The introduction reads “We help business owners decide when to hire, what to automate and how much they can invest in growth.” Both lines of the stacked headline inherit the same display face, weight, size and fill. Keep shadow and stroke off both lines there. Preserve the desktop contrast treatment over the stone.
+The introduction reads “We help business owners take routine work off their desks and decide what the business can afford next.” Both lines of the stacked headline inherit the same display face, weight, size and fill. Keep shadow and stroke off both lines there. Preserve the desktop contrast treatment over the stone.
+
+Use the [shared controls](../Controls/README.md) for **Contact us** (`#talk`) and **Free website review** (`/review/`). When they need two rows, move the whole review link below the button at the usual type size. Keep **How we work** in navigation (`#how`) and the review link in the footer. Use the two service entries to connect staff oversight of AI-assisted tasks with decisions about the business’s next investment.
 
 ## How to carry the design forward
 
