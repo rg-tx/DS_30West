@@ -6,8 +6,6 @@ The [website repository](https://github.com/rg-tx/30west-website) owns the publi
 
 ## The office page
 
-**Local copy candidate.** The component guidance below covers the proposed homepage copy. The public site and reference images still show the previous release.
-
 | Component | Reader’s question | Composition |
 | --- | --- | --- |
 | [SiteChrome](components/SiteChrome/README.md) | Where can I go from here? | Editorial Index navigation and a Lume Field footer with an oversized wordmark and a Photo credits interstitial |
@@ -42,7 +40,7 @@ The contact component uses direct, visible labels above each field, following th
 
 ## The instrument and the report
 
-Follow [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/57257a0/docs/gemini-hero.md) for the installed camera, material, motion and stills. The [studio guide](1-3d-system.md) covers the earlier standalone instrument. Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
+Follow [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/64f8d3e/docs/gemini-hero.md) for the installed camera, material, motion and stills. The [studio guide](1-3d-system.md) covers the earlier standalone instrument. Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
 
 ## Name and logo
 

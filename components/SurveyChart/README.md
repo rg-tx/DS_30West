@@ -4,7 +4,7 @@ Use this chart to compare shares of respondents who answered the same survey que
 
 ## Signal on the consulting homepage
 
-**Local copy candidate.** Lead with “What can your business afford next?” The survey describes pressures reported by employers. Keep that evidence separate from claims about the results of consulting.
+Lead with “What can your business afford next?” The survey describes pressures reported by employers. Keep that evidence separate from claims about the results of consulting.
 
 Set the owner’s question in the editorial column and the evidence on a separate ink instrument face. Give the finding’s leading value one oversized lume readout. The current survey uses **73%** for rising costs, with **54%** for paying operating expenses and **50%** for uneven cash flow. Align all percentages on a single right edge. Use `fill-comparison` for the two secondary tracks, `track-instrument` behind every fill and `text-instrument` for the scale. Keep the full category names and exact printed values next to their horizontal tracks. Each track uses the same 0–100% scale at every width. The person should be able to compare lengths without relying on color.
 

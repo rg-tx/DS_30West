@@ -6,7 +6,7 @@ Use an action’s role in the visitor’s decision to set its visual weight. The
 
 ## Choose an action
 
-**Local copy candidate.** The hero’s second choice uses the underlined text-link treatment. Keep **How we work** in the header navigation.
+The hero’s second choice uses the underlined text-link treatment. Keep **How we work** in the header navigation.
 
 | Tier | When to use it | Treatment | Examples |
 | --- | --- | --- | --- |

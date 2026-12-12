@@ -2,7 +2,7 @@
 
 Pair Travis Fairbairn’s supplied natural-color portrait with his name and Managing Partner role. Explain how Travis helps owners weigh growth decisions against cash, time and people.
 
-**Local copy candidate.** Keep the existing biography. Use a single paragraph under **The 30West team**.
+Keep the existing biography. Use a single paragraph under **The 30West team**.
 
 > We’re a Fort Worth consulting team working alongside business owners and their staff. We help improve everyday operations, put practical AI tools to work and evaluate what the business can support as it grows.
 

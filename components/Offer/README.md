@@ -2,7 +2,7 @@
 
 Use a full-bleed black-and-white photograph of Sundance Square, with the historic façade and modern tower in the crop. Set an opaque warm-paper inset over the photograph so the image and text keep distinct roles. Keep both service entries together with one current red line icon beside each heading.
 
-**Local copy candidate.** Use the list-check icon for operations and the scale for growth. Keep people responsible for reviewing and sending the work. Discuss capital as a cost the owner needs to assess. Avoid funding or turnaround promises.
+Use the list-check icon for operations and the scale for growth. Keep people responsible for reviewing and sending the work. Discuss capital as a cost the owner needs to assess. Avoid funding or turnaround promises.
 
 - **Run the business better** — We help your team use AI to draft replies, organize customer details and prepare quotes and invoices. Your staff checks the work and decides what goes out.
 - **Decide what growth will take** — Thinking about hiring a manager or opening another location? We help you work out what it would cost, how much capital you’d need and who would run it.

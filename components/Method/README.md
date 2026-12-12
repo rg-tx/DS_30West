@@ -2,7 +2,7 @@
 
 Use a continuous `lume-200` field with ink text. On desktop, set the large heading and one service-counter photograph on the left and the complete three-step sequence on the right. Ink rules separate the rows. On small tablets, pair the heading and image above the steps to avoid an empty column. On phones, read the heading, image and steps in that order in one column.
 
-**Local copy candidate.** The navigation link still points to `#how`.
+The navigation link still points to `#how`.
 
 1. **Start with your business.** Show us where work keeps coming back to you or tell us what you’re considering next. We listen to you and the people doing the work.
 2. **Work through the options.** We look at how the work gets done, where automation could help and what a change would take in time, money and people.

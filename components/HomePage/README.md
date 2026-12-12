@@ -1,8 +1,8 @@
 # Consulting homepage
 
-The homepage helps an owner of an established business decide whether to start a consulting conversation. **Local copy candidate.** The table describes the proposed copy on the existing layout. The screenshots and live link below document the previous release. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
+The homepage helps an owner of an established business decide whether to start a consulting conversation. The table and reference images below show the reviewed homepage. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
 
-| Order | Proposed composition |
+| Order | Approved composition |
 | --- | --- |
 | Header | [Editorial Index](../SiteChrome/README.md) on the dark ground with the full reversed mark. The mobile menu ends with a left-aligned ink Contact us row in white type, without an arrow |
 | Opening | [Gemini compass](../Compass/README.md) on matte slate, “Grow beyond the next sale.”, a filled **Contact us** and an underlined **Free website review** |
