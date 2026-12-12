@@ -2,7 +2,7 @@
 
 ## Editorial Index
 
-Editorial Index is the standard global navigation for the consulting homepage. Use the current 30West wordmark, warm paper, a single hairline, and compact IBM Plex Sans labels. Keep the header in document flow. The wordmark returns to the top on the homepage and to the homepage from a supporting route. Leave a keyboard skip link before the header. [Shipped homepage](https://30west-review.rmgtx.workers.dev/) · [Interactive preview](preview.html)
+Editorial Index is the standard global navigation for the consulting homepage. On the consulting homepage use the full reversed wordmark on the dark Gemini ground, one hairline and compact IBM Plex Sans labels. The footer uses the ink version of the same paths. On light supporting pages, use that ink version in the header too. Keep the header in document flow. The wordmark returns to the top on the homepage and to the homepage from a supporting route. Leave a keyboard skip link before the header. [Shipped homepage](https://30west-review.rmgtx.workers.dev/) · [Interactive preview](preview.html)
 
 ### Desktop · 741 px and wider
 
@@ -12,7 +12,7 @@ Place the 132 px wordmark at the left, the three section links in the center, an
 
 ### Mobile · 740 px and narrower
 
-Show the wordmark and a single two-line **Menu** icon with a 44 × 44 px hit area. The icon becomes an X when expanded. Open a tray in the page flow beneath that row. Keep every label left-aligned in one column with matching padding and at least 44 px of row height. Finish with a full-width **Contact us** row in `ink-900` with white text. The mobile contact row has a text-only label.
+Show the wordmark and a single two-line **Menu** icon with a 44 × 44 px hit area. The icon becomes an X when expanded. Open a tray in the page flow beneath that row. Keep every label left-aligned in one column with matching padding and at least 44 px of row height. Finish with a full-width **Contact us** row in `ink-900` with white text. The mobile contact row has a text-only label. Keep this ink row on the dark header too.
 
 | Closed | Open |
 | --- | --- |

@@ -2,18 +2,18 @@
 
 30West is a Fort Worth consulting office for business owners. Its homepage opens with a machined compass and the line “Grow beyond the next sale”. The reader then meets the work, the team behind it and a way to get in touch. The compass and its needle wordmark carry the identity. Below the hero the layout uses type, space and a change of ground to guide the eye.
 
-The [website repository](https://github.com/rg-tx/30west-website) owns the public pages and their Cloudflare Worker. This guide records the current design system. Use the live site for the assembled experience and the component previews to test the navigation and action rules. [Live homepage](https://30west-review.rmgtx.workers.dev/) · [Editorial Index](components/SiteChrome/README.md) · [CTA rules](components/Controls/README.md) · [Component reference](api/README.md)
+The [website repository](https://github.com/rg-tx/30west-website) owns the public pages and their Cloudflare Worker. Use [the homepage decisions and reference images](components/HomePage/README.md) to review a build. Component studies and earlier releases may show previous decisions. [Live homepage](https://30west-review.rmgtx.workers.dev/) · [Editorial Index](components/SiteChrome/README.md) · [CTA rules](components/Controls/README.md) · [Component reference](api/README.md)
 
 ## The office page
 
 | Component | Reader’s question | Composition |
 | --- | --- | --- |
 | [SiteChrome](components/SiteChrome/README.md) | Where can I go from here? | Editorial Index navigation and a Lume Field footer with an oversized wordmark and a Photo credits interstitial |
-| [Compass](components/Compass/README.md) | What can this office help me think through? | A single instrument, an owner-facing headline and one primary Contact us action |
+| [Compass](components/Compass/README.md) | What can this office help me think through? | Matte slate, one live instrument, a filled Contact us action and an underlined How we work link |
 | [Offer](components/Offer/README.md) | What do you help owners decide? | Two named services on a light inset over a full-bleed Sundance Square photograph, each with a red line icon |
-| [Method](components/Method/README.md) | What would we do together? | Full Lume with a service-counter handoff image and three numbered steps |
+| [Method](components/Method/README.md) | What would we do together? | Full Lume with the service-counter image printed in green and ink and three numbered steps |
 | [Survey chart](components/SurveyChart/README.md) | How common is this challenge among firms like mine? | Signal, a Braun-inspired display with one emphasized value, three horizontal tracks and a common scale |
-| [Office](components/Office/README.md) | Who would I work with? | The team’s work and the supplied portrait, name and role of Travis Fairbairn |
+| [Office](components/Office/README.md) | Who would I work with? | The team’s work and the supplied color portrait, name and role of Travis Fairbairn |
 | [ConversationBand](components/ConversationBand/README.md) | How do I reach you? | City Frame, with a Fort Worth skyline, a warm-paper form, and one Send message action |
 
 See [HomePage](components/HomePage/README.md) for the assembled composition. The hero opens with “Grow beyond the next sale.” Its primary action, “Contact us,” leads to the consulting form.
@@ -22,7 +22,7 @@ See [HomePage](components/HomePage/README.md) for the assembled composition. The
 
 Use Swiss editorial composition with Braun-inspired instrument displays and industrial detail. Align headings, body copy and rules to a common grid. Use the condensed display face for section titles, sentence-case IBM Plex Sans for explanations and IBM Plex Mono for measured annotations.
 
-Warm paper carries the compass opening. Let the Sundance Square photograph span the service section and keep its light inset legible over the image. Full Lume places the process heading and work image on the left and three numbered steps with ink rules on the right. On phones, the heading, photograph and steps follow in one column.
+The compass sits on matte slate. The header shares its dark ground. Let the Sundance Square photograph span the service section and keep its light inset legible over the image. Full Lume places the process heading and work image on the left and three numbered steps with ink rules on the right. On phones, the heading, photograph and steps follow in one column.
 
 Use Braun-inspired gauges where they explain a measurement. Keep percentages on a common 0–100% scale, label the values and retain the survey population and source. See [homepage composition](components/HomePage/README.md) for the approved sequence and the studies kept for reference.
 
@@ -36,7 +36,7 @@ The contact component uses direct, visible labels above each field, following th
 
 ## The instrument and the report
 
-The studio lighting, model, camera and motion remain the specification for the [compass](1-3d-system.md). Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
+Follow [Gemini Hero Macro](https://github.com/rmgtx/30west-compass-lab/blob/7d1a108/docs/gemini-hero.md) for the installed camera, material, motion and stills. The [studio guide](1-3d-system.md) covers the earlier standalone instrument. Use one live scene with a still fallback. Scales, plotted routes, tracks and registers remain available for technical reports or workshops when the marks convey information. Their [drawing guidance](2-drawing-layer.md) describes those uses.
 
 ## Name and logo
 
@@ -74,10 +74,10 @@ Raw palette tokens hold values. Semantic tokens assign theme roles such as surfa
 ## Layout
 
 - Page column `container` (1180px) with `gutter` each side, `gutter-phone` at `bp-phone` and below. The inset over Sundance Square keeps both services readable. The image and steps in Method and the portrait and team description in Office stack on narrow screens. The survey switches orientation based on its own width. A page needs `<meta name="viewport" content="width=device-width, initial-scale=1">` or none of the widths below apply on a phone.
-- The hero gains a larger compass at 1200px. Narrow editorial sections follow document order in one column. Editorial Index switches to its icon and in-flow menu at 740px and below. City Frame stacks the heading above its form at 760px and switches the fields to one column at 480px.
+- The hero centers its dial above the copy through 720px. Narrow editorial sections follow document order in one column. Editorial Index switches to its icon and in-flow menu at 740px and below. City Frame stacks the heading above its form at 760px and switches the fields to one column at 480px.
 - A Plate folds by its own width, not the window's: at `bp-plate` (440px of sheet) and below the gauge drops under its ledger line and the title block gives its first cell a row of its own.
 - A drawing scales with its column. It never scrolls sideways and is never cropped. On a phone its captions and key fall near 6px, so the ledger and the copy beside it must say everything the drawing says.
-- Text stays within the page column. The Sundance photograph fills its section, and the 3D compass can overhang its box by `object-overhang`.
+- Text stays within the page column. The Sundance photograph fills its section. The desktop Gemini composition crops the outer bezel at the right edge.
 - A section opens with a heading. Whitespace groups paragraphs and separates ideas. Reports can use hairlines for dense comparisons and labelled scales for measurements.
 - Section padding is `band-pad` (`clamp(56px, 7vw, 96px)`). The gap between two columns is `gap-columns`. Buttons and single-line fields are `control-height` (48px); anything else tappable has a hit area of at least `tap-target`. Padding, margin and gap come from the `space-*` scale; a size that draws a glyph (the needle, a gauge bar, the arrow, the logo) is set where the glyph is drawn.
 
@@ -92,7 +92,7 @@ Give each decision group at most one filled primary action. Use the secondary ou
 
 ## Motion
 
-The object and the drawing move in different ways, and the tokens in `dynamics` are split to match. The compass is simulated: springs that answer the pointer, a finger and the scroll. Its figures are the `dyn-*` tokens and are read by the compass script, not by CSS. The drawing is timed: fixed durations and curves in CSS, the `motion-*` and `ease-*` tokens. They share one idea, that a thing moves because the reader did something and then comes to rest, and no numbers.
+The Gemini scene keeps a slow orbit, fluid needle and moving light while visible. The still covers reduced motion, data saving and unavailable WebGL. Controls use the CSS `motion-*` and `ease-*` tokens independently.
 
 Four things move in 2D.
 
@@ -104,7 +104,7 @@ Four things move in 2D.
 | The needle on a sending button | While a request is open | It swings 34° to each side of north, 1600ms there and back. | `motion-hunt`, `motion-hunt-swing` |
 
 - A label takes 600ms plus 26ms for each letter after the first. “Ask a question” has 12 letters and finishes in 886ms. Leaving the control runs it back, first letter first.
-- The hunting needle is the only thing that repeats, and it stops when the request settles. Nothing in the drawing loops on its own, as nothing in the object does.
+- In the control library only the hunting needle repeats. It stops when the request settles.
 - Opaque homepage sections overlap and separate as the visitor scrolls on desktop and touchscreens. Use a fine grain, highlight and shadow at the leading edge, through the final Lume Field footer. Keep scrolling native. Let tall sections finish reading before they pin and restore normal flow for keyboard focus, fragment targets, reduced motion or missing measurements. [Stack specification](components/HomePage/README.md#scrolling-and-edges)
 - Under reduced motion the letters and the arrow stay where they are on hover, the press happens with no transition, the sending needle holds still beside its label, and the compass stays a still.
 - Every duration and curve in `components/bundle.css` is a `motion-*` or `ease-*` token. A new movement needs a token first, and a reason the reader would recognise.
@@ -117,7 +117,7 @@ Four things move in 2D.
 
 ## Imagery
 
-The consulting homepage pairs the compass with high-contrast, black-and-white documentary photography. Use the [photography standard and generation brief](assets/Photography/STYLE.md) for subjects, lighting, cropping and browser review. The [photography credits](assets/Photography/CREDITS.md) records the sources of the photographs. The studio specification for the compass and related 3D instruments lives in the [instrument guide](1-3d-system.md).
+Choose a treatment by subject. Keep the city in monochrome, the process image in ink on lume and the supplied portrait in natural color. Use the [photography standard and generation brief](assets/Photography/STYLE.md) for subjects, lighting, cropping and browser review. The [photography credits](assets/Photography/CREDITS.md) records the sources of the photographs. See the [current compass](components/Compass/README.md) before using historical 3D examples.
 
 ## Changing the system
 

@@ -3,7 +3,7 @@
 - `30west-wordmark-small.svg` and `30west-wordmark-small-reversed.svg` are small-size forms for reports and email signatures where the full mark’s pivot would close up. Lume Field uses the full light-ground mark at the scale of the footer.
 - `favicon.svg`: the app icon, the needle alone on a `#111214` rounded square (radius 21 of 96).
 
-All are outlines and need no font. The pivot is a real hole, so the mark sits on any ground. Inline the wordmark with class `k` on the letter and south-half paths and `a` on the north half, inside `.w30-mk`, to let it follow the theme.
+All are outlines and need no font. The pivot is a real hole, so the mark sits on any ground. Reference the shared SVG files directly in navigation and the homepage footer. Both full versions must have the same viewBox and all three path outlines, including the needle pivot. Only the fills change. Keep the full reversed drawing even at the 96px mobile navigation size. Use the compact files only inside reports and signatures.
 
 ## Homepage share card
 

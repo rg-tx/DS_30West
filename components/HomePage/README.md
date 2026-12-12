@@ -1,17 +1,37 @@
 # Consulting homepage
 
-The homepage helps an owner of an established business decide whether to start a consulting conversation. Use the live page to review the complete composition. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
+The homepage helps an owner of an established business decide whether to start a consulting conversation. This table and the visual checks below record the reviewed homepage. They take precedence over older standalone examples. The in-repo [homepage snapshot](../../examples/homepage/README.md) shows the earlier website handoff. [Live example](https://30west-review.rmgtx.workers.dev/)
 
 | Order | Approved composition |
 | --- | --- |
-| Header | [Editorial Index](../SiteChrome/README.md) with one menu icon on mobile |
-| Opening | Warm-paper [compass](../Compass/README.md), “Grow beyond the next sale.” and one primary Contact us action |
-| What we do | [Sundance Inset](../Offer/README.md) with two services and red line icons |
-| How we work | [Full Lume](../Method/README.md) with the service-counter photograph and three steps |
+| Header | [Editorial Index](../SiteChrome/README.md) on the dark ground with the full reversed mark. The mobile menu ends with a left-aligned ink Contact us row in white type, without an arrow |
+| Opening | [Gemini compass](../Compass/README.md) on matte slate, “Grow beyond the next sale.”, a filled **Contact us** and an underlined **How we work** |
+| What we do | [Sundance Inset](../Offer/README.md) with a monochrome arch and tower, warm paper and two red service icons |
+| How we work | [Full Lume](../Method/README.md) with the service-counter image in ink on lume and three unboxed numbered steps |
 | Costs rise | [Signal](../SurveyChart/README.md#signal-on-the-consulting-homepage) with a sourced finding and a contextual growth-decision link |
-| Who we are | [Travis Fairbairn and the 30West team](../Office/README.md) |
-| Contact us | [City Frame](../ConversationBand/README.md) with one submission action and a focused receipt |
+| Who we are | [Travis Fairbairn and the 30West team](../Office/README.md) with his supplied portrait in natural color |
+| Contact us | [City Frame](../ConversationBand/README.md) with a monochrome skyline, warm paper, one submission action and a focused receipt |
 | Footer | [Lume Field](../SiteChrome/README.md) with the large approved wordmark, Free website review and Photo credits |
+
+## How to carry the design forward
+
+Keep the shared edges of titles, rules and controls. Use differences in image width, subject and color to give sections their own identity. Keep DIN Condensed with Barlow Condensed fallback, IBM Plex Sans for reading and IBM Plex Mono for measurements. Use red for the needle, service icons and selected links. Lume can cover a page or pick out one important reading. Preserve the [photography choices](../../assets/Photography/STYLE.md) by placement.
+
+The [Museum für Gestaltung Zürich redesign](https://www.liip.ch/en/blog/museum-fur-gestaltung-zurich-a-new-digtial-experience) shows how varied imagery works within a restrained grid. [Eggbühl’s entrance numbers](https://bivgrafik.ch/en/signage/living/eggbuehl-zuerich/) use the building surface itself. Apply that idea to the process numbers on lume. [Braun](https://www.braun-audio.com/en-GB/stories/design/braun-colour-choices/) and [Teenage Engineering](https://teenage.engineering/products/op-xy) use color to identify specific functions. Keep the chart’s common 0–100% scale and single highlighted reading. Leave decorative gauges and progress rails out of the page.
+
+## Visual checks
+
+| Placement | Desktop | Phone |
+| --- | --- | --- |
+| Full Lume | [1440px](process.jpg) | [390px](process-phone.jpg) |
+| Who we are | [1440px](portrait.jpg) | [390px](portrait-phone.jpg) |
+| Wordmark | [Header](../SiteChrome/desktop.png) and [footer](footer.png) | [Open menu](../SiteChrome/mobile-open.png) |
+
+![How we work with the service-counter photograph in ink on the lume field](process.jpg)
+
+![Who we are with the supplied color portrait on paper](portrait.jpg)
+
+For a change to any row, compare the adjacent sections at laptop, tablet and phone sizes. Record the accepted choice here, update the owning component and replace its reference image in the same change. Keep alternative studies separate. Run the [website browser suite](https://github.com/rg-tx/30west-website/blob/main/tests/homepage.browser.mjs) in Chrome and WebKit against the candidate. It checks the two actual logo outlines, each image treatment, menu, actions, scrolling, motion and fallback.
 
 ## Scrolling and edges
 
@@ -23,4 +43,4 @@ The homepage helps an owner of an established business decide whether to start a
 
 ## Explorations
 
-The Joy Braun poster is a reference for a full-color field, a single oversized message and subtle photographic grain. Keep it as a reference for future compositions. The current type stack is DIN Condensed with Barlow Condensed fallback, IBM Plex Sans and IBM Plex Mono. Halftone studies, compass glass and other color or wordmark variants remain exploratory.
+The Joy Braun poster is a reference for a full-color field, a single oversized message and subtle photographic grain. Keep it as a reference for future compositions. The current type stack is DIN Condensed with Barlow Condensed fallback, IBM Plex Sans and IBM Plex Mono. Alternative halftones, color treatments and wordmarks remain exploratory.
