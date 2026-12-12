@@ -1,9 +1,8 @@
 /* 30West — generated from tokens.json */
 :root, [data-theme="light"] {
-  --antique-gold: #b08d57; /* A quiet editorial rule on the consulting homepage, drawn from the supplied 30West palette. */
   --warm-50: #fafaf8; /* Raw. Warm off-white: the page ground in light mode. Use through surface-page, never directly. */
   --warm-100: #efefeb; /* Raw. Light warm gray of the alternating bands. Use through surface-band. */
-  --warm-150: #edede9; /* Raw. Warm tint from the old site's callouts. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
+  --report-tint: #edede9; /* Neutral tint for report status labels and row dividers. */
   --warm-300: #d6d6d1; /* Raw. Rules and dividers in light mode. Use through line. */
   --gray-450: #8a8b8d; /* Raw. Control borders in light mode, 3.4:1 on white. Use through line-control. */
   --gray-600: #5f6064; /* Raw. Secondary text in light mode. Use through text-muted. */
@@ -14,18 +13,21 @@
   --black-950: #0c0d0f; /* Raw. Field fill on black. Use through surface-field (dark). */
   --black-900: #111214; /* Raw. The black of the dial: the dark page and the dial band. Use through surface-page (dark). */
   --black-850: #17191c; /* Raw. Raised band on black. Use through surface-band (dark). */
-  --black-800: #1c1e21; /* Raw. Tint on black. Not aliased: surface-tint was removed and nothing draws it. Kept until the palette is next reviewed. */
   --black-700: #2e3135; /* Raw. Rules on black. Use through line (dark). */
   --white: #ffffff; /* Raw. Light field fill. Use through surface-field. */
   --needle-500: #d8432b; /* Raw. The red-orange accent in light mode: logo slash, 30-degree arc, link underlines. Use through accent. */
   --needle-400: #f0583d; /* Raw. The red-orange accent on black; also the enamel of the compass's 30-degree bezel sector. Use through accent (dark). */
-  --needle-600: #c13b24; /* Raw. The accent darkened enough to be read as text (5.1:1 on surface-page, 4.6:1 on surface-band). Not aliased: accent-text was removed because the system sets no red-orange text. Kept until the palette is next reviewed. */
-  --lume-200: #bde5b3; /* Raw. Watch-lume green: the focus ring and the live mark on black, and the luminous ticks baked into the compass dial. Use through focus-ring and signal. */
+  --lume-200: #bde5b3; /* Raw. Watch-lume green for the Full Lume process and Lume Field footer. It highlights the leading Signal reading, lights the compass ticks and supplies focus-ring and signal on dark grounds. */
   --surface-page: var(--warm-50); /* Page background, and the ground of a dial band under data-theme="dark". Bands alternate surface-page and surface-band; a page ends with one dial band. */
   --surface-band: var(--warm-100); /* Full-width band that alternates with surface-page. Carries a 1px line top and bottom. */
   --surface-field: var(--white); /* Inputs, selects and text areas. */
   --text-primary: var(--ink-900); /* Body copy, headings, labels. 17:1 on surface-page, 15.4:1 on surface-band (light); 15.6:1 and 14.6:1 (dark). */
   --text-muted: var(--gray-600); /* Lede, eyebrows, hints, footer, the 30° W label. 6.0:1 on surface-page, 5.4:1 on surface-band (light); 6.7:1 and 6.3:1 (dark). Placeholders use it at full strength: 6.3:1 on surface-field (light), 7.0:1 (dark). */
+  --text-navigation: color-mix(in srgb, var(--text-primary) 62%, var(--text-muted)); /* Desktop section links at rest. Use text-primary for focus, hover and the current section. */
+  --text-service: color-mix(in srgb, var(--text-primary) 40%, var(--text-muted)); /* Service descriptions on the Sundance paper inset. */
+  --text-instrument: color-mix(in srgb, var(--text-primary) 50%, var(--text-muted)); /* Survey unit, tick labels and scale. */
+  --track-instrument: color-mix(in srgb, var(--surface-page) 80%, var(--text-primary)); /* Unfilled portion of each survey track. */
+  --fill-comparison: color-mix(in srgb, var(--text-primary) 30%, var(--text-muted)); /* Secondary survey values. Reserve signal for the first reading. */
   --line: var(--warm-300); /* Decorative rules: band edges, ledger rows, Readout and people-list dividers, the rule under a Plate's plot, the footer link underline. Not for control borders (1.5:1). */
   --line-control: var(--gray-450); /* Borders of inputs, selects and text areas. Against surface-field: 3.4:1 light, 3.6:1 dark. Against the ground outside: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark), so keep fields off a light band. Replaces line on fields. */
   --accent: var(--needle-500); /* The one red-orange. Marks only, never text: logo slash, 30-degree arc and dot, link underline, the north half of every needle glyph, the goal mark of a Course, an invalid field border, the error diamond. As a mark: 4.2:1 on surface-page, 3.8:1 on surface-band, 4.4:1 on surface-field (light); 5.5:1, 5.2:1, 5.7:1 (dark). */
@@ -45,6 +47,11 @@
   --surface-field: var(--black-950);
   --text-primary: var(--bone-100);
   --text-muted: var(--gray-350);
+  --text-navigation: color-mix(in srgb, var(--text-primary) 62%, var(--text-muted));
+  --text-service: color-mix(in srgb, var(--text-primary) 40%, var(--text-muted));
+  --text-instrument: color-mix(in srgb, var(--text-primary) 50%, var(--text-muted));
+  --track-instrument: color-mix(in srgb, var(--surface-page) 80%, var(--text-primary));
+  --fill-comparison: color-mix(in srgb, var(--text-primary) 30%, var(--text-muted));
   --line: var(--black-700);
   --line-control: var(--gray-650);
   --accent: var(--needle-400);
@@ -63,40 +70,54 @@
   --space-4: 4px; /* Display label to its mono value: title-block cell, Track note. */
   --space-8: 8px; /* Label to field; a value to its note; a mark or icon to its words. */
   --space-10: 10px; /* Scale to its index line; label to arrow in a button; row padding in a ledger and a title block. Top and bottom padding of a field. */
+  --space-12: 12px; /* Gap between footer utility rows and compact report content. */
   --space-14: 14px; /* Number square to its text; index to eyebrow in a section head; side padding of a field; one paragraph to the next. */
+  --space-16: 16px; /* Page inset on phones and compact service padding. */
   --space-18: 18px; /* Heading to lede; padding above and below a Readout cell; row gap between wrapped actions. */
+  --space-20: 20px; /* Service icon and report spacing. */
   --space-22: 22px; /* Side padding of a button and a Readout cell; padding of a people cell; top and bottom padding of a Plate body. A rule to its label on a Track. */
-  --space-28: 28px; /* Header padding and the gap between nav links; side padding inside a Plate; gap between actions. */
+  --space-24: 24px; /* Desktop service icon and standard page inset. */
+  --space-28: 28px; /* Space between service entries and between actions. */
+  --space-32: 32px; /* Section spacing in supporting documents. */
   --space-34: 34px; /* Section head to its content; content to its row of actions. Lower end of the column gaps. */
   --space-40: 40px; /* Footer top padding; gap between Register columns. */
-  --space-48: 48px; /* Footer bottom padding; side padding of a preview card. */
-  --space-56: 56px; /* Smallest section padding, the low end of its clamp. Lower end of the hero's bottom padding. */
-  --space-72: 72px; /* Upper end of the hero column gap. */
-  --space-88: 88px; /* Not read by any rule. The 88px column gap of a two-column section is the top of gap-columns. */
+  --space-48: 48px; /* Control height and maximum padding above the inquiry. */
+  --space-52: 52px; /* Height of each link in the expanded mobile menu. */
+  --space-56: 56px; /* Process number column and maximum paper overhang. */
+  --space-72: 72px; /* Maximum vertical space below the inquiry and above the footer wordmark. */
+  --space-88: 88px; /* Maximum column gap, evidence padding and inquiry rule length. */
   --space-112: 112px; /* Hero bottom padding at full width. */
   --radius-xs: 1px; /* Bars of a Gauge. */
   --radius-sm: 3px; /* Number squares. */
   --radius-md: 4px; /* Buttons, fields and the skip link. */
   --radius-pill: 999px; /* Pill radius retained for existing compact controls. */
   --container: 1180px; /* Page column: width min(100% - 2 x gutter, container). At bp-phone and below the gutter is gutter-phone. */
-  --container-report: 860px; /* A narrower column for a long document: min(100% - 32px, 860px). No component uses it yet. */
+  --container-report: 860px; /* Reading column for the sample report and photo credits. */
   --gutter: 24px; /* Side margin of the page column. */
   --gutter-phone: 16px; /* Side margin of the page column at bp-phone and below. */
-  --band-pad: clamp(56px, 7vw, 96px); /* Top and bottom padding of every section. Fluid, so it lives here and not in spacing: 56px up to 800px wide, 96px from 1372px. */
+  --band-pad: clamp(56px, 7vw, 96px); /* Default vertical padding for a band. Editorial sections adjust to their images and content. */
   --gap-columns: clamp(34px, 6vw, 88px); /* Gap between the two columns of a section, and between the two halves once they stack: 34px up to 567px wide, 88px from 1467px. */
+  --grid-editorial: minmax(0, 5fr) minmax(0, 7fr); /* Wide editorial composition. Pair with gap-columns so each section shares a reading edge. */
+  --gap-navigation: clamp(24px, 3.6vw, 58px); /* Main links in Editorial Index. Compact to space-14 between 741px and 820px. */
   --tap-target: 44px; /* Minimum height and width of anything tappable. */
-  --control-height: 48px; /* Height of a button and of a single-line field. The header button alone sits at tap-target. */
-  --bp-hero: 1200px; /* Reserved: from this width up the compass becomes the big object beside the headline (object-hero-min to object-hero-max). Not built yet; no rule reads it. */
-  --bp-stack: 860px; /* At this width and below two-column sections and the Register stack, the header wraps its links under the logo when they no longer fit, and a drawing stops at drawing-max. */
-  --bp-phone: 560px; /* At this width and below: gutter-phone, the header keeps only the logo (112px) and the primary button, the hero stacks with the compass on top at object-phone, buttons in an actions row go full width, and the Readout, People list, form and Track turn to rows. */
+  --control-height: 48px; /* Height of filled and outlined actions and single-line fields. Navigation and utility controls use at least tap-target. */
+  --bp-hero: 720px; /* Gemini container width at which the compass and copy stack. Both headline lines use the same fill without a shadow or stroke. */
+  --bp-menu: 740px; /* Editorial Index switches to an in-flow menu with an ink contact row. */
+  --bp-contact: 760px; /* Stack the City Frame inquiry and footer utilities. Remove the paper overhang. */
+  --bp-stack: 860px; /* At this width and below, the Register and standard two-column sections stack, and a drawing stops at drawing-max. */
+  --bp-phone: 560px; /* Use phone gutters and compact actions. The hero and menu have separate breakpoints. */
   --bp-plate: 440px; /* Measured on the Plate, not the window (a container query). At this sheet width and below the gauge drops under its ledger line and the title block puts its first cell on a row of its own. */
   --drawing-max: 600px; /* Natural width of a Course or Footings drawing (its viewBox width). From bp-stack down a drawing, the ledger under it and a Plate in a two-column section stop here, so a number square in a plot is the same node as in the ledger. */
-  --fluid-display-xl: clamp(44px, 6vw, 78px); /* Fluid size of display-xl, the page headline. Set as font-size straight after font: var(--text-display-xl). 44px to 733px wide, then 6vw, 78px from 1300px. Its maximum must equal the style's fontSize. */
+  --fluid-display-xl: clamp(44px, 6vw, 78px); /* General page title. The Gemini headline uses its own container scale with text-display-xl. */
+  --fluid-hero-title: clamp(2.55rem, 15.2cqi, 4.9rem); /* Gemini headline above bp-hero. Use the width of the copy column. */
+  --fluid-hero-title-stacked: clamp(2.4rem, 11.4cqi, 3.25rem); /* Through bp-hero, both lines use the same unshadowed display type. */
   --fluid-display-md: clamp(38px, 4.22vw, 54px); /* Fluid size of display-md, section headings. Set as font-size straight after font: var(--text-display-md). 38px to 900px wide, then 4.22vw, 54px from 1280px. Its maximum must equal the style's fontSize. */
   --tracking-display: 0.005em; /* Letter-spacing of the display styles, display-xl to display-xs, and of the sheet title in a title block. Set beside font: var(--text-<style>), because the font shorthand cannot carry it. */
   --tracking-eyebrow: 0.14em; /* Letter-spacing of eyebrow and caption. Set beside font: var(--text-<style>). */
+  --lume-photo-filter: grayscale(1) contrast(1.12); /* Process photograph only. Multiply this image on lume-200. Keep the office portrait in natural color. */
   --stroke-hair: 1px; /* Rules, Plate frames, title-block dividers, graticule. */
   --stroke-mark: 1.5px; /* Course legs, Footings piers, the 30 degree arc, leaders, gauge outlines, control borders and the link underline. */
+  --stroke-section: 3px; /* Short accent rule above a section heading. */
   --tick-pitch: 8px; /* Distance between minor ticks on a Scale. */
   --tick-major-every: 5; /* A major tick every fifth minor: 40px. */
   --tick-minor-length: 5px; /* Length of a minor tick. */
@@ -105,10 +126,10 @@
   --node: 20px; /* Number square on a Course and in a ledger row. */
   --needle-ratio: 1 / 2.6; /* Width to length of the needle glyph. North half accent, south half text-primary: ink on light, bone on the dial. Set a needle's height; its width follows by aspect-ratio. Never divide by it in calc(). */
   --object-overhang: 14%; /* How far a 3D canvas and its still extend past their box on each side, so the ground shadow can fade out. */
-  --object-max: 520px; /* Largest 3D object box beside text below bp-hero. */
-  --object-hero-min: 560px; /* Smallest big-hero object box (from bp-hero). */
-  --object-hero-max: 860px; /* Largest big-hero object box; also capped at 86vh. */
-  --object-phone: 300px; /* Stacked phone object: min(70%, 300px, 34svh). */
+  --object-max: 520px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
+  --object-hero-min: 560px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
+  --object-hero-max: 860px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
+  --object-phone: 300px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
   --mat-case: #34353a, metal 1, rough 0.36; /* Machined case and rim: dark gunmetal with a soft sheen. */
   --mat-grip: #1d1e22, metal 1, rough 0.58; /* Knurled grip and recessed metal: darker and duller than the case. */
   --mat-bright-cut: #d4d7da, metal 1, rough 0.14; /* Bright-cut chamfers and edges that catch the key light. */
@@ -121,14 +142,15 @@
   --mat-enamel-accent: #f0583d, clearcoat 1, rough 0.38; /* The 30-degree bezel sector and north arrowhead. */
   --mat-crystal: fresnel glass, dust 0.2 light, 0.09 dark; /* Domed crystal: reflection only, specks of dust and one faint wipe mark. */
   --light-key-light: position -3.2 7 -3.4, intensity 2; /* Light theme key light: high, left and behind. Shadow falls forward and right. */
-  --light-key-dark: position -3.6 6 1.6, intensity 2; /* Dark theme key light: lower and to the left, for one long rim of light. */
+  --light-key-dark: position -1.45 6.8 -4.15, intensity 2; /* Base key on dark slate. The case and stone share its position throughout the orbit. */
   --light-exposure-light: 1; /* Tone-mapping exposure, light theme. */
   --light-exposure-dark: 1.15; /* Tone-mapping exposure, dark theme. */
   --light-room-light: 0.62 top, 0.42 floor; /* High-key studio sphere for reflections, light theme, with five soft boxes. */
   --light-room-dark: 0.012 top, 0.004 floor; /* Black-on-black room, dark theme: one long low strip and a thin rim. */
   --light-ground-shadow: 1 light, 0.75 dark; /* Opacity of the baked soft ground shadow, offset 0.16 right and 0.2 forward. */
-  --light-shadow-map: 1024px, radius 4, bias -0.0004; /* Contact shadows inside the object. */
-  --view-hero: polar 36, azim 0, dist 6.75, aperture 0.022; /* The default three-quarter view on the home page. */
+  --light-shadow-map: 1024px, radius 2.8, bias -0.00035, normal bias 0.01; /* Directional shadow map in Gemini. */
+  --view-hero: polar 36, azim 0, dist 6.75, aperture 0.022; /* Three-quarter alternative in the standalone studio. */
+  --view-hero-macro: polar 42, azim -10, dist 3.65, aperture 0.024; /* Gemini Hero camera. Align the pivot near 78% on desktop and center it above the stacked copy. */
   --view-top: polar 0.01, azim 0, dist 7, aperture 0; /* Straight down, no depth of field. Small sizes, the thank-you screen, icons. */
   --view-side: polar 68, azim 24, dist 6.4, aperture 0.03; /* Low and turned: a dramatic band image for inner pages. */
   --view-macro: polar 52, azim -22, dist 2.7, aperture 0.022; /* Close detail of the bezel and needle: About and craft moments. */
@@ -144,22 +166,23 @@
   --dyn-turn: 30deg; /* How far the instrument is turned west. Never changes. */
   --dyn-needle-lean: 9deg; /* Most the needle leans toward the pointer or a finger. */
   --dyn-needle-limit: 22deg; /* Hard clamp on the needle swing under any kick. */
-  --dyn-case-lean: 4deg; /* Most the case rolls toward the pointer; 3deg pitch with vertical position. */
-  --dyn-scroll-tip: 6deg, 10deg on touch; /* How far the case tips back as the hero scrolls away (over 1.5 hero heights). */
-  --dyn-spring-needle: 160, 9; /* Live needle spring. */
+  --dyn-case-lean: 4deg; /* Camera response to horizontal pointer position. Vertical pitch is limited to 3deg on the grounded camera. */
+  --dyn-scroll-tip: 6deg, 10deg on touch; /* Camera pitch over 1.5 hero heights. Keep the case on the surface. */
+  --dyn-spring-needle: 92, 6.2; /* Stiffness and damping of the live Gemini needle. */
   --dyn-spring-entrance: 70, 4.5; /* Looser spring during the entrance turn, for a small overshoot to 31deg. */
   --dyn-spring-nod: 70, 9; /* Case nod when the page scrolls, clamped to 0.08 rad (doubled on touch). */
   --dyn-tilt-ease: 5; /* Exponential ease rate per second for case lean. */
   --dyn-flick: 240; /* Degrees per second added to the needle by a tap on the compass. */
-  --dyn-entrance: 0.6s square up, 0.25s hold, 1.1s turn; /* Entrance from the still: squares to the page, then turns 30deg west. Label counts 0 to 30deg W. */
-  --dyn-idle-nudge: every 5s to 10s, first at 7s; /* A faint nudge to a resting needle while it is on screen. */
+  --dyn-entrance: still; /* Start on the poster pose and transition into the continuous orbit. */
+  --dyn-idle-nudge: fluid-hunt, amplitude 2.3; /* Steady needle drift while the hero is visible and motion is allowed. */
+  --dyn-hero-orbit: breath 0.72, yaw 0.6, hover 0, light drift 0.78; /* Move the camera and reflections around a seated case. Target 30 fps at rest. */
   --render-pixel-budget: 2400000; /* Most pixels a scene draws, at any size; device pixel ratio capped at 2. */
   --render-quality-steps: 1, 0.75, 0.5; /* Resolution ladder when the average frame is slower than 1/42 s over 45 frames. */
   --render-grain: 0.028; /* Film grain in the lens pass. */
   --render-blur-max: 1.1%; /* Largest depth-of-field blur, as a share of canvas height. */
-  --render-still: 1600px webp, about 100KB; /* Light and dark stills shown first and kept for every fallback. */
+  --render-still: 1000px, 1280px, 1640px, 2048px, 2400px; /* One matching 4:3 Gemini WebP per viewport and theme. Width thresholds are 360px, 480px, 720px and 1550px. */
   --render-js-budget: 200KB compressed; /* Engine plus scene, fetched after first paint and only when the live scene will run. */
-  --render-texture-budget: 200KB; /* Baked artwork per object. */
+  --render-texture-budget: 200KB; /* Baked dial artwork. Gemini also requests one matching slate map per viewport. */
   --render-scenes-per-page: 1; /* At most one live 3D scene per page. */
   --font-display: "DIN Condensed", "Barlow Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;

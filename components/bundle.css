@@ -384,22 +384,28 @@ textarea.w30-input { min-height: 104px; /* about four lines of text: a size, not
 .w30-people dd { margin: var(--space-8) 0 0; font: var(--text-small); color: var(--text-muted); }
 .w30-people dd b { display: block; margin-bottom: var(--space-2); font: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-muted); }
 
-/* Spring cascade: the one hover for every button and text link. The letters roll up one after another, each landing with a small overshoot, while the arrows trade places. Every duration and curve is a motion token. The text-shadow is the letter's second copy, parked one line below; it is not a shadow, and the four 1.25em values (cell height, line height, shadow offset, roll distance) must stay equal. Build the label as .w30-cas > .w (a word) > .c (a letter, style="--i:N" counting across the whole label) > b, and put the full label in aria-label. */
-.w30-cas { display: inline-flex; gap: .27em; }
+/* Spring cascade for hover and keyboard focus. The second glyph sits one line below so the cell height, line height, glyph offset, and travel share one value. */
+.w30-cas { --cascade-line: 1.25em; display: inline-flex; flex-wrap: wrap; gap: 0 .27em; }
 .w30-cas .w { display: flex; }
-.w30-cas .c { display: block; height: 1.25em; overflow: hidden; }
-.w30-cas .c b { display: block; height: 1.25em; line-height: 1.25em; font-weight: inherit; text-shadow: 0 1.25em 0 currentColor; transition: transform var(--motion-roll) var(--ease-spring); transition-delay: calc(var(--i, 0) * var(--motion-stagger)); }
-:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-cas .c b { transform: translateY(-1.25em); }
+.w30-cas .c { display: block; height: var(--cascade-line); overflow: hidden; }
+.w30-cas .c b { display: block; height: var(--cascade-line); line-height: var(--cascade-line); font-weight: inherit; text-shadow: 0 var(--cascade-line) 0 currentColor; }
 .w30-ico { position: relative; display: block; width: 18px; height: 18px; overflow: hidden; flex: none; }
 .w30-link .w30-ico { width: 16px; height: 16px; }
-.w30-ico svg { position: absolute; inset: 0; transition: transform var(--motion-swap) var(--ease-settle); }
+.w30-ico svg { position: absolute; inset: 0; }
 .w30-ico svg + svg { transform: translateX(-130%); }
-:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg { transform: translateX(130%); }
-:is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg + svg { transform: none; }
-.w30-button:disabled .w30-cas .c b, .w30-button:disabled .w30-ico svg { transition: none; transform: none; }
-.w30-button:disabled .w30-ico svg + svg { transform: translateX(-130%); }
-/* Reduced motion, all of it: no cascade, no arrow swap, an instant press, a still needle. The hover transforms are pinned to their resting values so nothing repaints. */
-@media (prefers-reduced-motion: reduce) { .w30-cas .c b, .w30-ico svg, .w30-button { transition: none; } .w30-button.is-sending .w30-needle { animation: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-cas .c b { transform: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg { transform: none; } :is(.w30-button, .w30-link):is(:hover, .is-hover) .w30-ico svg + svg { transform: translateX(-130%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .w30-cas .c b { transition: transform var(--motion-roll) var(--ease-spring); transition-delay: calc(var(--i, 0) * var(--motion-stagger)); }
+  .w30-ico svg { transition: transform var(--motion-swap) var(--ease-settle); }
+  :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .is-hover) .w30-cas .c b { transform: translateY(calc(-1 * var(--cascade-line))); }
+  :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .is-hover) .w30-ico svg { transform: translateX(130%); }
+  :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible, .is-hover) .w30-ico svg + svg { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w30-button { transition: none; }
+  .w30-button.is-sending .w30-needle { animation: none; }
+}
 
 /* Tap targets: anything tappable that draws smaller than tap-target carries an invisible hit area of that height, centred on it. Nothing visible changes. */
 :where(.w30-link, .w30-toggle, .w30-nav a:not(.w30-button), .w30-footer a) { position: relative; }
@@ -408,9 +414,9 @@ textarea.w30-input { min-height: 104px; /* about four lines of text: a size, not
 /* ==========================================================================
    Responsive layer. Desktop-first: every rule above this line is the layout from 861px up, and nothing below changes it there.
    Widths are the bp-* tokens written as literals, because a custom property cannot be used in a media or container condition.
-     bp-hero   1200px and up    reserved for the big object beside the headline (object-hero-min to object-hero-max); not built yet
+     bp-hero    720px and down  Gemini stacks in its own container in gemini-hero.css
      bp-stack   860px and down  two-column sections and the Register stack; the header may wrap; drawings hold their natural width
-     bp-phone   560px and down  phone gutter; the links leave the header; the hero stacks, compass on top; buttons go full width; rows replace columns
+     bp-phone   560px and down  phone gutter and compact controls. Editorial Index uses bp-menu (740px)
      bp-plate   440px and down  measured on the Plate itself, not the window: the ledger and the title block fold
    Nothing may be wider than the page column at any width. The one sanctioned overhang is the 3D object (object-overhang), clipped at the page edge.
    ========================================================================== */

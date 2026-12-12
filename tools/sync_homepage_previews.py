@@ -1,4 +1,4 @@
-"""Refresh the design-system examples that show exact sections of the homepage."""
+"""Refresh component previews for the archived homepage snapshot."""
 
 import argparse
 from pathlib import Path
@@ -25,12 +25,12 @@ def section_preview(page, anchor, title, height):
         raise ValueError(f"Missing homepage section #{anchor}")
     section = match[0].replace('href="#talk"', 'href="../../examples/homepage/index.html#talk"')
     return f'''<!doctype html>
-<!-- @dsCard group="Compositions" height={height} subtitle="{title} on the consulting homepage." -->
+<!-- @dsCard group="Compositions" height={height} subtitle="{title} in the archived homepage snapshot." -->
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} · 30West</title>
+  <title>{title} · Archived homepage example · 30West</title>
   <link rel="stylesheet" href="../../tokens.css">
   <link rel="stylesheet" href="../bundle.css">
   <link rel="stylesheet" href="../../examples/homepage/homepage.css">

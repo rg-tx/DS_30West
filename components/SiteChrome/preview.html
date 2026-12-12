@@ -1,49 +1,48 @@
-<!-- @dsCard group="Compositions" height=210 subtitle="Consulting navigation and the website review route." -->
 <!doctype html>
+<!-- @dsCard group="Compositions" height=320 subtitle="Editorial Index on desktop and mobile." -->
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../../tokens.css">
-<link rel="stylesheet" href="../bundle.css">
-<link rel="stylesheet" href="../../examples/homepage/homepage.css">
-<script defer src="../bundle.js"></script>
-<title>Header and footer · 30West</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Index · 30West</title>
+  <link rel="stylesheet" href="../../tokens.css">
+  <link rel="stylesheet" href="../bundle.css">
+  <link rel="stylesheet" href="header.css">
+  <script defer src="../bundle.js"></script>
+  <script defer src="header.js"></script>
 </head>
 <body id="top">
-<a class="w30-skip" href="../../examples/homepage/index.html#main">Skip to main content</a>
-<header class="w30-wrap w30-header">
-  <a href="../../examples/homepage/index.html#top" aria-label="30West home"><img class="w30-mk" alt="" src="../../assets/Logos/30west-wordmark.svg"></a>
-  <nav class="w30-nav" aria-label="Main">
-    <a href="../../examples/homepage/index.html#work">What we do</a>
-    <a href="../../examples/homepage/index.html#how">How we work</a>
-    <a href="../../examples/homepage/index.html#office">Who we are</a>
-    <details class="w30-mobile-nav">
-      <summary>Menu</summary>
-      <div class="w30-mobile-links">
-        <a href="../../examples/homepage/index.html#work">What we do</a>
-        <a href="../../examples/homepage/index.html#how">How we work</a>
-        <a href="../../examples/homepage/index.html#pressure">Financial decisions</a>
-        <a href="../../examples/homepage/index.html#office">Who we are</a>
-      </div>
-    </details>
-    <a class="contact-link w30-link" href="../../examples/homepage/index.html#talk">Contact us</a>
-  </nav>
-</header>
-<footer class="w30-wrap w30-footer">
-  <div class="footer-place">
-    <img class="w30-mk" alt="30West" src="../../assets/Logos/30west-wordmark-small.svg">
-    <span>Fort Worth, Texas</span>
+<a class="w30-skip" href="#main">Skip to main content</a>
+<header class="editorial-header" data-theme="dark">
+  <div class="w30-wrap editorial-header-grid">
+    <a class="editorial-header-brand" href="#top" aria-label="30West home"><img src="../../assets/Logos/30west-wordmark-reversed.svg" alt="" width="132" height="41"></a>
+    <button class="editorial-header-toggle" type="button" aria-label="Menu" aria-controls="editorial-menu" aria-expanded="false" hidden>
+      <span class="editorial-header-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="editorial-header-menu" id="editorial-menu" aria-label="Main">
+      <ul>
+        <li><a class="editorial-header-link w30-link" href="#work">What we do</a></li>
+        <li><a class="editorial-header-link w30-link" href="#how">How we work</a></li>
+        <li><a class="editorial-header-link w30-link" href="#office">Who we are</a></li>
+      </ul>
+      <a class="editorial-header-contact w30-link" href="#talk">Contact us <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </nav>
   </div>
-  <nav class="footer-links" aria-label="Footer">
-    <a class="w30-link review-link" href="https://30west-review.rmgtx.workers.dev/review/">Free website review</a>
-  </nav>
-</footer>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  window.ThirtyWest.cascade();
-  window.ThirtyWest.enhanceMobileNav(document.querySelector('.w30-mobile-nav'));
-});
-</script>
+</header>
+<main id="main" class="w30-wrap" tabindex="-1">
+  <h1>Editorial Index</h1>
+  <section id="work" aria-labelledby="work-title" tabindex="-1">
+    <h2 id="work-title">What we do</h2>
+  </section>
+  <section id="how" aria-labelledby="how-title" tabindex="-1">
+    <h2 id="how-title">How we work</h2>
+  </section>
+  <section id="office" aria-labelledby="office-title" tabindex="-1">
+    <h2 id="office-title">Who we are</h2>
+  </section>
+  <section id="talk" aria-labelledby="talk-title" tabindex="-1">
+    <h2 id="talk-title">Contact us</h2>
+  </section>
+</main>
 </body>
 </html>
