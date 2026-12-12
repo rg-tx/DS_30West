@@ -6,17 +6,19 @@ The [website repository](https://github.com/rg-tx/30west-website) owns the publi
 
 ## The office page
 
+**Local copy candidate.** The component guidance below covers the proposed homepage copy. The public site and reference images still show the previous release.
+
 | Component | Reader’s question | Composition |
 | --- | --- | --- |
 | [SiteChrome](components/SiteChrome/README.md) | Where can I go from here? | Editorial Index navigation and a Lume Field footer with an oversized wordmark and a Photo credits interstitial |
-| [Compass](components/Compass/README.md) | What can this office help me think through? | Matte slate, one live instrument, a filled Contact us action and an underlined How we work link |
+| [Compass](components/Compass/README.md) | What can this office help me think through? | Matte slate, one live instrument, a filled Contact us action and an underlined Free website review link |
 | [Offer](components/Offer/README.md) | What do you help owners decide? | Two named services on a light inset over a full-bleed Sundance Square photograph, each with a red line icon |
 | [Method](components/Method/README.md) | What would we do together? | Full Lume with the service-counter image printed in green and ink and three numbered steps |
 | [Survey chart](components/SurveyChart/README.md) | How common is this challenge among firms like mine? | Signal, a Braun-inspired display with one emphasized value, three horizontal tracks and a common scale |
 | [Office](components/Office/README.md) | Who would I work with? | The team’s work and the supplied color portrait, name and role of Travis Fairbairn |
 | [ConversationBand](components/ConversationBand/README.md) | How do I reach you? | City Frame, with a Fort Worth skyline, a warm-paper form, and one Send message action |
 
-See [HomePage](components/HomePage/README.md) for the assembled composition. The hero opens with “Grow beyond the next sale.” Its primary action, “Contact us,” leads to the consulting form.
+See [HomePage](components/HomePage/README.md) for the assembled composition. The hero opens with “Grow beyond the next sale.” Its primary action, “Contact us,” leads to the consulting form. “Free website review” leads to the separate website review page. Keep “How we work” in navigation.
 
 ## Composition
 

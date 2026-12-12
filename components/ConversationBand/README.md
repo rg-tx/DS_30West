@@ -2,6 +2,10 @@
 
 Set a full-width monochrome Fort Worth skyline behind the leading edge of an opaque warm-paper form sheet. The heading and short invitation sit beside the form on wide screens. Set a short accent rule above the invitation and an ink rule above the fields. Only the warm paper extends past the wrapper. Remove the overlap through 760px. Stack the heading above the form at 760px and switch the fields to a single column at 480px. Keep labels and field borders readable over the paper.
 
+**Local copy candidate.** Keep the existing five fields and the **Contact us** heading. Use this invitation.
+
+> What keeps coming back to your desk? Or what decision are you weighing? A sentence or two is enough.
+
 | Field | Rule |
 | --- | --- |
 | Name | Required |
