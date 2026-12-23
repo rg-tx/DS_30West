@@ -18,6 +18,14 @@
   --needle-500: #d8432b; /* Raw. The red-orange accent in light mode: logo slash, 30-degree arc, link underlines. Use through accent. */
   --needle-400: #f0583d; /* Raw. The red-orange accent on black; also the enamel of the compass's 30-degree bezel sector. Use through accent (dark). */
   --lume-200: #bde5b3; /* Raw. Watch-lume green for the Full Lume process and Lume Field footer. It highlights the leading Signal reading, lights the compass ticks and supplies focus-ring and signal on dark grounds. */
+  --plane-concrete: #e4d6c8; /* Flat plane from the stairway. The ground behind white steps. Ink text only. */
+  --plane-concrete-shade: #d2c0ae; /* The hard shadow that falls on plane-concrete. Never a ground of its own. */
+  --plane-sand: #eed9bd; /* Flat plane from the cream wall, one step lighter than the photo so white sheets and ink both stay clear. The ground of the intake story. Ink text only. */
+  --plane-sand-shade: #dfc29c; /* The hard shadow that falls on plane-sand. Never a ground of its own. */
+  --plane-sage: #a4ad93; /* Flat plane from the metal walls. Ink text only. */
+  --plane-yellow: #f5ba4a; /* Flat plane from the yellow wall. One per page at most. Ink text only. */
+  --plane-sky: #4183ca; /* Flat plane from the open sky. Large white titles or ink text, never small white text. */
+  --ink-green: #325f29; /* Green dark enough for text and small marks: step numbers and finished work. */
   --surface-page: var(--warm-50); /* Page background, and the ground of a dial band under data-theme="dark". Bands alternate surface-page and surface-band; a page ends with one dial band. */
   --surface-band: var(--warm-100); /* Full-width band that alternates with surface-page. Carries a 1px line top and bottom. */
   --surface-field: var(--white); /* Inputs, selects and text areas. */
@@ -115,6 +123,13 @@
   --tracking-display: 0.005em; /* Letter-spacing of the display styles, display-xl to display-xs, and of the sheet title in a title block. Set beside font: var(--text-<style>), because the font shorthand cannot carry it. */
   --tracking-eyebrow: 0.14em; /* Letter-spacing of eyebrow and caption. Set beside font: var(--text-<style>). */
   --lume-photo-filter: grayscale(1) contrast(1.12); /* Process photograph only. Multiply this image on lume-200. Keep the office portrait in natural color. */
+  --tracking-title: -0.055em; /* Letter spacing for scene titles and page-title. */
+  --tracking-lead: -0.05em; /* Letter spacing for page-lead. */
+  --tracking-intro: -0.034em; /* Letter spacing for page-intro. */
+  --tracking-copy: -0.025em; /* Letter spacing for page-copy, page-body and page-label. */
+  --scene-unit: calc(100vw / 2496); /* One pixel of scene artwork. Titles, sheets and shadows inside a scene are sized in it, so the whole picture scales together. */
+  --section-pad: clamp(48px, 34px + 3.8vw, 88px); /* Space above and below the reading text of a section. */
+  --step-rise: clamp(56px, 7.5vw, 128px); /* How much higher each step of the staircase stands than the one before. */
   --stroke-hair: 1px; /* Rules, Plate frames, title-block dividers, graticule. */
   --stroke-mark: 1.5px; /* Course legs, Footings piers, the 30 degree arc, leaders, gauge outlines, control borders and the link underline. */
   --stroke-section: 3px; /* Short accent rule above a section heading. */
@@ -125,6 +140,8 @@
   --graticule-pitch: 40px; /* Spacing of plus marks behind a Course; equals one major tick. */
   --node: 20px; /* Number square on a Course and in a ledger row. */
   --needle-ratio: 1 / 2.6; /* Width to length of the needle glyph. North half accent, south half text-primary: ink on light, bone on the dial. Set a needle's height; its width follows by aspect-ratio. Never divide by it in calc(). */
+  --sun-x: 30px; /* How far a hard shadow falls to the right of a sheet, in scene units. One sun for the whole page. */
+  --sun-y: 20px; /* How far a hard shadow falls below a sheet, in scene units. */
   --object-overhang: 14%; /* How far a 3D canvas and its still extend past their box on each side, so the ground shadow can fade out. */
   --object-max: 520px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
   --object-hero-min: 560px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
@@ -176,6 +193,16 @@
   --dyn-entrance: still; /* Start on the poster pose and transition into the continuous orbit. */
   --dyn-idle-nudge: fluid-hunt, amplitude 2.3; /* Steady needle drift while the hero is visible and motion is allowed. */
   --dyn-hero-orbit: breath 0.72, yaw 0.6, hover 0, light drift 0.78; /* Move the camera and reflections around a seated case. Target 30 fps at rest. */
+  --move-beat: 300ms; /* The even beat. Each piece of work arrives one beat after the last. */
+  --move-arrive: 560ms; /* A sheet grows in from its base. */
+  --move-draw: 420ms; /* A line draws in the direction you read. */
+  --move-frame: 320ms; /* The red frame opens over the work. */
+  --move-open: 760ms; /* A flat plane is dragged open, once, the first time you reach it. */
+  --move-land: 520ms; /* The one springy move in a section: its result landing. */
+  --move-answer: 220ms; /* A control answers a pointer, tap or key. */
+  --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1); /* Arrivals and drawn lines: quick off the mark, soft stop. */
+  --ease-frame: cubic-bezier(0.3, 0, 0, 1); /* Frames that open and move. */
+  --ease-land: cubic-bezier(0.34, 1.56, 0.64, 1); /* The spring for move-land. Once per section, on the result only. */
   --render-pixel-budget: 2400000; /* Most pixels a scene draws, at any size; device pixel ratio capped at 2. */
   --render-quality-steps: 1, 0.75, 0.5; /* Resolution ladder when the average frame is slower than 1/42 s over 45 frames. */
   --render-grain: 0.028; /* Film grain in the lens pass. */
@@ -206,6 +233,15 @@
   --text-mono-sm-bold: 700 13px/1.5 var(--font-mono); /* The 30° W label over the compass and compact technical annotations. */
   --text-mono-xs: 400 12px/1.4 var(--font-mono); /* Notes on a drawing: key lines on a Course and Footings, the line under a Track stage, Gauge words, title-block values. No sentence is set smaller. */
   --text-mono-number: 700 11px/1 var(--font-mono); /* Numerals in a number square, on a Course and in a ledger. */
+  --text-page-title: 600 min(10vw, clamp(1.875rem, 0.98rem + 3.45vw, 4rem))/1 var(--font-body); /* Section titles, principle names and people. 64px on desktop, 30px on a phone. */
+  --text-page-lead: 600 clamp(1.625rem, 1.3rem + 2.15vw, 3.25rem)/1.055 var(--font-body); /* The one sentence a section leads with, and the steps. 52px, 29px on a phone. */
+  --text-page-intro: 600 clamp(1.375rem, 1rem + 1vw, 1.9rem)/1.15 var(--font-body); /* A quiet section label or a short name. 30px, 22px on a phone. */
+  --text-page-copy: 400 clamp(1.0625rem, 0.85rem + 0.9vw, 1.625rem)/1.4 var(--font-body); /* The explanation beside a title. 26px, 17px on a phone. */
+  --text-page-body: 400 clamp(1.05rem, 0.95rem + 0.4vw, 1.28rem)/1.42 var(--font-body); /* Supporting text. 20px, 17px on a phone. */
+  --text-page-label: 600 clamp(1rem, 1.48vw, 1.25rem)/1.2 var(--font-body); /* Step numbers, sheet names and answers. 20px, 16px on a phone. */
+  --text-page-action: 600 16px/1.3 var(--font-body); /* Buttons, links and field labels. 16px everywhere. */
+  --text-page-small: 400 15px/1.5 var(--font-body); /* Sources and notes. 15px everywhere. */
+  --text-page-data: 400 clamp(0.8125rem, 1.1vw, 0.9375rem)/1.4 var(--font-mono); /* Figures on an instrument and other data. 15px, 13px on a phone. */
 }
 .display-xl {
   font-family: var(--font-display);
@@ -338,6 +374,69 @@
   font-size: 11px;
   line-height: 1;
   font-weight: 700;
+  letter-spacing: 0;
+}
+.page-title {
+  font-family: var(--font-body);
+  font-size: min(10vw, clamp(1.875rem, 0.98rem + 3.45vw, 4rem));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+.page-lead {
+  font-family: var(--font-body);
+  font-size: clamp(1.625rem, 1.3rem + 2.15vw, 3.25rem);
+  line-height: 1.055;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.page-intro {
+  font-family: var(--font-body);
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.034em;
+}
+.page-copy {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 0.85rem + 0.9vw, 1.625rem);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.page-body {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.28rem);
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.page-label {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.48vw, 1.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.page-action {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.page-small {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.page-data {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+  line-height: 1.4;
+  font-weight: 400;
   letter-spacing: 0;
 }
 @font-face {
