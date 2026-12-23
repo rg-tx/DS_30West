@@ -198,6 +198,8 @@
   --move-draw: 420ms; /* A line draws in the direction you read. */
   --move-frame: 320ms; /* The red frame opens over the work. */
   --move-open: 760ms; /* A flat plane is dragged open, once, the first time you reach it. */
+  --move-wait: 1100ms; /* The long bar of waiting fills, at one steady speed, so you feel its length. */
+  --move-squeeze: 720ms; /* The red frame closes from the time it used to take to the time it takes now. */
   --move-land: 520ms; /* The one springy move in a section: its result landing. */
   --move-answer: 220ms; /* A control answers a pointer, tap or key. */
   --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1); /* Arrivals and drawn lines: quick off the mark, soft stop. */
