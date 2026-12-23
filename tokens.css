@@ -140,8 +140,8 @@
   --graticule-pitch: 40px; /* Spacing of plus marks behind a Course; equals one major tick. */
   --node: 20px; /* Number square on a Course and in a ledger row. */
   --needle-ratio: 1 / 2.6; /* Width to length of the needle glyph. North half accent, south half text-primary: ink on light, bone on the dial. Set a needle's height; its width follows by aspect-ratio. Never divide by it in calc(). */
-  --sun-x: 30px; /* How far a hard shadow falls to the right of a sheet, in scene units. One sun for the whole page. */
-  --sun-y: 20px; /* How far a hard shadow falls below a sheet, in scene units. */
+  --sun-x: 30; /* How far a hard shadow falls to the right of a sheet, in scene units: calc(var(--sun-x) * var(--scene-unit)). One sun for the whole page. */
+  --sun-y: 14; /* How far a hard shadow falls below a sheet, in scene units. With sun-x it matches the shadow on the photographed wall. */
   --object-overhang: 14%; /* How far a 3D canvas and its still extend past their box on each side, so the ground shadow can fade out. */
   --object-max: 520px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
   --object-hero-min: 560px; /* Standalone instrument sizing. The homepage uses the responsive Gemini stage from Compass Lab. */
