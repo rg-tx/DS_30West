@@ -7,16 +7,20 @@
    larger text. The HTML is the finished picture.
    script.js sets [data-armed] and plays the beats; without it nothing
    here is hidden. */
-.intake-story { background: var(--surface-page); color: var(--text-primary); }
-.intake-wall {
+.intake-story {
   /* The page column up to 1440. Above that it grows with the photo scenes, as
      long as both numbers still fit in the window together. */
   --edge: max(var(--gutter), (100vw - clamp(var(--container), min(82vw, 130svh), 1700px)) / 2);
+  background: var(--plane-sand);
+  color: var(--text-primary);
+}
+.intake-wall {
   --gap: var(--px);
   --px: calc((100vw - 2 * var(--edge)) / 2046);
   --sx: calc(var(--sun-x) * var(--px));
   --sy: calc(var(--sun-y) * var(--px));
   --shade: var(--plane-sand-shade);
+  background: var(--surface-page);
   position: relative;
   overflow: hidden;
   overflow: clip;
@@ -99,7 +103,12 @@
   line-height: 1;
   letter-spacing: var(--tracking-copy);
   transform: translateY(-50%);
+  --lead: 24; --span: 1056; --drop: 31;
 }
+/* A bracket over the three sheets the agent handles. */
+.intake-agent::before, .intake-agent::after { content: ""; position: absolute; top: 50%; box-sizing: border-box; height: calc(var(--drop) * var(--px)); border-block-start: var(--stroke-mark) solid currentColor; }
+.intake-agent::before { right: 100%; width: calc(var(--lead) * var(--px)); border-inline-start: var(--stroke-mark) solid currentColor; }
+.intake-agent::after { left: 100%; width: calc((var(--span) - var(--lead)) * var(--px) - 100%); border-inline-end: var(--stroke-mark) solid currentColor; }
 
 /* Hairlines carry the work from sheet to sheet. */
 .intake-line { top: calc(195 * var(--px)); height: var(--stroke-mark); background: currentColor; }
@@ -149,16 +158,12 @@
   min-height: var(--tap-target);
   padding: 0;
   border: 0;
-  background: none;
+  background-color: transparent;
   color: inherit;
   font: var(--text-page-action);
-  text-decoration: underline;
-  text-decoration-thickness: var(--stroke-mark);
-  text-underline-offset: var(--space-4);
   cursor: pointer;
 }
 .replay[hidden] { display: none; }
-.replay:hover { text-decoration-thickness: 3px; }
 .replay:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 /* Red is the needle: it marks whatever is moving. */
@@ -186,8 +191,8 @@
 .intake-wall[data-armed] [data-v="show"]:not(.on) { opacity: 0; }
 .intake-wall[data-armed] [data-v]:not(.on) .sheet-row { opacity: 0; }
 .intake-wall.arming, .intake-wall.arming * { transition: none !important; }
-/* Unseen but still there for screen readers, find in page and the keyboard. */
-.intake-wall[data-waiting] :is(.intake-plane, .intake-field) { opacity: 0; }
+/* The words are there from the start. Only the ground waits to be opened. */
+.intake-wall[data-waiting] .intake-plane { opacity: 0; }
 
 /* The words under the picture: your business first, then the shop. */
 .intake-note { padding-block: var(--section-pad); align-items: start; row-gap: var(--space-24); }
@@ -195,11 +200,20 @@
 .intake-note .note-ask { grid-column: 1 / 8; display: grid; row-gap: var(--space-20); }
 .intake-note .note-lead { max-width: 11em; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
 .intake-note .note-detail { grid-column: 8 / -1; }
+/* The proof, at the size of a title, on the sand the story was told on. */
+@media (min-width: 1441px) { .intake-note { width: calc(100vw - 2 * var(--edge)); } }
+.note-figures { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-28); margin-block-start: var(--space-28); }
+.note-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-8); padding-block-start: var(--space-22); border-block-start: var(--stroke-mark) solid currentColor; }
+.note-figures > div:first-child { grid-column: 1 / 8; }
+.note-figures > div:last-child { grid-column: 8 / -1; }
+.note-figures dd { margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); }
+.note-figures dt { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 
 @media (min-width: 721px) and (max-height: 880px) {
   /* Closer together, so the two numbers can be seen at once. */
   .intake-wall { --gap: calc(.5 * var(--px)); }
 }
+@media (min-width: 721px) and (max-height: 760px) { .intake-wall { --gap: calc(.2 * var(--px)); } }
 @media (max-width: 720px) {
   /* The same story on a tall wall. Units are phone pixels here. */
   .intake-wall { --px: min(100vw / 390, 1.5px); --sx: calc(var(--sun-x) * .4 * var(--px)); --sy: calc(var(--sun-y) * .4 * var(--px)); }
@@ -227,7 +241,7 @@
   .intake-write { left: calc(248 * var(--px)); }
   .intake-order { --stack: calc(12 * var(--px)); left: calc(124 * var(--px)); top: calc(246 * var(--px)); width: calc(210 * var(--px)); height: calc(102 * var(--px)); }
   .intake-order .sheet-name { margin-inline: calc(-11 * var(--px)); padding: calc(9 * var(--px)) calc(11 * var(--px)); }
-  .intake-agent { left: calc(62 * var(--px)); top: calc(116 * var(--px)); padding-inline: calc(5 * var(--px)); font-size: calc(16 * var(--px)); }
+  .intake-agent { --lead: 62; --span: 346; --drop: 10; left: calc(62 * var(--px)); top: calc(116 * var(--px)); padding-inline: calc(5 * var(--px)); font-size: calc(16 * var(--px)); }
   .intake-line { width: var(--stroke-mark); }
   .intake-line-1 { left: calc(49 * var(--px)); top: calc(98 * var(--px)); height: calc(28 * var(--px)); }
   .intake-line-2, .intake-line-3 { top: calc(173 * var(--px)); width: calc(26 * var(--px)); height: var(--stroke-mark); }
@@ -238,7 +252,8 @@
   .intake-time { row-gap: max(6 * var(--px), .4rem); }
   .intake-was dd { font-size: calc(42 * var(--px)); }
   .intake-now dd { font-size: calc(76 * var(--px)); }
-  .intake-note .note-ask, .intake-note .note-detail { grid-column: 1 / -1; }
+  .intake-note .note-ask, .intake-note .note-detail, .note-figures > div:nth-child(n) { grid-column: 1 / -1; }
+  .note-figures { margin-block-start: 0; row-gap: var(--space-22); }
 }
 @media (forced-colors: active) {
   .sheet-face, .sheet .under, .intake-track > *, .intake-gone { border: 1px solid CanvasText; }

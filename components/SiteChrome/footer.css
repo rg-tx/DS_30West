@@ -1,7 +1,7 @@
 /* The footer: the wordmark at full width, working as the instrument it is.
    Its slash is a compass needle. It swings once from north to 30 degrees west. */
 .footer-lume { position: relative; overflow: hidden; overflow: clip; background: var(--surface-field); }
-.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: clamp(var(--space-88), 20vw, 380px); }
+.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: clamp(var(--space-56), 14vw, 270px); }
 .footer-study-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-mark-ink { fill: var(--ink-900); }
 .footer-needle { transform-box: view-box; transform-origin: 94.47px -35.6px; }
@@ -12,7 +12,7 @@
 .footer-study-inner { position: relative; }
 .footer-study-utility { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-40); padding-block: clamp(var(--space-24), 4.4vw, 64px) clamp(var(--space-20), 2.6vw, 40px); }
 .footer-study-location { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
-.footer-study-links { display: flex; flex-wrap: wrap; gap: 0 clamp(var(--space-20), 3vw, var(--space-40)); }
+.footer-study-links { display: flex; flex-wrap: wrap; gap: var(--space-2) clamp(var(--space-20), 3vw, var(--space-40)); }
 .footer-study-links a { margin-block: calc((var(--tap-target) - 28px) / 2); }
 /* This arrow points up, so it answers upward. */
 .footer-study-links [href="#top"] { --answer: translateY(calc(-1 * var(--answer-travel))); }
@@ -47,3 +47,10 @@ dialog.photo-credits-interstitial::backdrop { background: var(--veil); }
   dialog.photo-credits-interstitial[open] { animation: credits-rise var(--move-arrive) var(--ease-arrive); }
   @keyframes credits-rise { from { transform: translateY(var(--space-40)); } }
 }
+
+/* The slim footer on every page except the homepage: the wordmark, then what a reader
+   might still need. */
+.route-foot { background: var(--surface-field); border-block-start: var(--stroke-hair) solid var(--ink-900); }
+.route-foot > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-14) var(--space-32); min-height: var(--mast-height); padding-block: var(--space-14); font: var(--text-page-small); }
+.route-foot .wm { display: flex; align-items: center; min-height: var(--tap-target); margin-inline-end: auto; }
+.report .route-foot { margin-block-start: var(--section-pad); }

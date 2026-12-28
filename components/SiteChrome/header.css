@@ -39,6 +39,7 @@
     background: none;
     color: inherit;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   .editorial-header-icon { position: relative; inline-size: var(--space-20); block-size: var(--space-14); }
   .editorial-header-icon::before, .editorial-header-icon::after {
@@ -59,7 +60,7 @@
   .editorial-header-menu li { border-block-start: var(--stroke-hair) solid var(--line); }
   .editorial-header .w30-link { display: flex; min-block-size: 56px; background-position: left bottom; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
   /* The last row is the action, on ink. */
-  .editorial-header .editorial-header-contact { justify-content: space-between; padding-inline: var(--space-16); background-color: var(--ink-900); color: var(--white); }
+  .editorial-header .editorial-header-contact { justify-self: stretch; justify-content: space-between; padding-inline: var(--space-16); background-color: var(--ink-900); color: var(--white); }
 }
 @media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
   .editorial-header-icon::before, .editorial-header-icon::after { transition: transform var(--move-answer) var(--ease-arrive); }

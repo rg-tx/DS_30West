@@ -193,15 +193,15 @@
         <div class="sys-row"><div><p class="sys-name">move-row</p><p class="sys-spec">60ms</p></div><div><div class="sys-run" style="--time: var(--move-row); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">Wait added per row when the lines on a sheet appear one after another.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-fade</p><p class="sys-spec">160ms</p></div><div><div class="sys-run" style="--time: var(--move-fade); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A mark appearing or leaving. Never used to bring in text.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-answer</p><p class="sys-spec">220ms</p></div><div><div class="sys-run" style="--time: var(--move-answer); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A control answers a pointer, tap or key.</p></div></div>
-        <div class="sys-row"><div><p class="sys-name">move-beat</p><p class="sys-spec">300ms</p></div><div><div class="sys-run" style="--time: var(--move-beat); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The even beat. Each piece of work arrives one beat after the last.</p></div></div>
+        <div class="sys-row"><div><p class="sys-name">move-beat</p><p class="sys-spec">260ms</p></div><div><div class="sys-run" style="--time: var(--move-beat); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The even beat. Each piece of work arrives one beat after the last.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-frame</p><p class="sys-spec">320ms</p></div><div><div class="sys-run" style="--time: var(--move-frame); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The red frame opens over the work.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-draw</p><p class="sys-spec">420ms</p></div><div><div class="sys-run" style="--time: var(--move-draw); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A line draws in the direction you read.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-land</p><p class="sys-spec">520ms</p></div><div><div class="sys-run" style="--time: var(--move-land); --curve: var(--ease-land)" aria-hidden="true"><i></i></div><p class="sys-use">The one springy move in a section: its result landing.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-arrive</p><p class="sys-spec">560ms</p></div><div><div class="sys-run" style="--time: var(--move-arrive); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A sheet grows in from its base.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-squeeze</p><p class="sys-spec">720ms</p></div><div><div class="sys-run" style="--time: var(--move-squeeze); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The red frame closes from the time it used to take to the time it takes now.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-open</p><p class="sys-spec">760ms</p></div><div><div class="sys-run" style="--time: var(--move-open); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A flat plane is dragged open, once, the first time you reach it.</p></div></div>
+        <div class="sys-row"><div><p class="sys-name">move-wait</p><p class="sys-spec">900ms</p></div><div><div class="sys-run" style="--time: var(--move-wait); --curve: linear" aria-hidden="true"><i></i></div><p class="sys-use">The long bar of waiting fills, at one steady speed, so you feel its length.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-arrive-wide</p><p class="sys-spec">900ms</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A large object arriving once: the sheet standing up, the footer needle swinging to its bearing, the gauge.</p></div></div>
-        <div class="sys-row"><div><p class="sys-name">move-wait</p><p class="sys-spec">1100ms</p></div><div><div class="sys-run" style="--time: var(--move-wait); --curve: linear" aria-hidden="true"><i></i></div><p class="sys-use">The long bar of waiting fills, at one steady speed, so you feel its length.</p></div></div>
       <h3 class="w30-marker">Curves</h3>
         <div class="sys-row"><div><p class="sys-name">ease-arrive</p><p class="sys-spec">cubic-bezier(0.2, 0.7, 0.2, 1)</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">Arrivals and drawn lines: quick off the mark, soft stop.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">ease-frame</p><p class="sys-spec">cubic-bezier(0.3, 0, 0, 1)</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-frame)" aria-hidden="true"><i></i></div><p class="sys-use">Frames that open and move.</p></div></div>
@@ -345,8 +345,8 @@
             <h2 id="case-title"><span>The job was waiting</span> <span>on paperwork.</span></h2>
           </div>
           <dl class="intake-time intake-was">
-            <dt data-at="was" data-v="show">Time to reach the person who does the work</dt>
-            <dd data-at="total" data-v="show">Up to 48 hours</dd>
+            <dt>Time to reach the person who does the work</dt>
+            <dd>Up to 48 hours</dd>
           </dl>
         </div>
         <!-- Both bars share one scale: the full width is 48 hours. -->
@@ -392,7 +392,11 @@
         <p class="note-lead">Where do jobs wait in your business?</p>
         <p>It might be a quote waiting to be typed up, an order waiting for approval or an invoice waiting to go out.</p>
       </div>
-      <p class="note-detail">This example comes from an aerospace repair shop. Each job passed through three teams and two queues before a technician could start. Now an AI agent reads the paperwork and writes the work order, and staff check any field it flags. Within weeks, 90% of the shop’s jobs went through it. It has taken in 7,341 jobs and lost none. Built by Reed Garrett at Mach.AI.</p>
+      <p class="note-detail">This example comes from an aerospace repair shop. Each job passed through three teams and two queues before a technician could start. Now an AI agent reads the paperwork and prepares the work order, and staff check any field it flags. Built by Reed Garrett at Mach.AI.</p>
+      <dl class="note-figures">
+        <div><dt>of the shop’s work went through it within weeks</dt><dd>90%</dd></div>
+        <div><dt>intakes so far, and none lost</dt><dd>7,341</dd></div>
+      </dl>
     </div>
   </section>
     </div>
@@ -400,7 +404,7 @@
     <div class="sys-live" id="sys-method">
       <div class="w30-wrap w30-grid sys-label">
         <h3>How we work</h3>
-        <div><p>A light room, then three white steps climbing out of a concrete floor.</p><p class="sys-use">The steps start level and rise into place as you scroll. The stairway in Our firm does the same thing standing still.</p><p class="sys-spec">components/Method</p></div>
+        <div><p>A light room, then three white steps climbing out of a concrete floor.</p><p class="sys-use">The steps start a third of the way up and rise into place as you scroll. The stairway in Our firm does the same thing standing still.</p><p class="sys-spec">components/Method</p></div>
         
       </div>
 <section class="edition work-sheet" id="how" aria-labelledby="how-title" tabindex="-1">
@@ -445,9 +449,9 @@
         <circle class="cs-rim" r="780"/>
         <circle class="cs-face" cx="60" cy="28" r="780" clip-path="url(#cs-opening)"/>
         <g class="cs-ticks"><path stroke-width="3.5" d="M-751.6 -23.6L-717.6 -22.6M-750.5 -47.2L-716.6 -45.1M-748.7 -70.8L-714.8 -67.6M-746.1 -94.3L-712.3 -90.0M-738.7 -140.9L-705.3 -134.5M-733.9 -164.0L-700.7 -156.6M-728.4 -187.0L-695.4 -178.6M-722.1 -209.8L-689.5 -200.3M-707.5 -254.7L-675.6 -243.2M-699.2 -276.8L-667.6 -264.3M-690.2 -298.7L-658.9 -285.2M-680.4 -320.2L-649.7 -305.7M-659.0 -362.3L-629.2 -345.9M-647.3 -382.8L-618.0 -365.5M-634.9 -402.9L-606.2 -384.7M-622.0 -422.7L-593.8 -403.6M-594.2 -460.9L-567.3 -440.1M-579.4 -479.3L-553.2 -457.7M-564.1 -497.3L-538.6 -474.8M-548.2 -514.8L-523.4 -491.5M-514.8 -548.2L-491.5 -523.4M-497.3 -564.1L-474.8 -538.6M-479.3 -579.4L-457.7 -553.2M-460.9 -594.2L-440.1 -567.3M-422.7 -622.0L-403.6 -593.8M-402.9 -634.9L-384.7 -606.2M-382.8 -647.3L-365.5 -618.0M-362.3 -659.0L-345.9 -629.2M-320.2 -680.4L-305.7 -649.7M-298.7 -690.2L-285.2 -658.9M-276.8 -699.2L-264.3 -667.6M-254.7 -707.5L-243.2 -675.6M-209.8 -722.1L-200.3 -689.5M-187.0 -728.4L-178.6 -695.4M-164.0 -733.9L-156.6 -700.7M-140.9 -738.7L-134.5 -705.3M-94.3 -746.1L-90.0 -712.3M-70.8 -748.7L-67.6 -714.8M-47.2 -750.5L-45.1 -716.6M-23.6 -751.6L-22.6 -717.6M23.6 -751.6L22.6 -717.6M47.2 -750.5L45.1 -716.6M70.8 -748.7L67.6 -714.8M94.3 -746.1L90.0 -712.3M140.9 -738.7L134.5 -705.3M164.0 -733.9L156.6 -700.7M187.0 -728.4L178.6 -695.4M209.8 -722.1L200.3 -689.5M254.7 -707.5L243.2 -675.6M276.8 -699.2L264.3 -667.6M298.7 -690.2L285.2 -658.9M320.2 -680.4L305.7 -649.7M362.3 -659.0L345.9 -629.2M382.8 -647.3L365.5 -618.0M402.9 -634.9L384.7 -606.2M422.7 -622.0L403.6 -593.8M460.9 -594.2L440.1 -567.3M479.3 -579.4L457.7 -553.2M497.3 -564.1L474.8 -538.6M514.8 -548.2L491.5 -523.4M548.2 -514.8L523.4 -491.5M564.1 -497.3L538.6 -474.8M579.4 -479.3L553.2 -457.7M594.2 -460.9L567.3 -440.1M622.0 -422.7L593.8 -403.6M634.9 -402.9L606.2 -384.7M647.3 -382.8L618.0 -365.5M659.0 -362.3L629.2 -345.9M680.4 -320.2L649.7 -305.7M690.2 -298.7L658.9 -285.2M699.2 -276.8L667.6 -264.3M707.5 -254.7L675.6 -243.2M722.1 -209.8L689.5 -200.3M728.4 -187.0L695.4 -178.6M733.9 -164.0L700.7 -156.6M738.7 -140.9L705.3 -134.5M746.1 -94.3L712.3 -90.0M748.7 -70.8L714.8 -67.6M750.5 -47.2L716.6 -45.1M751.6 -23.6L717.6 -22.6"/><path stroke-width="4.5" d="M-742.7 -117.6L-687.4 -108.9M-670.0 -341.4L-620.1 -316.0M-531.7 -531.7L-492.1 -492.1M-341.4 -670.0L-316.0 -620.1M-117.6 -742.7L-108.9 -687.4M117.6 -742.7L108.9 -687.4M341.4 -670.0L316.0 -620.1M531.7 -531.7L492.1 -492.1M670.0 -341.4L620.1 -316.0M742.7 -117.6L687.4 -108.9"/><path stroke-width="10" d="M-752.0 -0.0L-672.0 -0.0M-715.2 -232.4L-639.1 -207.7M-608.4 -442.0L-543.7 -395.0M-442.0 -608.4L-395.0 -543.7M-232.4 -715.2L-207.7 -639.1M0.0 -752.0L0.0 -672.0M232.4 -715.2L207.7 -639.1M442.0 -608.4L395.0 -543.7M608.4 -442.0L543.7 -395.0M715.2 -232.4L639.1 -207.7M752.0 -0.0L672.0 -0.0"/></g>
-        <g class="cs-digits"><text x="-640" y="-8">0</text><text x="0" y="-627">50</text><text x="640" y="-8">100</text></g>
-        <g class="cs-shadow" transform="translate(60 28)"><path class="cs-pointer" d="M-700 0L0 -46V46Z"/></g>
-        <path class="cs-pointer" d="M-700 0L0 -46V46Z"/>
+        <g class="cs-shadow" transform="translate(60 28)"><path class="cs-pointer" d="M-600 0L0 -46V46Z"/></g>
+        <g class="cs-digits"><text x="-640" y="-8">0</text><text x="-455" y="-440" data-under-figure>25</text><text x="0" y="-627">50</text><text x="455" y="-440">75</text><text x="640" y="-8">100</text></g>
+        <path class="cs-pointer" d="M-600 0L0 -46V46Z"/>
         <circle class="cs-hub" r="74"/>
         <circle class="cs-face" r="22"/>
       </svg>
@@ -491,12 +495,12 @@
         <button class="w30-link sys-again" type="button" hidden>Play again</button>
       </div>
 <section class="op-office" id="office" aria-labelledby="office-title" tabindex="-1">
-    <div class="depth-scene team-scene" data-arrive>
+    <div class="depth-scene team-scene" data-arrive=".team-person">
       <div class="team-wall"></div>
       <h2 id="office-title">Our team</h2>
       <h3 class="op-name"><span class="first">Travis</span> <span class="last">Fairbairn</span></h3>
       <div class="team-person" style="--cutout: url(/consulting-assets/photography/layers/travis-cutout.webp)">
-        <img class="op-photo" src="/consulting-assets/photography/layers/travis-cutout.webp" width="512" height="512" alt="Travis Fairbairn" loading="lazy" fetchpriority="low" decoding="async">
+        <img class="op-photo" src="/consulting-assets/photography/layers/travis-cutout.webp" width="512" height="512" alt="Travis Fairbairn" fetchpriority="low" decoding="async">
       </div>
       <div class="team-sill"></div>
       <div class="team-words">
@@ -510,7 +514,7 @@
     <div class="sys-live" id="sys-conversationband">
       <div class="w30-wrap w30-grid sys-label">
         <h3>Contact</h3>
-        <div><p>Fort Worth at sunset, one large question and a sheet of paper to answer it on.</p><p class="sys-use">The side of the sheet folds open once, so it stands up from the ground.</p><p class="sys-spec">components/ConversationBand</p></div>
+        <div><p>Fort Worth at sunset, one question and a sheet of paper to answer it on.</p><p class="sys-use">The sheet stands up once, and its shadow runs out along the ground with it.</p><p class="sys-spec">components/ConversationBand</p></div>
         <button class="w30-link sys-again" type="button" hidden>Play again</button>
       </div>
 <section class="contact-study city-frame" id="talk" aria-labelledby="talk-title" tabindex="-1">
@@ -590,7 +594,7 @@
         <div><p>The menu at the top and the wordmark at the foot of the page.</p><p class="sys-use">The needle in the big wordmark starts at north and swings 30 degrees west, once. That is the name.</p><p class="sys-spec">components/SiteChrome</p></div>
         <button class="w30-link sys-again" type="button" hidden>Play again</button>
       </div>
-<footer class="footer-lume" id="footer" data-arrive>
+<footer class="footer-lume" id="footer" data-arrive=".footer-study-mark">
     <a class="footer-study-mark" href="#top" aria-label="30West home">
       <svg viewBox="-1 -79.32 283.44 87.44" width="1440" height="444" aria-hidden="true" focusable="false">
         <clipPath id="footer-north"><path d="M94.47 -35.6V-400H-400V-35.6Z"/></clipPath>
@@ -608,7 +612,7 @@
       <nav class="footer-study-links" aria-label="Footer">
         <a class="review-link w30-link" href="/review/">Free website review</a>
         <a class="footer-photo-link w30-link" href="/photo-credits/">Photo credits</a>
-        <a class="w30-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <a class="w30-link" href="#top">Back to top <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
       </nav>
     </div>
   </div>

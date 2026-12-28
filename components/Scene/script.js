@@ -55,7 +55,8 @@
     const viewport = window.visualViewport?.height ?? innerHeight;
     for (const item of climbs) {
       const part = Math.max(0, Math.min(1, (viewport * .93 - (item.top - scroll)) / (viewport * .5)));
-      const climb = (1 - (1 - part) ** 2).toFixed(4);
+      // They come into view already a third of the way up.
+      const climb = (1 - (1 - part) ** 2 * .65).toFixed(4);
       if (climb === item.value) continue;
       item.value = climb;
       item.step.style.setProperty('--climb', climb);

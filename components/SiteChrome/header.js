@@ -74,6 +74,18 @@
     syncLocation();
     finishJump();
   });
+  // The line marks the section you are in. It goes when you leave.
+  if ('IntersectionObserver' in window) {
+    const left = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) if (!isIntersecting) {
+        for (const link of routes) if (link.hash === '#' + target.id) link.removeAttribute('aria-current');
+      }
+    });
+    for (const link of routes) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) left.observe(section);
+    }
+  }
   syncViewport();
   syncLocation();
 })();

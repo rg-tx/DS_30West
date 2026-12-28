@@ -48,13 +48,15 @@ body {
 @media (max-width: 560px) { .w30-wrap { width: min(100% - 2 * var(--gutter-phone), var(--container)); } }
 
 /* A flat plane with the shade of the building across it. The edge of the shade
-   falls at the angle of every other shadow. Set --ground and --shade together. */
-.sun-plane { --shade-from: 58vw; position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); }
+   falls at the angle of every other shadow. Set --ground and --shade together, and
+   --plane when the plane is narrower than the window. */
+.sun-plane { --plane: 100vw; --shade-from: 58vw; position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); }
 .sun-plane::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   background: var(--shade);
-  clip-path: polygon(var(--shade-from) 0, 100% 0, 100% calc((100vw - var(--shade-from)) * var(--sun-y) / var(--sun-x)));
+  clip-path: polygon(var(--shade-from) 0, 100% 0, 100% calc((var(--plane) - var(--shade-from)) * var(--sun-y) / var(--sun-x)));
 }
+@media print { .depth-scene { break-inside: avoid; } }

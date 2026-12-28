@@ -2,7 +2,7 @@
 
 A light room, then three white steps climbing out of a concrete floor.
 
-**Move:** The steps start level and rise into place as you scroll. The stairway in Our firm does the same thing standing still.
+**Move:** The steps start a third of the way up and rise into place as you scroll. The stairway in Our firm does the same thing standing still.
 
 **Used on:** the homepage, `#how`
 

@@ -77,7 +77,7 @@
     --city-span: clamp(150vw, 100vw + 380px, 200vw);
     --px: calc(var(--city-span) / 1470);
     --shift: calc(48vw - var(--city-span) / 2);
-    height: min(118vw, 870 * var(--px));
+    height: min(104vw, 766 * var(--px));
   }
   .skyline-scene .skyline-sky { top: 0; }
   .skyline-scene .skyline-city { top: calc(333.2 * var(--px)); }

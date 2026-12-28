@@ -13,28 +13,27 @@
   const ms = name => parseFloat(tokens.getPropertyValue(name)) || 0;
   const beat = ms('--move-beat');
 
-  // Each beat follows the one before it. The ones marked "seen" also wait for
-  // that part of the picture to be on screen, within reason: see untilSeen().
-  // The result holds for as long as it takes. Nothing above it looks unfinished.
+  // The wait it used to have is on the wall from the start: the words and the
+  // number are never hidden. Each beat follows the one before it. The ones marked
+  // "seen" also wait for that part of the picture to be on screen: see untilSeen().
   const beats = [
     // Before: the long wait.
-    { wait: 320, seen: '.intake-track', on: 'was' },
-    { wait: ms('--move-wait') - 160, on: 'total' },
+    { wait: 100, seen: '.intake-track', on: 'was' },
     // The agent does the paperwork.
-    { wait: 520, seen: '.intake-read', on: 'paper' },
-    { wait: 180, frame: 'point' },
+    { wait: ms('--move-wait') - 140, seen: '.intake-read', on: 'paper' },
+    { wait: 120, frame: 'point' },
     { wait: 40, frame: 'open', on: 'agent' },
     { wait: beat, on: 'read' },
     { wait: beat, on: 'check' },
     { wait: beat, on: 'write' },
     { wait: beat, seen: '.intake-order', on: 'order' },
-    { wait: 420, frame: 'off' },
+    { wait: 260, frame: 'off' },
     // After: the same bar, squeezed to what it takes now.
-    { wait: 180, seen: '.intake-gone', frame: 'whole' },
-    { wait: 260, seen: '.intake-now', hold: true, frame: 'squeeze', on: 'gone' },
-    { wait: ms('--move-squeeze') - 120, on: 'now' },
+    { wait: 100, seen: '.intake-now', hold: true, frame: 'whole' },
+    { wait: 160, frame: 'squeeze', on: 'gone' },
+    { wait: ms('--move-squeeze') - 320, on: 'now' },
     { wait: 200, frame: 'off' },
-    { wait: 700 },
+    { wait: 500 },
   ];
   let run = 0;
 
@@ -49,10 +48,15 @@
   });
   const drag = p => p * p * p * (p * (p * 6 - 15) + 10);
 
-  function clear() {
-    for (const node of [plane, field]) node.style.removeProperty('transform');
-    frame.style.opacity = pull.style.opacity = 0;
+  function opened() {
+    plane.style.removeProperty('transform');
+    pull.style.opacity = 0;
     wall.removeAttribute('data-waiting');
+  }
+  function clear() {
+    opened();
+    frame.style.opacity = 0;
+    removeEventListener('scroll', passing);
   }
   function settle() {
     run++;
@@ -102,38 +106,58 @@
     return wall.getBoundingClientRect().top + y;
   }
   // Hold while the reader is above the picture. Once its top has reached the
-  // top of the window, a short window waits a second for the scroll, then goes on.
+  // top of the window, a short window waits a moment for the scroll, then goes on.
+  // The result alone waits until it can be seen.
   async function untilSeen(selector, replayed, hold) {
     const target = selector && find(selector);
-    let patience = 1000;
+    let patience = 600;
+    holding = hold;
     for (;;) {
       const { top } = wall.getBoundingClientRect();
-      if (top < innerHeight && (!target || bottom(target) <= innerHeight + 24)) return true;
-      if (top < innerHeight * .15 || (replayed && top < innerHeight)) patience -= 100;
-      if (patience <= 0 && !hold) return true;
+      const edge = target && bottom(target) - (hold ? target.offsetHeight * .3 : 24);
+      if (top < innerHeight && (!target || edge <= innerHeight)) return true;
+      if (!hold && (top < innerHeight * .15 || (replayed && top < innerHeight))) patience -= 100;
+      if (patience <= 0) return true;
       if (!await clock(100)) return false;
     }
   }
+  // Someone reading on without stopping still gets the point. As the picture reaches
+  // the top of the window the rest lands together, with 48 hours and 5 minutes in view.
+  // On a short window the result is still below: it waits, and plays as it comes up.
+  let lastTop, lastTime, holding;
+  function passing() {
+    const { top } = wall.getBoundingClientRect(), now = performance.now();
+    const speed = (lastTop - top) / (now - lastTime);
+    const moving = now - lastTime < 200 && speed > .12;
+    lastTop = top; lastTime = now;
+    if (holding ? bottom(find('.intake-now')) < innerHeight * .6 : (moving && top < innerHeight * .12) || top < innerHeight * -.35) settle();
+  }
+  // The ground is dragged open behind the words while the first beat begins.
   async function open() {
     const width = wall.clientWidth, height = wall.clientHeight;
     pull.querySelector('svg').style.display = matchMedia('(pointer: fine)').matches ? '' : 'none';
-    for (const node of [plane, field]) { node.style.transformOrigin = '0 0'; node.style.transform = 'scale(.001)'; }
+    plane.style.transformOrigin = '0 0';
+    plane.style.transform = 'scale(.001)';
     wall.removeAttribute('data-waiting');
     pull.style.opacity = 1;
     const finished = await clock(ms('--move-open'), part => {
       const p = drag(part);
-      for (const node of [plane, field]) node.style.transform = `scale(${Math.max(p, .001)})`;
+      plane.style.transform = `scale(${Math.max(p, .001)})`;
       pull.style.width = width * p + 'px';
       pull.style.height = height * p + 'px';
     });
-    if (finished) clear();
-    return finished;
+    if (finished) opened();
   }
   async function play(first) {
     run++;
     clear();
     arm();
-    if (first && !await open()) return;
+    holding = false;
+    if (first) {
+      open();
+      lastTop = wall.getBoundingClientRect().top; lastTime = performance.now();
+      addEventListener('scroll', passing, { passive: true });
+    }
     for (const step of beats) {
       if (!await clock(step.wait)) return;
       if (!await untilSeen(step.seen, !first, step.hold)) return;
@@ -144,7 +168,8 @@
     settle();
   }
 
-  let watching, hesitating;
+  let watching, hesitating, loaded = document.readyState === 'complete' ? 0 : undefined;
+  addEventListener('load', () => { loaded = performance.now(); });
   function ready() {
     replay.hidden = still.matches;
     if (still.matches || wall.getBoundingClientRect().bottom <= 0) return settle();
@@ -155,7 +180,10 @@
       clearTimeout(hesitating);
       if (wall.hasAttribute('data-waiting')) then();
     };
-    const begin = () => play(true);
+    // Coming back to the page, or landing below its top, shows the finished picture.
+    const back = performance.getEntriesByType?.('navigation')[0]?.type;
+    const landed = () => performance.now() - (loaded ?? Infinity) < 500 || loaded === undefined;
+    const begin = () => landed() && ((back && back !== 'navigate') || wall.getBoundingClientRect().top < -40) ? settle() : play(true);
     // The tall margin counts "above the window" as reached, so a jump past the
     // story leaves the finished picture instead of a hidden one.
     watching = new IntersectionObserver(([{ boundingClientRect: at, isIntersecting }]) => {

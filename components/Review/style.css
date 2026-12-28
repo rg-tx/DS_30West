@@ -1,8 +1,8 @@
 /* The free website review: the offer on a flat plane, the form beside it on paper. */
-.review-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: calc(100svh - var(--mast-height) - 1px); }
+.review-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.26fr); min-height: calc(100svh - 2 * var(--mast-height)); }
 .review-offer, .review-ask { padding-block: var(--section-pad); }
-.review-offer { --ground: var(--plane-sand); --shade: var(--plane-sand-shade); --shade-from: 14vw; padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) clamp(var(--space-28), 5vw, 72px); }
-.review-offer h1 { max-width: 5em; margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); text-wrap: wrap; }
+.review-offer { --ground: var(--plane-sand); --shade: var(--plane-sand-shade); --plane: calc(100vw / 2.26); --shade-from: 14vw; padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) clamp(var(--space-28), 5vw, 72px); }
+.review-offer h1 { max-width: 5em; margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: min(var(--fluid-scene), 17vw); line-height: .96; letter-spacing: var(--tracking-title); text-wrap: wrap; }
 .review-intro { margin-block-start: var(--space-40); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 .review-checks { margin: var(--space-28) 0; padding: 0; list-style: none; }
 .review-checks li { padding-block: var(--space-14); border-block-start: var(--stroke-hair) solid currentColor; font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
@@ -20,7 +20,7 @@
 .review-ask :is(#receipt, #form-error):focus { outline: none; }
 @media (max-width: 860px) {
   .review-page { display: block; }
-  .review-offer { --shade-from: 40vw; }
+  .review-offer { --plane: 100vw; --shade-from: 40vw; }
   .review-offer, .review-ask { padding-inline: var(--gutter); }
 }
 @media (max-width: 560px) {
@@ -31,8 +31,8 @@
 
 /* The credits page: a title on a plane, then a ruled list. */
 .credits-head { --ground: var(--plane-concrete); --shade: var(--plane-concrete-shade); }
-.credits-head > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-22); padding-block: clamp(var(--space-88), 13vw, 190px) var(--space-40); }
-.credits-head h1 { margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); }
+.credits-head > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-22); padding-block: clamp(var(--space-56), 9vw, 130px) var(--space-40); }
+.credits-head h1 { margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: min(var(--fluid-scene), 17vw); line-height: .96; letter-spacing: var(--tracking-title); }
 .credits-page { padding-block: var(--space-28) var(--section-pad); }
 .credits-page .photo-credits-list > div:first-child { border-block-start: 0; }
 .credits-page .photo-credits-list > div { grid-template-columns: var(--columns); column-gap: var(--column-gap); padding-block: var(--space-22); }

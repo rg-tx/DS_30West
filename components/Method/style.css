@@ -10,7 +10,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
   margin-block: 0;
-  padding: var(--section-pad) 0 0;
+  padding: var(--space-56) 0 0;
 }
 .stair-step {
   --up: calc(2 - var(--n));
@@ -33,10 +33,7 @@
 .stair-step + .stair-step { padding-inline-start: var(--space-40); }
 .stair-step .index { color: var(--ink-green); font: var(--text-page-label); line-height: 1; letter-spacing: var(--tracking-copy); }
 .stair-step h3 { margin: 0; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
-.stair-step p { margin: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); text-wrap: pretty; }
-.stair-step a { display: inline-block; max-inline-size: 100%; color: inherit; text-underline-offset: var(--space-4); }
-.stair-step a:is(:hover, :focus-visible) { text-decoration-thickness: var(--focus-width); }
-.stair-step a:active { text-decoration-style: double; }
+.stair-step p { margin: 0; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: pretty; }
 /* On one column the stairs run down the right edge, each step a little longer. */
 @container edition (width <= max(760px, 47.5rem)) {
   .stair-steps { --rise: clamp(28px, 11vw, 88px); display: block; padding-block-start: var(--space-40); }

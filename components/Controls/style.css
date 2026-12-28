@@ -48,6 +48,14 @@
 .w30-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--tap-target); transform: translateY(-50%); }
 :is(.w30-button, .w30-link) svg { flex: none; width: 18px; height: 18px; fill: none; }
 
+/* A link inside a sentence, and the small text buttons, answer the same way. */
+:where(main, dialog) :where(a:not([class]), .replay) {
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% var(--stroke-answer) no-repeat;
+  box-shadow: 0 var(--stroke-hair) 0 currentColor;
+  text-decoration: none;
+}
+:where(main, dialog) :where(a:not([class]), .replay):is(:focus-visible, :active) { background-size: 100% var(--stroke-answer); }
+
 .w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
 .w30-field label { font: var(--text-page-action); letter-spacing: 0; }
 .w30-field label span { color: var(--text-muted); font: var(--text-page-small); }
@@ -72,9 +80,9 @@
   appearance: none;
 }
 .w30-input::placeholder { color: var(--text-muted); opacity: 1; }
-.w30-input:focus { --line-drawn: 100%; outline: none; }
-.w30-input:focus-visible { outline: var(--focus-width) solid transparent; }
-.w30-input[aria-invalid="true"] { border-color: var(--accent); }
+.w30-input:focus { --line-drawn: 100%; }
+.w30-input:focus:not(:focus-visible) { outline: none; }
+.w30-input:focus { border-color: var(--ink-900); }
 .w30-input:disabled { opacity: .55; }
 textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 /* The arrow is part of the line drawing, so the select looks like its neighbours. */
@@ -98,11 +106,15 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 @media (hover: hover) {
   :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):hover { --line-drawn: 100%; }
   .w30-input:hover { border-color: var(--text-primary); }
+  :where(main, dialog) :where(a:not([class]), .replay):hover { background-size: 100% var(--stroke-answer); }
 }
+.w30-input[aria-invalid="true"] { border-color: var(--accent); }
+/* Pressed: it sets down one pixel. */
+:is(.w30-button, .w30-link, .replay):active:not(:disabled) { translate: 0 1px; }
 :is(.w30-button, .w30-link):is(:focus-visible, :active, [aria-current]) { --line-drawn: 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .w30-button, .w30-link, .w30-input { transition: background-size var(--move-answer) var(--ease-arrive); }
+  :where(main, dialog) :where(a:not([class]), .replay), .w30-button, .w30-link, .w30-input { transition: background-size var(--move-answer) var(--ease-arrive); }
   :is(.w30-button, .w30-link) svg { transition: transform var(--move-answer) var(--ease-arrive); }
   :is(.w30-button, .w30-link):is(:focus-visible, :active) svg { transform: var(--answer, translateX(var(--answer-travel))); }
   @media (hover: hover) {
@@ -113,8 +125,9 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 @media (forced-colors: active) {
   .w30-button { border: var(--stroke-mark) solid; }
   .w30-link { border-block-end: var(--stroke-hair) solid; }
+  :where(main, dialog) :where(a:not([class]), .replay) { text-decoration: underline; }
+  :is(.w30-button, .w30-link) svg { transform: none !important; }
   .w30-input { appearance: auto; }
-  .w30-input:focus-visible { outline-color: Highlight; }
   .w30-select::after { border-color: CanvasText; }
   .w30-needle { background: Highlight; forced-color-adjust: none; }
 }

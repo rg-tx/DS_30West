@@ -11,11 +11,11 @@ Movement has a job here: it shows how something works. A needle finds its number
 | Section | Its one move | Time | Curve |
 | --- | --- | --- | --- |
 | Our firm, Principles | Layers separate as you scroll | yours | none |
-| Intake story | The wait fills, the work gets done, the red frame closes from 48 hours to 5 minutes | about 6 seconds | several, below |
-| How we work | Three steps rise out of level ground as you scroll | yours | none |
+| Intake story | The wait fills, the work gets done, the red frame closes from 48 hours to 5 minutes | under 5 seconds | several, below |
+| How we work | Three steps rise into place as you scroll | yours | none |
 | Cash pressure | The needle travels from zero to the number | `move-arrive-wide` | `ease-land` |
-| Our team | Travis rises once from behind the sill | `move-arrive-wide` | `ease-arrive` |
-| Contact | The side of the sheet folds open and it stands up | `move-arrive-wide` | `ease-arrive` |
+| Our team | Travis rises once from behind the sill, when you can see it happen | `move-arrive-wide` | `ease-arrive` |
+| Contact | The sheet stands up and its shadow runs out | `move-arrive-wide` | `ease-arrive` |
 | Footer | The needle swings from north to 30° west | `move-arrive-wide` | `ease-land` |
 
 **3. Answers.** When you point at a control or reach it by keyboard, one line draws from left to right in `move-answer`. Every link, button and field uses the same line.
@@ -28,13 +28,13 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 
 | What is happening | Time | Curve |
 | --- | --- | --- |
-| A control answers | `move-answer` 220ms | `ease` |
+| A control answers | `move-answer` 220ms | `ease-arrive` |
 | A mark appears | `move-fade` 160ms | `ease` |
 | A frame opens over the work | `move-frame` 320ms | `ease-frame` |
 | A line draws | `move-draw` 420ms | `ease-arrive` |
 | A sheet grows from its base | `move-arrive` 560ms | `ease-arrive` |
 | A result lands | `move-land` 520ms | `ease-land` |
-| A wait passes | `move-wait` 1100ms | steady |
+| A wait passes | `move-wait` 900ms | steady |
 | A wait gets shorter | `move-squeeze` 720ms | `ease-frame` |
 | Something large arrives | `move-arrive-wide` 900ms | `ease-arrive`, or `ease-land` for a needle |
 
@@ -52,14 +52,14 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 
 The page always holds the finished picture. The script only sets the start of the move.
 
-1. Put `data-arrive` on the element.
+1. Put `data-arrive` on the element. If only a part of it moves, name that part, `data-arrive=".footer-study-mark"`, so the move starts when the part is in view.
 2. In the component's `style.css`, inside `@media (prefers-reduced-motion: no-preference)`, write how it looks before it arrives: `.cs-dial[data-waiting] .cs-pointer { transform: rotate(0deg); }`
 3. Put the transition on the element itself, with tokens.
 
 `Base/script.js` adds `data-waiting` to things that are still below the window, and takes it off when they are seen, focused or printed. With no script, with reduced motion, or if anything goes wrong, the reader sees the finished picture.
 
-A longer story, like the intake, has its own script. It follows the same rule: the finished drawing is in the page, and a Replay button lets people see it again.
+A longer story, like the intake, has its own script. It follows the same rule: the finished drawing is in the page, and a Replay button lets people see it again. It also has to survive real reading. It never hides its words, it ends within five seconds, and when someone scrolls past it without stopping it finishes while the result is still in view.
 
 ## Check it
 
-Look at a new move at full speed, then at a tenth of the speed. Check it with reduced motion on, with scripts off, when you scroll past it fast and when you arrive by a link into the middle of the page.
+Watch a new move while you scroll at a normal reading speed, because that is how most people will meet it. Then look at a new move at full speed, then at a tenth of the speed. Check it with reduced motion on, with scripts off, when you scroll past it fast and when you arrive by a link into the middle of the page.

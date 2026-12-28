@@ -3,11 +3,11 @@
 .contact-study { --drop: clamp(var(--space-88), 14.2vw, 220px); position: relative; overflow: hidden; overflow: clip; background: var(--plane-sage); scroll-margin-block-start: 0; }
 .study-wrap { position: relative; align-items: start; }
 .study-intro { grid-column: 1 / 6; display: grid; gap: var(--space-28); padding-block: var(--space-56) var(--section-pad); }
-.study-question { max-width: 5.3em; margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: min(var(--fluid-scene), 7.1vw); line-height: .96; letter-spacing: var(--tracking-title); text-wrap: wrap; }
+.study-question { max-width: 6.6em; font: var(--text-page-title); letter-spacing: var(--tracking-title); text-wrap: balance; }
 .study-hint { font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 
 .study-entry {
-  --fold: clamp(var(--space-14), 4.3vw, 62px);
+  --fold: clamp(var(--space-14), min(4.3vw, max(var(--gutter), (100vw - var(--container)) / 2)), 62px);
   --lean: calc(var(--fold) * var(--sun-y) / var(--sun-x));
   --stand: 0px;
   grid-column: 6 / -1;
@@ -50,7 +50,7 @@
 @media (max-width: 860px) {
   .study-wrap { display: flow-root; }
   .study-intro { padding-block: var(--space-40) var(--space-32); gap: var(--space-18); }
-  .study-question { font-size: min(18.2vw, 5.4rem); }
+  .study-question { max-width: 13em; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
   .study-entry { margin-block-start: 0; margin-inline-end: var(--fold); }
 }
 @media (max-width: 480px) { .study-form { grid-template-columns: minmax(0, 1fr); gap: var(--space-22); } }
@@ -62,4 +62,4 @@
   .study-entry[data-waiting]::after { transform: scaleY(0); }
 }
 @media (forced-colors: active) { .study-entry { border: var(--stroke-hair) solid; } .study-entry::before, .study-entry::after { display: none; } }
-@media print { .study-entry { margin-block-start: 0; border: var(--stroke-hair) solid; } }
+@media print { .study-entry { margin-block-start: 0; border: var(--stroke-hair) solid; } .study-entry::before, .study-entry::after { display: none; } }

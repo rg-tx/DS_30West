@@ -1,14 +1,14 @@
 /* The website review report: quiet pages to read, mark up and print. */
 .report { overflow-wrap: break-word; }
 .report-head { --ground: var(--plane-sage); --shade: var(--plane-sage-shade); }
-.report-head .w30-wrap { padding-block: var(--space-28) var(--space-48); }
-.report-head h1 { max-width: 9em; margin-block: clamp(var(--space-56), 8vw, 120px) var(--space-28); margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); }
+.report-head .w30-wrap { padding-block: clamp(var(--space-56), 8vw, 120px) var(--space-48); }
+.report-head h1 { max-width: 9em; margin-block-end: var(--space-28); margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: min(var(--fluid-scene), 17vw); line-height: .96; letter-spacing: var(--tracking-title); }
 .report-head h1 span { display: block; margin-block-end: var(--space-14); margin-inline-start: .15em; font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
 .report .sample { max-width: 38em; font: var(--text-page-body); }
 .report .lede { max-width: 28em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 /* It is always clear that the sample is made up. */
 .report-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8) var(--space-32); padding-block: var(--space-22); border-block-end: var(--stroke-hair) solid var(--line); }
-.report .meta { margin-block-start: var(--space-8); font: var(--text-page-data); }
+.report .meta { overflow-wrap: anywhere; margin-block-start: var(--space-8); font: var(--text-page-data); }
 .report .kicker, .report dt { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
 .report .pi { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
 
@@ -57,10 +57,6 @@
 .report .method li { margin-block: var(--space-8); }
 .report .method h3 { margin-block: var(--space-28) var(--space-8); font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
 
-.report-foot { margin-block-start: var(--section-pad); background: var(--surface-field); border-block-start: var(--stroke-hair) solid var(--ink-900); }
-.report-foot > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-14) var(--space-32); padding-block: var(--space-32); font: var(--text-page-small); }
-.report-foot .wm { margin-inline-end: auto; }
-.report-foot .bearing { font: var(--text-page-data); }
 
 @media (max-width: 720px) {
   .report :is(.goal, .start, .works, dl > div, .finding header) { display: block; }
