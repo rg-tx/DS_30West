@@ -1,5 +1,5 @@
-/* Contact us: the form is a white sheet standing in the evening sun, between the
-   city and a flat green ground. It stands up once, and its shadow runs out with it. */
+/* Contact us: the form is the face of a thick white pad standing in the evening sun,
+   between the city and a flat green ground. It stands up once, and its shadow runs out with it. */
 .contact-study { --drop: clamp(var(--space-88), 14.2vw, 220px); position: relative; overflow: hidden; overflow: clip; background: var(--plane-sage); scroll-margin-block-start: 0; }
 .study-wrap { position: relative; align-items: start; }
 .study-intro { grid-column: 1 / 6; display: grid; gap: var(--space-28); padding-block: var(--space-56) var(--section-pad); }
@@ -7,37 +7,45 @@
 .study-hint { font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 
 .study-entry {
-  --fold: clamp(var(--space-14), min(4.3vw, max(var(--gutter), (100vw - var(--container)) / 2)), 62px);
+  --edge: max(var(--gutter), (100vw - var(--container)) / 2);
+  --fold: clamp(var(--space-14), min(4.3vw, var(--edge)), 62px);
   --lean: calc(var(--fold) * var(--sun-y) / var(--sun-x));
   --stand: 0px;
   grid-column: 6 / -1;
   position: relative;
   z-index: 1;
   margin-block: calc(-1 * var(--drop)) var(--drop);
+  margin-inline-end: max(0px, var(--fold) + var(--gutter) - var(--edge)); /* The side stays inside the page margin. */
   padding: clamp(var(--space-24), 3.6vw, 52px) clamp(var(--space-22), 3.4vw, 48px);
   background: var(--surface-field);
   transform: translateY(var(--stand));
 }
-/* The folded edge, then the shadow on the ground. */
+/* The pad's top, in light, and its side, in shade. Both go back up and to the right,
+   so the top, the side and the ground agree. The first layer splits the far corner. */
 .study-entry::before {
   content: "";
   position: absolute;
-  inset: calc(-1 * var(--lean)) calc(-1 * var(--fold)) calc(-1 * var(--lean)) 100%;
-  background: var(--plane-concrete);
-  clip-path: polygon(0 var(--lean), 100% 0, 100% 100%, 0 calc(100% - var(--lean)));
+  inset: calc(-1 * var(--lean)) calc(-1 * var(--fold)) 0 0;
+  background:
+    linear-gradient(to bottom right, var(--surface-band) 50%, var(--line) 50%) 100% 0 / var(--fold) var(--lean) no-repeat,
+    linear-gradient(var(--surface-band), var(--surface-band)) 0 0 / 100% var(--lean) no-repeat,
+    var(--line);
+  clip-path: polygon(0 var(--lean), var(--fold) 0, 100% 0, 100% calc(100% - var(--lean)), calc(100% - var(--fold)) 100%, calc(100% - var(--fold)) var(--lean));
 }
+/* The shadow leaves from the pad's three corners on the ground. */
 .study-entry::after {
   --fall: 60vw;
   --run: calc(var(--fall) * var(--sun-x) / var(--sun-y));
+  --back: calc(100% - var(--run) - var(--fold));
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 100% auto auto 0;
-  width: calc(100% + var(--fold) + var(--run));
-  height: var(--fall);
+  inset: calc(100% - var(--lean)) auto auto 0;
+  width: calc(100% + 2 * var(--fold) + var(--run));
+  height: calc(var(--fall) + var(--lean));
   background: var(--plane-sage-shade);
-  clip-path: polygon(0 0, calc(100% - var(--run)) 0, 100% 100%, var(--run) 100%);
-  transform-origin: top left;
+  clip-path: polygon(0 var(--lean), calc(var(--back) - var(--fold)) var(--lean), var(--back) 0, 100% 100%, var(--run) 100%);
+  transform-origin: 0 var(--lean);
 }
 .study-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-28) var(--space-28); }
 .study-form > :is(.study-message, .study-error, .study-actions) { grid-column: 1 / -1; }
@@ -47,11 +55,13 @@
 .study-receipt h3 { font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
 .study-receipt:focus, .study-error:focus { outline: none; }
 
+/* Just wide enough for two columns: keep every label on one line. */
+@media (min-width: 861px) and (max-width: 960px) { .study-form { column-gap: var(--space-14); } }
 @media (max-width: 860px) {
   .study-wrap { display: flow-root; }
   .study-intro { padding-block: var(--space-40) var(--space-32); gap: var(--space-18); }
   .study-question { max-width: 13em; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
-  .study-entry { margin-block-start: 0; margin-inline-end: var(--fold); }
+  .study-entry { margin-block-start: 0; }
 }
 @media (max-width: 480px) { .study-form { grid-template-columns: minmax(0, 1fr); gap: var(--space-22); } }
 
