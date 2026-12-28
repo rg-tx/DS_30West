@@ -20,11 +20,11 @@
   // "seen" also wait for that part of the picture to be on screen: see untilSeen().
   const beats = [
     // Before: 48 hours is laid out, with the job at one end and its paperwork at the other.
-    { wait: 100, seen: '.intake-band', on: 'was' },
+    { wait: 430, seen: '.intake-band', on: 'was' },
     { wait: ms('--move-wait') * .6, on: 'box' },
     { wait: ms('--move-wait') * .35, on: 'page' },
     // Now one person has both of them, and does three things.
-    { wait: 2 * beat, seen: '.job-both', on: 'job' },
+    { wait: beat, seen: '.job-both', on: 'job' },
     { wait: beat, on: 'both' },
     { wait: 1.5 * beat, on: 'tick-1' },
     { wait: .7 * beat, on: 'tick-2' },
@@ -33,7 +33,7 @@
     // So the 48 hours folds up, and what is left is 5 minutes wide.
     { wait: beat, seen: '.intake-now', hold: true, fold: true },
     { wait: ms('--move-squeeze') - 200, on: 'now' },
-    { wait: 700 },
+    { wait: 600 },
   ];
   let run = 0;
 
@@ -65,6 +65,7 @@
     clear();
     wall.removeAttribute('data-armed');
     for (const part of parts) part.classList.add('on');
+    wall.removeAttribute('data-first');
     replay.hidden = still.matches;
     if (instant === true) { void wall.offsetWidth; wall.classList.remove('arming'); }
   }
@@ -129,7 +130,7 @@
       const { top } = wall.getBoundingClientRect();
       const edge = target && bottom(target) - (hold ? target.offsetHeight * .3 : 24);
       if (top < innerHeight && (!target || edge <= innerHeight)) return true;
-      if (!hold && (top < innerHeight * .15 || (replayed && top < innerHeight))) patience -= 100;
+      if ((!hold || replayed) && (top < innerHeight * .15 || (replayed && top < innerHeight))) patience -= 100;
       if (patience <= 0) return true;
       if (!await clock(100)) return false;
     }
@@ -143,7 +144,11 @@
     const speed = (lastTop - top) / (now - lastTime);
     const moving = now - lastTime < 200 && speed > .12;
     lastTop = top; lastTime = now;
-    if (holding ? bottom(find('.intake-now')) < innerHeight * .6 : (moving && top < innerHeight * .12) || top < innerHeight * -.35) settle();
+    const result = bottom(find('.intake-now'));
+    // A mouse wheel moves in steps, too far apart to measure a speed. So the 48 hours
+    // about to leave the window is also a sign: the 5 minutes must land before the next step.
+    const leaving = find('.intake-was dd').getBoundingClientRect().top < innerHeight * .18 && result <= innerHeight;
+    if (holding ? result < innerHeight * .6 : (moving && top < innerHeight * .12) || leaving || top < innerHeight * -.35) settle();
   }
   // The ground is dragged open behind the words while the first beat begins.
   async function open() {
@@ -188,6 +193,7 @@
     if (still.matches || wall.getBoundingClientRect().bottom <= 0) return settle();
     arm();
     wall.setAttribute('data-waiting', '');
+    wall.setAttribute('data-first', '');
     const rest = () => settle(true);
     const go = then => {
       watching.disconnect();
@@ -211,7 +217,9 @@
   }
   replay.addEventListener('click', () => {
     // In a short window the story starts above the button that replays it.
-    if (find('.intake-was').getBoundingClientRect().top < 0) wall.scrollIntoView({ behavior: 'instant' });
+    // Go back to it, but keep the result in view as well when both fit.
+    const start = find('.intake-was').getBoundingClientRect().top, end = bottom(find('.intake-now')) + 12;
+    if (start < 0) scrollBy({ top: end - start <= innerHeight ? end - innerHeight : wall.getBoundingClientRect().top, behavior: 'instant' });
     play(false);
   });
   wall.addEventListener('focusin', () => { if (wall.hasAttribute('data-waiting')) settle(); });
