@@ -15,7 +15,7 @@ One true example. A job waited up to 48 hours, and now takes 5 minutes, drawn as
 - Write it so any business sees itself in it. The repair shop is named once, at the end.
 - Do not suggest the shop was a 30West client.
 - The heading, the captions and the 48 hours are on the wall before anything moves, so nobody meets an empty section.
-- It takes under five seconds. Someone who reads on without stopping, or by mouse wheel, gets the result at once, before the 48 hours leaves the window. On a short window the fold waits until its foot can be seen.
+- It takes under five seconds. Someone who reads on without stopping gets the result at once, just before the 48 hours leaves the window. Never judge that by speed: a scroll gliding to rest on the story is still moving, and must see the fold. On a short window the fold waits until its foot can be seen.
 - The number springs as it lands, but it starts near its size and must never touch the sheet beside it.
 - It plays once. Replay is a button, never a loop. A reload shows the finished picture.
 - The two proof figures under it, 90% and 7,341, come from the shop. Keep their wording: "of the shop's work" and "intakes".

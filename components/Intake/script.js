@@ -20,13 +20,14 @@
   // "seen" also wait for that part of the picture to be on screen: see untilSeen().
   const beats = [
     // Before: 48 hours is laid out, with the job at one end and its paperwork at the other.
-    { wait: 430, seen: '.intake-band', on: 'was' },
+    // The ground has to be open that far down first.
+    { wait: 520, seen: '.intake-band', on: 'was' },
     { wait: ms('--move-wait') * .6, on: 'box' },
     { wait: ms('--move-wait') * .35, on: 'page' },
     // Now one person has both of them, and does three things.
     { wait: beat, seen: '.job-both', on: 'job' },
     { wait: beat, on: 'both' },
-    { wait: 1.5 * beat, on: 'tick-1' },
+    { wait: 1.2 * beat, on: 'tick-1' },
     { wait: .7 * beat, on: 'tick-2' },
     { wait: .7 * beat, on: 'tick-3' },
     { wait: .7 * beat, on: 'ready' },
@@ -135,20 +136,17 @@
       if (!await clock(100)) return false;
     }
   }
-  // Someone reading on without stopping still gets the point. As the picture reaches
-  // the top of the window the rest lands together, with 48 hours and 5 minutes in view.
+  // Someone reading on without stopping still gets the point. When the 48 hours is about
+  // to leave the window the rest lands together, with 48 hours and 5 minutes in view.
   // On a short window the result is still below: it waits, and plays as it comes up.
-  let lastTop, lastTime, holding;
+  // Speed is no sign of it: a scroll that is gliding to rest here is still moving.
+  let holding;
   function passing() {
-    const { top } = wall.getBoundingClientRect(), now = performance.now();
-    const speed = (lastTop - top) / (now - lastTime);
-    const moving = now - lastTime < 200 && speed > .12;
-    lastTop = top; lastTime = now;
-    const result = bottom(find('.intake-now'));
-    // A mouse wheel moves in steps, too far apart to measure a speed. So the 48 hours
-    // about to leave the window is also a sign: the 5 minutes must land before the next step.
-    const leaving = find('.intake-was dd').getBoundingClientRect().top < innerHeight * .18 && result <= innerHeight;
-    if (holding ? result < innerHeight * .6 : (moving && top < innerHeight * .12) || leaving || top < innerHeight * -.35) settle();
+    const was = find('.intake-was dd').getBoundingClientRect().top, result = bottom(find('.intake-now'));
+    // What is left of the window with both numbers in it. The less there is, the later this ends the story.
+    const room = innerHeight - (result - was);
+    const leaving = result <= innerHeight && was < Math.min(innerHeight * .15, room * .35);
+    if (leaving || (holding ? result < innerHeight * .6 : wall.getBoundingClientRect().top < innerHeight * -.35)) settle();
   }
   // The ground is dragged open behind the words while the first beat begins.
   async function open() {
@@ -173,7 +171,6 @@
     holding = false;
     if (first) {
       open();
-      lastTop = wall.getBoundingClientRect().top; lastTime = performance.now();
       addEventListener('scroll', passing, { passive: true });
     }
     for (const step of beats) {
@@ -218,8 +215,9 @@
   replay.addEventListener('click', () => {
     // In a short window the story starts above the button that replays it.
     // Go back to it, but keep the result in view as well when both fit.
-    const start = find('.intake-was').getBoundingClientRect().top, end = bottom(find('.intake-now')) + 12;
-    if (start < 0) scrollBy({ top: end - start <= innerHeight ? end - innerHeight : wall.getBoundingClientRect().top, behavior: 'instant' });
+    // On a small phone they fit by a hair, and only the space above the letters is lost.
+    const start = find('.intake-was dd').getBoundingClientRect().top, end = bottom(find('.intake-now')) + 12;
+    if (start < 0) scrollBy({ top: end - start <= innerHeight * 1.05 ? end - innerHeight : wall.getBoundingClientRect().top, behavior: 'instant' });
     play(false);
   });
   wall.addEventListener('focusin', () => { if (wall.hasAttribute('data-waiting')) settle(); });
