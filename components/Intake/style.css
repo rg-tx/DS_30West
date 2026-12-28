@@ -5,7 +5,7 @@
    The drawing is in scene units like the photo scenes, so sheets, shadows and
    lines scale together. The words are in normal flow, so the wall grows with
    larger text. The HTML is the finished picture.
-   intake-story.js sets [data-armed] and plays the beats; without it nothing
+   script.js sets [data-armed] and plays the beats; without it nothing
    here is hidden. */
 .intake-story { background: var(--surface-page); color: var(--text-primary); }
 .intake-wall {

@@ -1,5 +1,7 @@
 # Register
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 Two to four columns, each under its own Scale, with a mono index, a short display title and a few lines of body.
 
 ## Use it

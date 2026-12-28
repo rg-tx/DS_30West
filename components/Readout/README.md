@@ -1,5 +1,7 @@
 # Readout
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A row of label, value and note, divided by hairlines and read like an instrument panel. The Gauge beside it shows effort in three bars.
 
 ## Use it

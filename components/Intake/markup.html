@@ -1,0 +1,60 @@
+<section class="intake-story" id="case-study" aria-labelledby="case-title" tabindex="-1">
+    <div class="intake-wall" data-intake-story>
+      <div class="intake-plane"></div>
+      <div class="intake-field">
+        <div class="intake-row">
+          <div>
+            <p class="intake-principle"><span>01</span> Optimization</p>
+            <h2 id="case-title"><span>The job was waiting</span> <span>on paperwork.</span></h2>
+          </div>
+          <dl class="intake-time intake-was">
+            <dt data-at="was" data-v="show">Time to reach the person who does the work</dt>
+            <dd data-at="total" data-v="show">Up to 48 hours</dd>
+          </dl>
+        </div>
+        <!-- Both bars share one scale: the full width is 48 hours. -->
+        <div class="intake-track" aria-hidden="true" data-at="was" data-v="fill"><b>Team 1</b><i>Waiting</i><b>Team 2</b><i>Waiting</i><b>Team 3</b></div>
+        <div class="intake-drawing" aria-hidden="true">
+          <div class="sheet intake-paper" data-at="paper" data-v="grow">
+            <i class="under"></i>
+            <div class="sheet-face"><span class="sheet-name">Paperwork</span><span class="sheet-row"><i style="--w:82%"></i></span><span class="sheet-row"><i style="--w:62%"></i></span><span class="sheet-row"><i style="--w:74%"></i></span></div>
+          </div>
+          <i class="intake-line intake-line-1" data-at="paper" data-v="fill"></i>
+          <span class="intake-agent" data-at="agent" data-v="show">AI agent</span>
+          <div class="sheet intake-step intake-read" data-at="read" data-v="grow">
+            <div class="sheet-face"><span class="sheet-name">Read</span><span class="sheet-row"><b></b><i style="--w:62%"></i></span><span class="sheet-row"><b></b><i style="--w:48%"></i></span><span class="sheet-row"><b></b><i style="--w:68%"></i></span></div>
+          </div>
+          <i class="intake-line intake-line-2" data-at="read" data-v="fill"></i>
+          <div class="sheet intake-step intake-check" data-at="check" data-v="grow">
+            <div class="sheet-face"><span class="sheet-name">Check</span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span></div>
+          </div>
+          <i class="intake-line intake-line-3" data-at="check" data-v="fill"></i>
+          <div class="sheet intake-step intake-write" data-at="write" data-v="grow">
+            <div class="sheet-face"><span class="sheet-name">Write</span><span class="sheet-row"><i style="--w:62%"></i><b></b></span><span class="sheet-row"><i style="--w:62%"></i><b></b></span><span class="sheet-row"><i style="--w:62%"></i><b></b></span></div>
+          </div>
+          <i class="intake-line intake-line-4" data-at="write" data-v="fill"></i>
+          <div class="sheet intake-order" data-at="order" data-v="grow">
+            <i class="under"></i><i class="under"></i>
+            <div class="sheet-face"><span class="sheet-name">Ready to start</span><span class="sheet-row"><b></b><i style="--w:78%"></i></span><span class="sheet-row"><b></b><i style="--w:60%"></i></span><span class="sheet-row"><b></b><i style="--w:72%"></i></span></div>
+          </div>
+        </div>
+        <div class="intake-gone" aria-hidden="true" data-at="gone" data-v="after"><i class="intake-sliver"></i></div>
+        <div class="intake-row">
+          <dl class="intake-time intake-now">
+            <dt data-at="now" data-v="show">The same trip with an AI agent</dt>
+            <dd data-at="now" data-v="grow">5 minutes</dd>
+          </dl>
+          <button class="replay" type="button" hidden>Replay</button>
+        </div>
+        <div class="intake-frame" aria-hidden="true"></div>
+      </div>
+      <div class="intake-pull" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.1 2.6-1.1-2.6-6h5.6z"/></svg></div>
+    </div>
+    <div class="w30-wrap w30-grid intake-note">
+      <div class="note-ask">
+        <p class="note-lead">Where do jobs wait in your business?</p>
+        <p>It might be a quote waiting to be typed up, an order waiting for approval or an invoice waiting to go out.</p>
+      </div>
+      <p class="note-detail">This example comes from an aerospace repair shop. Each job passed through three teams and two queues before a technician could start. Now an AI agent reads the paperwork and writes the work order, and staff check any field it flags. Within weeks, 90% of the shop’s jobs went through it. It has taken in 7,341 jobs and lost none. Built by Reed Garrett at Mach.AI.</p>
+    </div>
+  </section>

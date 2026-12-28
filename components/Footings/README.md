@@ -1,5 +1,7 @@
 # Footings
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A structural drawing of a business as a beam on its footings: one today, several as the aim. It states the problem 30West exists to solve without a single number.
 
 ## Use it

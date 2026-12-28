@@ -1,5 +1,7 @@
 # Course
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A route plotted from where someone is toward where they want to be: numbered waypoints, legs between them, and the goal marked with the needle. It is the system's one way to draw a sequence.
 
 ## Use it

@@ -1,5 +1,7 @@
 # Track
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A scale with a stage at each major tick, a heavier line through what is done and the needle over where things stand now.
 
 ## Use it

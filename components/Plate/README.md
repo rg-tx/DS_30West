@@ -1,5 +1,7 @@
 # Plate
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A document shown as a drawing sheet: flat on the page, framed in one hairline, closed by a title block. It replaces the tilted white report card.
 
 ## Use it

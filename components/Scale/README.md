@@ -1,5 +1,7 @@
 # Scale
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 A hairline rule with graduated ticks, taken from the compass bezel: a minor tick every `tick-pitch`, a major tick every fifth. It is how 30West draws a line.
 
 ## Use it

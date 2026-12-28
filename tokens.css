@@ -17,7 +17,7 @@
   --white: #ffffff; /* Raw. Light field fill. Use through surface-field. */
   --needle-500: #d8432b; /* Raw. The red-orange accent in light mode: logo slash, 30-degree arc, link underlines. Use through accent. */
   --needle-400: #f0583d; /* Raw. The red-orange accent on black; also the enamel of the compass's 30-degree bezel sector. Use through accent (dark). */
-  --lume-200: #bde5b3; /* Raw. Watch-lume green for the Full Lume process and Lume Field footer. It highlights the leading Signal reading, lights the compass ticks and supplies focus-ring and signal on dark grounds. */
+  --lume-200: #bde5b3; /* The green light of a watch dial. An accent only: a finished mark or a status label. Never the ground of a section. */
   --plane-concrete: #e4d6c8; /* Flat plane from the stairway. The ground behind white steps. Ink text only. */
   --plane-concrete-shade: #d2c0ae; /* The hard shadow that falls on plane-concrete. Never a ground of its own. */
   --plane-sand: #eed9bd; /* Flat plane from the cream wall, one step lighter than the photo so white sheets and ink both stay clear. The ground of the intake story. Ink text only. */
@@ -32,20 +32,20 @@
   --light-near: #e2e2df; /* The first grey of the soft light behind the compass in the opening. */
   --light-far: #424449; /* The deepest grey of the soft light behind the compass, always mixed down to a fifth or less. */
   --veil: rgb(23 24 26 / 60%); /* The page dimmed behind an open dialog. */
-  --surface-page: var(--warm-50); /* Page background, and the ground of a dial band under data-theme="dark". Bands alternate surface-page and surface-band; a page ends with one dial band. */
-  --surface-band: var(--warm-100); /* Full-width band that alternates with surface-page. Carries a 1px line top and bottom. */
+  --surface-page: var(--warm-50); /* The paper: the ground of the page. */
+  --surface-band: var(--warm-100); /* A pale grey behind a field or a small block. Not a section ground on the website. */
   --surface-field: var(--white); /* Inputs, selects and text areas. */
-  --text-primary: var(--ink-900); /* Body copy, headings, labels. 17:1 on surface-page, 15.4:1 on surface-band (light); 15.6:1 and 14.6:1 (dark). */
-  --text-muted: var(--gray-600); /* Lede, eyebrows, hints, footer, the 30° W label. 6.0:1 on surface-page, 5.4:1 on surface-band (light); 6.7:1 and 6.3:1 (dark). Placeholders use it at full strength: 6.3:1 on surface-field (light), 7.0:1 (dark). */
+  --text-primary: var(--ink-900); /* Everything you read. 17:1 on surface-page, and at least 4.5:1 on all five planes. */
+  --text-muted: var(--gray-600); /* Notes, sources and hints. 6.0:1 on surface-page. Use ink on every colored plane. */
   --text-navigation: color-mix(in srgb, var(--text-primary) 62%, var(--text-muted)); /* Desktop section links at rest. Use text-primary for focus, hover and the current section. */
   --text-service: color-mix(in srgb, var(--text-primary) 40%, var(--text-muted)); /* Service descriptions on the Sundance paper inset. */
   --text-instrument: color-mix(in srgb, var(--text-primary) 50%, var(--text-muted)); /* Survey unit, tick labels and scale. */
   --track-instrument: color-mix(in srgb, var(--surface-page) 80%, var(--text-primary)); /* Unfilled portion of each survey track. */
   --fill-comparison: color-mix(in srgb, var(--text-primary) 30%, var(--text-muted)); /* Secondary survey values. Reserve signal for the first reading. */
-  --line: var(--warm-300); /* Decorative rules: band edges, ledger rows, Readout and people-list dividers, the rule under a Plate's plot, the footer link underline. Not for control borders (1.5:1). */
+  --line: var(--warm-300); /* Quiet rules between rows. Never the only sign that something is a control. */
   --line-control: var(--gray-450); /* Borders of inputs, selects and text areas. Against surface-field: 3.4:1 light, 3.6:1 dark. Against the ground outside: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark), so keep fields off a light band. Replaces line on fields. */
-  --accent: var(--needle-500); /* The one red-orange. Marks only, never text: logo slash, 30-degree arc and dot, link underline, the north half of every needle glyph, the goal mark of a Course, an invalid field border, the error diamond. As a mark: 4.2:1 on surface-page, 3.8:1 on surface-band, 4.4:1 on surface-field (light); 5.5:1, 5.2:1, 5.7:1 (dark). */
-  --focus-ring: var(--ink-900); /* 2px solid outline, 3px offset (2px on fields) on every interactive element. 17:1 on surface-page and 15.4:1 on surface-band (light); 13.4:1 and 12.6:1 (dark). Lume inside a dial band. */
+  --accent: var(--needle-500); /* The compass red. Marks only, never words: the needle, the frame in the intake story and the line that answers a pointer. */
+  --focus-ring: var(--ink-900); /* The outline around whatever the keyboard has reached. 2px wide, 3px away. */
   --signal: var(--ink-900); /* The live mark: the completed run of a Track, and the rule and major ticks of a Scale on a dial band. Ink on light grounds, lume on black, as on the compass dial. Always paired with words. */
   --tick-major: var(--text-primary); /* Major ticks of a Scale; the frame and title-block rules of a Plate. Same value as text-primary. */
   --tick-minor: var(--line-control); /* Minor ticks of a Scale and a Track, the bearing line of a Course, the ground hatch of Footings. Decorative: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark). Same value as line-control. */
@@ -105,10 +105,10 @@
   --radius-sm: 3px; /* Number squares. */
   --radius-md: 4px; /* Buttons, fields and the skip link. */
   --radius-pill: 999px; /* Pill radius retained for existing compact controls. */
-  --container: 1180px; /* Page column: width min(100% - 2 x gutter, container). At bp-phone and below the gutter is gutter-phone. */
+  --container: 1180px; /* Width of the page column. */
   --container-report: 860px; /* Reading column for the sample report and photo credits. */
   --gutter: 24px; /* Side margin of the page column. */
-  --gutter-phone: 16px; /* Side margin of the page column at bp-phone and below. */
+  --gutter-phone: 16px; /* Side margin of the page column at 560px and below. */
   --band-pad: clamp(56px, 7vw, 96px); /* Default vertical padding for a band. Editorial sections adjust to their images and content. */
   --gap-columns: clamp(34px, 6vw, 88px); /* Gap between the two columns of a section, and between the two halves once they stack: 34px up to 567px wide, 88px from 1467px. */
   --grid-editorial: minmax(0, 5fr) minmax(0, 7fr); /* Wide editorial composition. Pair with gap-columns so each section shares a reading edge. */
@@ -227,7 +227,7 @@
   --answer-travel: 4px; /* How far an arrow moves when its button or link answers. */
   --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1); /* Arrivals and drawn lines: quick off the mark, soft stop. */
   --ease-frame: cubic-bezier(0.3, 0, 0, 1); /* Frames that open and move. */
-  --ease-land: cubic-bezier(0.34, 1.56, 0.64, 1); /* The spring for move-land. Once per section, on the result only. */
+  --ease-land: cubic-bezier(0.34, 1.56, 0.64, 1); /* The only curve with a spring: a needle finding its mark or a result landing. Once per section. */
   --render-pixel-budget: 2400000; /* Most pixels a scene draws, at any size; device pixel ratio capped at 2. */
   --render-quality-steps: 1, 0.75, 0.5; /* Resolution ladder when the average frame is slower than 1/42 s over 45 frames. */
   --render-grain: 0.028; /* Film grain in the lens pass. */

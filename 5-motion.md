@@ -1,0 +1,65 @@
+# How 30West moves
+
+Movement has a job here: it shows how something works. A needle finds its number. A wait of 48 hours closes to 5 minutes. If a move explains nothing, leave it out.
+
+## Three kinds, and no others
+
+**1. Depth.** Photographs are cut into layers that travel at different speeds as you scroll. They follow your hand, so they have no time or curve. They line up exactly when the scene reaches the top of the window.
+
+**2. Arrivals.** Each section makes one move, once, the first time you see it.
+
+| Section | Its one move | Time | Curve |
+| --- | --- | --- | --- |
+| Our firm, Principles | Layers separate as you scroll | yours | none |
+| Intake story | The wait fills, the work gets done, the red frame closes from 48 hours to 5 minutes | about 6 seconds | several, below |
+| How we work | Three steps rise out of level ground as you scroll | yours | none |
+| Cash pressure | The needle travels from zero to the number | `move-arrive-wide` | `ease-land` |
+| Our team | Travis rises once from behind the sill | `move-arrive-wide` | `ease-arrive` |
+| Contact | The side of the sheet folds open and it stands up | `move-arrive-wide` | `ease-arrive` |
+| Footer | The needle swings from north to 30° west | `move-arrive-wide` | `ease-land` |
+
+**3. Answers.** When you point at a control or reach it by keyboard, one line draws from left to right in `move-answer`. Every link, button and field uses the same line.
+
+The compass is the one thing that keeps moving by itself. Nothing else loops.
+
+## Times and curves
+
+They live in `tokens.json` under `dynamics`, and `/system/` plays them side by side. Pick by what is happening.
+
+| What is happening | Time | Curve |
+| --- | --- | --- |
+| A control answers | `move-answer` 220ms | `ease` |
+| A mark appears | `move-fade` 160ms | `ease` |
+| A frame opens over the work | `move-frame` 320ms | `ease-frame` |
+| A line draws | `move-draw` 420ms | `ease-arrive` |
+| A sheet grows from its base | `move-arrive` 560ms | `ease-arrive` |
+| A result lands | `move-land` 520ms | `ease-land` |
+| A wait passes | `move-wait` 1100ms | steady |
+| A wait gets shorter | `move-squeeze` 720ms | `ease-frame` |
+| Something large arrives | `move-arrive-wide` 900ms | `ease-arrive`, or `ease-land` for a needle |
+
+`ease-land` is the only curve with a spring in it. It is for a needle finding its mark or a result landing, once in a section.
+
+## Rules
+
+- Things move the way they would if they were real. A sheet stands up from its base, a needle turns on its pivot and a line draws the way you read.
+- Headings and paragraphs do not fade in, slide in or type themselves out.
+- Move with `transform`, `clip-path` or `opacity`. Nothing that shifts the text around it.
+- Never take over scrolling.
+- Never put a move between a reader and a form.
+
+## How an arrival is built
+
+The page always holds the finished picture. The script only sets the start of the move.
+
+1. Put `data-arrive` on the element.
+2. In the component's `style.css`, inside `@media (prefers-reduced-motion: no-preference)`, write how it looks before it arrives: `.cs-dial[data-waiting] .cs-pointer { transform: rotate(0deg); }`
+3. Put the transition on the element itself, with tokens.
+
+`Base/script.js` adds `data-waiting` to things that are still below the window, and takes it off when they are seen, focused or printed. With no script, with reduced motion, or if anything goes wrong, the reader sees the finished picture.
+
+A longer story, like the intake, has its own script. It follows the same rule: the finished drawing is in the page, and a Replay button lets people see it again.
+
+## Check it
+
+Look at a new move at full speed, then at a tenth of the speed. Check it with reduced motion on, with scripts off, when you scroll past it fast and when you arrive by a link into the middle of the page.

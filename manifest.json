@@ -68,89 +68,129 @@
   "libraries": [],
   "components": [
     {
+      "name": "Base",
+      "summary": "The sheet every page starts from: the page column, twelve columns, the quiet marker and the sun plane.",
+      "group": "Foundation"
+    },
+    {
       "name": "Compass",
       "group": "3D",
-      "summary": "The machined compass opens the page with its red 30° bearing. A calibrated still supports reduced motion."
+      "summary": "The opening: the compass on a pale studio floor, one headline, one button."
     },
     {
       "name": "CompassViews",
-      "group": "3D",
+      "group": "Earlier design",
       "summary": "The four named cameras on the compass, rendered from the one scene."
     },
     {
       "name": "Controls",
       "group": "Controls",
-      "summary": "Primary filled actions, secondary outlines and contextual tertiary links share a keyboard-accessible letter roll."
+      "summary": "Button, link and field. They share one answer, so everything you can press feels like one family."
     },
     {
       "name": "ConversationBand",
-      "group": "Compositions",
-      "summary": "City Frame places a five-field consulting form over a Fort Worth skyline, with a single Send message action and a focused confirmation."
+      "group": "Sections",
+      "summary": "Fort Worth at sunset, one large question and a sheet of paper to answer it on."
     },
     {
       "name": "Course",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A route plotted from where someone is toward where they want to be: numbered waypoints, legs between them, and the goal marked with the needle."
     },
     {
+      "name": "Cover",
+      "summary": "The cover of the earlier design system, with the name set large.",
+      "group": "Earlier design"
+    },
+    {
+      "name": "Firm",
+      "summary": "The stairway, then what we do in two sentences. Every other section is measured against this one.",
+      "group": "Sections"
+    },
+    {
       "name": "Footings",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A structural drawing used in a documented owner discussion or report."
     },
     {
       "name": "HomePage",
       "group": "Pages",
-      "summary": "The archived website-split example precedes the current compass, Sundance Inset, Full Lume, Signal, team, City Frame and Lume Field composition documented in HomePage.",
+      "summary": "The sections of the homepage in order, with a desktop and a phone picture of each.",
       "page": true
     },
     {
+      "name": "Intake",
+      "summary": "One true example. A job waited up to 48 hours, and now takes 5 minutes, drawn to the same scale.",
+      "group": "Sections"
+    },
+    {
       "name": "Method",
-      "group": "Compositions",
-      "summary": "Full Lume pairs a service-counter handoff photograph with three numbered steps on a continuous lume field."
+      "group": "Sections",
+      "summary": "A light room, then three white steps climbing out of a concrete floor."
     },
     {
       "name": "Offer",
-      "group": "Compositions",
+      "group": "Earlier design",
       "summary": "Sundance Inset presents two services in a warm-paper inset over a full-bleed Fort Worth photograph with red line icons."
     },
     {
       "name": "Office",
-      "group": "Compositions",
-      "summary": "Travis Fairbairn’s supplied portrait and managing partner introduction sit alongside an explanation of the team’s operations work."
+      "group": "Sections",
+      "summary": "A poster of one person: first name behind them, last name in front."
     },
     {
       "name": "Plate",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A document shown as a drawing sheet: flat on the page, framed in one hairline, closed by a title block."
     },
     {
+      "name": "Principles",
+      "summary": "Three walls, one inside the other, with one principle painted on each. The same three words are explained below.",
+      "group": "Sections"
+    },
+    {
       "name": "Readout",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A row of label, value and note, divided by hairlines and read like an instrument panel."
     },
     {
       "name": "Register",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A column register for comparing items in a report."
     },
     {
+      "name": "Report",
+      "summary": "A website review as the customer receives it. It has to print well.",
+      "group": "Pages"
+    },
+    {
+      "name": "Review",
+      "summary": "The two quiet pages: a colored plane with a large title, then plain reading.",
+      "group": "Pages"
+    },
+    {
       "name": "Scale",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A labelled scale for reading a measurement in a technical drawing."
+    },
+    {
+      "name": "Scene",
+      "summary": "A photograph cut into layers, with its title standing between them.",
+      "group": "Foundation"
     },
     {
       "name": "SiteChrome",
       "group": "Compositions",
-      "summary": "Editorial Index centers three routes on desktop and opens from one icon on phones. Lume Field carries the oversized wordmark and Photo credits."
+      "summary": "The menu at the top and the wordmark at the foot of the page."
     },
     {
       "name": "SurveyChart",
-      "group": "Drawing layer",
-      "summary": "Signal presents an oversized lume reading and horizontal survey tracks on a common 0–100% scale. The generic chart also supports columns."
+      "group": "Sections",
+      "summary": "One gauge that fills the section, and a question about the reader's own business."
     },
     {
       "name": "Track",
-      "group": "Drawing layer",
+      "group": "Earlier design",
       "summary": "A scale with a stage at each major tick, a heavier line through what is done and the needle over where things stand now."
     }
   ],

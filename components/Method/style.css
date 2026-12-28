@@ -1,6 +1,6 @@
 /* How we work: three white steps on a concrete floor. */
 /* Three white steps climb out of the floor of the room, left to right like the
-   stairway in Our firm. parallax.js starts them level and lifts them with the
+   stairway in Our firm. Scene/script.js starts them level and lifts them with the
    scroll. Without it, or with reduced motion, they stand in place. */
 .stair-ground { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--plane-concrete); }
 .stair-steps {

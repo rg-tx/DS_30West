@@ -1,5 +1,7 @@
 # CompassViews
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 The four named cameras on the compass, rendered from the one scene. Use a view instead of modelling a new object.
 
 ## Use it

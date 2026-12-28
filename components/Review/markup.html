@@ -1,0 +1,66 @@
+<main class="review-page">
+  <section class="sun-plane review-offer" id="sample" aria-labelledby="headline">
+    <h1 id="headline">Free website review</h1>
+    <p class="review-intro">We read your site as a new customer would.</p>
+    <ul class="review-checks" role="list">
+      <li>Can I tell what you offer?</li>
+      <li>Is it clear who it’s for?</li>
+      <li>Do I know what to do next?</li>
+    </ul>
+    <p>We’ll show you where visitors may hesitate and what to change first.</p>
+    <a class="w30-link" href="/sample-report.html">See a sample review</a>
+  </section>
+
+  <section class="review-ask" id="intake" aria-labelledby="form-heading" tabindex="-1">
+    <h2 id="form-heading">Tell us about your site</h2>
+    <p id="review-fallback">Email <a href="mailto:travis@30west.us">travis@30west.us</a> with your website address, industry and what you’d like us to check.</p>
+    <form id="request-form" method="post" action="/api/intake" aria-labelledby="form-heading" aria-describedby="review-consent" hidden>
+      <div class="w30-field">
+        <label for="website">Website URL</label>
+        <input class="w30-input" id="website" name="website" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" maxlength="2048">
+        <p class="w30-error" id="website-error" hidden><span class="w30-needle" aria-hidden="true"></span>Enter your public website address.</p>
+      </div>
+      <div class="w30-field">
+        <label for="industry">Industry</label>
+        <input class="w30-input" id="industry" name="industry" required maxlength="160">
+        <p class="w30-error" id="industry-error" hidden><span class="w30-needle" aria-hidden="true"></span>Enter your industry.</p>
+      </div>
+      <div class="w30-field full">
+        <label for="problems">What would you like us to check?</label>
+        <textarea class="w30-input" id="problems" name="problems" required maxlength="1000" rows="3"></textarea>
+        <p class="w30-error" id="problems-error" hidden><span class="w30-needle" aria-hidden="true"></span>Tell us what you’d like us to check.</p>
+      </div>
+      <div class="w30-field">
+        <label for="goal">What should visitors do? <span>(optional)</span></label>
+        <input class="w30-input" id="goal" name="goal" maxlength="400">
+      </div>
+      <div class="w30-field">
+        <label for="customer">Who do you want to reach? <span>(optional)</span></label>
+        <input class="w30-input" id="customer" name="customer" maxlength="500">
+      </div>
+      <div class="w30-field">
+        <label for="name">Name</label>
+        <input class="w30-input" id="name" name="name" required maxlength="160" autocomplete="name">
+        <p class="w30-error" id="name-error" hidden><span class="w30-needle" aria-hidden="true"></span>Enter your name.</p>
+      </div>
+      <div class="w30-field">
+        <label for="email">Email</label>
+        <input class="w30-input" id="email" name="email" required type="email" maxlength="254" autocomplete="email" pattern=".+@.+[.].+">
+        <p class="w30-error" id="email-error" hidden><span class="w30-needle" aria-hidden="true"></span>Enter a valid email address.</p>
+      </div>
+      <input type="text" name="fax" autocomplete="off" tabindex="-1" hidden>
+      <p id="review-consent" class="full">By submitting, you agree to receive email about this review.</p>
+      <p id="form-error" class="w30-error full" tabindex="-1" hidden><span class="w30-needle" aria-hidden="true"></span><span data-error-message></span></p>
+      <div class="review-submit full">
+        <button type="submit" class="w30-button" disabled>Request a review
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <p role="status"></p>
+      </div>
+    </form>
+    <div id="receipt" role="region" tabindex="-1" aria-labelledby="receipt-heading" aria-describedby="reference" hidden>
+      <h3 id="receipt-heading">Request received</h3>
+      <p id="reference"></p>
+    </div>
+  </section>
+</main>

@@ -1,5 +1,7 @@
 # Sundance Inset · What we do
 
+> Not used on the website. Kept from the earlier design for reports and workshops. Its styles are in `components/bundle.css`, not in `dist/30west.css`.
+
 Use a full-bleed black-and-white photograph of Sundance Square, with the historic façade and modern tower in the crop. Set an opaque warm-paper inset over the photograph so the image and text keep distinct roles. Keep both service entries together with one current red line icon beside each heading.
 
 Use the list-check icon for operations and the scale for growth. Keep people responsible for reviewing and sending the work. Discuss capital as a cost the owner needs to assess. Avoid funding or turnaround promises.

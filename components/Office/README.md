@@ -1,11 +1,13 @@
-# Who we are
+# Our team
 
-Pair Travis Fairbairn’s supplied natural-color portrait with his name and Managing Partner role. Explain how Travis helps owners weigh growth decisions against cash, time and people.
+A poster of one person: first name behind them, last name in front.
 
-Keep the existing biography. Use a single paragraph under **The 30West team**.
+**Move:** The person rises once from behind the green sill, between the two names.
 
-> We’re a Fort Worth consulting team working alongside business owners and their staff. We help improve everyday operations, put practical AI tools to work and evaluate what the business can support as it grows.
+**Used on:** the homepage, `#office`
 
-Keep the portrait within its native dimensions. Through 700px, keep the name and role beside the square portrait. Let the biography and team entry use the full width below them. From 701px through 900px, the team has a row under the portrait and biography. On desktop align the text with the survey and inquiry columns. Use direct editorial copy for both entries. The page’s City Frame section handles the invitation to contact the team.
+- One poster per person. The names are the architecture, so they are the largest type on the page.
+- The portrait is a cutout of a supplied photo with only its backdrop removed. Never alter a person's face or body.
+- The largest portrait on file is 512px wide. Ask for a bigger one before making it larger.
 
-[Live Who we are](https://30west-review.rmgtx.workers.dev/#office) · [Photographic sources](../../assets/Photography/CREDITS.md)
+The markup in this folder is recorded from the website, and the styles go the other way. See [AGENTS.md](../../AGENTS.md).
