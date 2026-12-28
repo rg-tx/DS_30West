@@ -86,13 +86,13 @@
 .intake-strip { position: relative; padding-block-end: var(--fall); }
 .intake-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; }
 /* The band lies over the start of the fold, so no seam shows between them. */
-.sheet-band { position: relative; z-index: 1; flex: 1; margin-block-end: -2px; box-shadow: inset 0 var(--stroke-hair) var(--line); }
+.sheet-band { position: relative; z-index: 1; flex: 1; margin-block-end: -1px; box-shadow: inset 0 var(--stroke-hair) var(--line); }
 .sheet-band, .sheet-fold, .sheet-fold > i { display: block; }
 .sheet-band {
-  background:
-    linear-gradient(var(--ink-green), var(--ink-green)) calc(var(--hour) * var(--worked)) 0 / var(--hour) 100% no-repeat,
-    repeating-linear-gradient(90deg, var(--surface-field) 0 var(--hour), var(--surface-band) var(--hour) calc(2 * var(--hour)));
+  background: repeating-linear-gradient(90deg, var(--surface-field) 0 var(--hour), var(--surface-band) var(--hour) calc(2 * var(--hour)));
 }
+/* The hour of work. It runs a pixel past the band, so the pale stripes under it never show at the joint. */
+.sheet-band::before { content: ""; position: absolute; left: calc(var(--hour) * var(--worked)); top: 0; bottom: -1px; width: var(--hour); background: var(--ink-green); }
 .sheet-band::after { content: ""; position: absolute; left: 100%; top: 0; bottom: calc(-1 * var(--sy)); width: var(--sx); background: var(--shade); clip-path: polygon(0 0, 100% var(--sy), 100% 100%, 0 100%); }
 .sheet-fold { position: relative; flex: none; height: var(--fall); }
 .sheet-fold > i { position: absolute; inset: 0; }
@@ -126,7 +126,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: calc(330 * var(--px)) 1fr;
+  grid-template-columns: calc(350 * var(--px)) 1fr;
   /* Its left edge is the green hour's left edge, 28 hours along. */
   width: calc(var(--hour) * 20);
   margin-block-start: calc(-300 * var(--px));
@@ -145,7 +145,7 @@
 .job-both .job-box, .job-both .job-page { margin-block-end: calc(62 * var(--px)); }
 .job-both .job-page { margin-inline-start: calc(14 * var(--px)); }
 /* Beside the words the picture is narrow: leave the room on the right, where the shadow falls. */
-@media (min-width: 961px) { .job-both { justify-content: start; padding-inline-start: calc(12 * var(--px)); } }
+@media (min-width: 961px) { .job-both { justify-content: start; padding-inline-start: calc(18 * var(--px)); } }
 .job-how { padding: calc(34 * var(--px)) calc(20 * var(--px)) calc(40 * var(--px)) calc(32 * var(--px)); }
 .intake-field .job-how p { margin-block-end: calc(20 * var(--px)); font-size: max(62 * var(--px), 1.25rem); font-weight: 600; line-height: 1; letter-spacing: var(--tracking-title); }
 .job-how ul { display: grid; gap: calc(16 * var(--px)); margin: 0; padding: 0; list-style: none; font-weight: 400; }
@@ -202,7 +202,7 @@
 .intake-note .note-lead { max-width: 11em; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
 .intake-note .note-detail { grid-column: 8 / -1; }
 /* The second column starts on the green hour's line. Column 8 is 7/12 of a gap past it. */
-.intake-note :is(.note-detail, .note-figures > div:last-child) { margin-inline-start: calc(var(--column-gap) * -7 / 12); }
+@media (min-width: 721px) { .intake-note :is(.note-detail, .note-figures > div:last-child) { margin-inline-start: calc(var(--column-gap) * -7 / 12); } }
 /* The proof, at the size of a title, on the sand the story was told on. */
 @media (min-width: 1441px) { .intake-note { width: calc(100vw - 2 * var(--edge)); } }
 .note-figures { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-28); margin-block-start: var(--space-28); }
@@ -229,7 +229,7 @@
   .intake-apart { min-width: 0; }
   /* The finished sheet stands tall, so its words stay easy to read. */
   .intake-wall { --fall: calc(480 * var(--px)); }
-  .intake-job { grid-template-columns: 1fr; width: max(620 * var(--px), min(15.5rem, 840 * var(--px))); margin-block-start: calc(-400 * var(--px)); font-size: 1rem; }
+  .intake-job { grid-template-columns: 1fr; margin-block-start: calc(-400 * var(--px)); font-size: 1rem; }
   .job-both { height: calc(260 * var(--px)); }
   .intake-field .job-ready { padding: var(--space-8) var(--space-12); }
   .job-how { padding: var(--space-12); }
@@ -240,7 +240,10 @@
   /* Shorter lines, so the box and its page both stand on the sheet. */
   .intake-apart span { width: 5.1em; }
   .intake-apart p { font-size: .9375rem; }
+  .intake-apart { column-gap: 0; }
 }
+/* The captions grow with the drawing. */
+@media (min-width: 1441px) { .intake-apart p { font-size: calc(28 * var(--px)); } }
 @media (max-width: 720px) {
   /* The same story on a tall wall. Units are phone pixels here. */
   .intake-wall { --px: min(100vw / 390, 1.5px); --sx: calc(var(--sun-x) * .4 * var(--px)); --sy: calc(var(--sun-y) * .4 * var(--px)); --side: var(--gutter); --track: calc(100vw - 2 * var(--side)); --worked: 0; --fall: calc(150 * var(--px)); }
@@ -249,7 +252,7 @@
   .intake-top { display: block; }
   .intake-top > div:first-child { padding-block-end: calc(26 * var(--px)); }
   .intake-apart { min-width: 0; column-gap: 2px; }
-  .intake-apart p { gap: calc(var(--sx) + 6 * var(--px)); font-size: max(13 * var(--px), .75rem); }
+  .intake-apart p { gap: calc(var(--sx) + 6 * var(--px)); font-size: max(13 * var(--px), .8125rem); }
   .intake-apart span { padding-block-end: calc(5 * var(--px)); }
   .intake-apart p + p { gap: calc(6 * var(--px)); }
   .intake-wall, .job-both { --unit: calc(.41 * var(--px)); }
@@ -264,7 +267,7 @@
   .intake-now { padding-block-start: calc(20 * var(--px)); }
   .intake-now dt { padding: 0; }
   .intake-now dd { font-size: calc(78 * var(--px)); }
-  .intake-job { align-self: end; grid-template-columns: 1fr; width: calc(250 * var(--px)); margin-block-start: calc(-84 * var(--px)); font-size: max(15 * var(--px), .75rem); }
+  .intake-job { align-self: end; grid-template-columns: 1fr; width: calc(250 * var(--px)); margin-block-start: calc(-84 * var(--px)); font-size: max(15 * var(--px), .875rem); }
   .intake-field .job-ready { padding: calc(8 * var(--px)) calc(12 * var(--px)); }
   .job-both { height: calc(98 * var(--px)); }
   .job-both::before { height: calc(26 * var(--px)); }
@@ -275,7 +278,7 @@
   .job-how ul { gap: calc(5 * var(--px)); }
   .job-how li { padding-inline-start: calc(17 * var(--px)); }
   .job-how li::before { width: calc(9 * var(--px)); height: calc(9 * var(--px)); top: .38em; }
-  .intake-note .note-ask, .intake-note .note-detail, .note-figures > div:nth-child(n) { grid-column: 1 / -1; margin-inline-start: 0; }
+  .intake-note .note-ask, .intake-note .note-detail, .note-figures > div:nth-child(n) { grid-column: 1 / -1; }
   .note-figures { margin-block-start: 0; row-gap: var(--space-22); }
 }
 @media (max-width: 560px) { .intake-wall { --side: var(--gutter-phone); } }
