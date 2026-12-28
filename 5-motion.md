@@ -1,6 +1,6 @@
 # How 30West moves
 
-Movement has a job here: it shows how something works. A needle finds its number. A wait of 48 hours closes to 5 minutes. If a move explains nothing, leave it out.
+Movement has a job here: it shows how something works. A needle finds its number. A wait of 48 hours folds up to 5 minutes. If a move explains nothing, leave it out.
 
 ## Three kinds, and no others
 
@@ -11,7 +11,7 @@ Movement has a job here: it shows how something works. A needle finds its number
 | Section | Its one move | Time | Curve |
 | --- | --- | --- | --- |
 | Our firm, Principles | Layers separate as you scroll | yours | none |
-| Intake story | The wait fills, the work gets done, the red frame closes from 48 hours to 5 minutes | under 5 seconds | several, below |
+| Intake story | A sheet 48 hours wide is laid out, one person does the job, and the sheet folds up to 5 minutes | under 5 seconds | several, below |
 | How we work | Three steps rise into place as you scroll | yours | none |
 | Cash pressure | The needle travels from zero to the number | `move-arrive-wide` | `ease-land` |
 | Our team | Travis rises once from behind the sill, when you can see it happen | `move-arrive-wide` | `ease-arrive` |
@@ -30,12 +30,12 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 | --- | --- | --- |
 | A control answers | `move-answer` 220ms | `ease-arrive` |
 | A mark appears | `move-fade` 160ms | `ease` |
-| A frame opens over the work | `move-frame` 320ms | `ease-frame` |
+| A small panel opens | `move-frame` 320ms | `ease-frame` |
 | A line draws | `move-draw` 420ms | `ease-arrive` |
 | A sheet grows from its base | `move-arrive` 560ms | `ease-arrive` |
 | A result lands | `move-land` 520ms | `ease-land` |
 | A wait passes | `move-wait` 900ms | steady |
-| A wait gets shorter | `move-squeeze` 720ms | `ease-frame` |
+| A wait folds up | `move-squeeze` 1300ms | each pleat eases in and out |
 | Something large arrives | `move-arrive-wide` 900ms | `ease-arrive`, or `ease-land` for a needle |
 
 `ease-land` is the only curve with a spring in it. It is for a needle finding its mark or a result landing, once in a section.

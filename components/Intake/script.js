@@ -7,7 +7,9 @@
   if (!wall || !('IntersectionObserver' in window)) return;
   const find = selector => wall.querySelector(selector);
   const plane = find('.intake-plane'), field = find('.intake-field');
-  const frame = find('.intake-frame'), pull = find('.intake-pull'), replay = find('.replay');
+  const pull = find('.intake-pull'), replay = find('.replay');
+  const paper = find('.sheet-fold'), sliver = find('.intake-sliver');
+  const white = find('.fold-white'), shade = find('.fold-shade'), pleats = find('.fold-pleats'), work = find('.fold-work');
   const parts = [...wall.querySelectorAll('[data-at]')];
   const tokens = getComputedStyle(document.documentElement);
   const ms = name => parseFloat(tokens.getPropertyValue(name)) || 0;
@@ -17,23 +19,21 @@
   // number are never hidden. Each beat follows the one before it. The ones marked
   // "seen" also wait for that part of the picture to be on screen: see untilSeen().
   const beats = [
-    // Before: the long wait.
-    { wait: 100, seen: '.intake-track', on: 'was' },
-    // The agent does the paperwork.
-    { wait: ms('--move-wait') - 140, seen: '.intake-read', on: 'paper' },
-    { wait: 120, frame: 'point' },
-    { wait: 40, frame: 'open', on: 'agent' },
-    { wait: beat, on: 'read' },
-    { wait: beat, on: 'check' },
-    { wait: beat, on: 'write' },
-    { wait: beat, seen: '.intake-order', on: 'order' },
-    { wait: 260, frame: 'off' },
-    // After: the same bar, squeezed to what it takes now.
-    { wait: 100, seen: '.intake-now', hold: true, frame: 'whole' },
-    { wait: 160, frame: 'squeeze', on: 'gone' },
-    { wait: ms('--move-squeeze') - 320, on: 'now' },
-    { wait: 200, frame: 'off' },
-    { wait: 500 },
+    // Before: 48 hours is laid out, with the job at one end and its paperwork at the other.
+    { wait: 100, seen: '.intake-band', on: 'was' },
+    { wait: ms('--move-wait') * .6, on: 'box' },
+    { wait: ms('--move-wait') * .35, on: 'page' },
+    // Now one person has both of them, and does three things.
+    { wait: 2 * beat, seen: '.job-both', on: 'job' },
+    { wait: beat, on: 'both' },
+    { wait: 1.5 * beat, on: 'tick-1' },
+    { wait: .7 * beat, on: 'tick-2' },
+    { wait: .7 * beat, on: 'tick-3' },
+    { wait: .7 * beat, on: 'ready' },
+    // So the 48 hours folds up, and what is left is 5 minutes wide.
+    { wait: beat, seen: '.intake-now', hold: true, fold: true },
+    { wait: ms('--move-squeeze') - 200, on: 'now' },
+    { wait: 700 },
   ];
   let run = 0;
 
@@ -55,7 +55,7 @@
   }
   function clear() {
     opened();
-    frame.style.opacity = 0;
+    unfold();
     removeEventListener('scroll', passing);
   }
   // `instant` puts everything in place at once, for a reader who never saw the story start.
@@ -71,36 +71,46 @@
   function arm() {
     wall.classList.add('arming');
     wall.setAttribute('data-armed', '');
-    for (const part of parts) part.classList.remove('on', 'due');
-    frame.style.opacity = 0;
+    for (const part of parts) part.classList.remove('on');
+    fold(0);
     void wall.offsetWidth;
     wall.classList.remove('arming');
   }
-  function outline(state) {
-    if (state === 'off') { frame.style.opacity = 0; return; }
-    const box = state === 'whole' || state === 'squeeze' ? bar(state) : steps(state);
-    frame.classList.toggle('squeeze', state === 'squeeze');
-    if (state === 'point' || state === 'whole') frame.style.transition = 'none';
-    for (const [side, value] of Object.entries(box)) frame.style[side] = value + 'px';
-    void frame.offsetWidth;
-    frame.style.removeProperty('transition');
-    frame.style.opacity = 1;
-    frame.dataset.state = state;
-    if (state === 'whole') find('.intake-gone').classList.add('due');
+  // The sheet when the fold is p of the way done, from flat (0) to the shape in
+  // style.css (1). The last hour turns first and the fold runs back to the first.
+  // A pleat turned away from us looks narrower, and its crease stands further back.
+  const HOURS = 48;
+  function fold(p) {
+    const w = paper.clientWidth, h = paper.clientHeight, hour = w / HOURS;
+    const styles = getComputedStyle(sliver), end = sliver.offsetWidth / w;
+    const [sx, sy] = [-parseFloat(getComputedStyle(shade).right), -parseFloat(getComputedStyle(shade).bottom)];
+    const worked = +styles.getPropertyValue('--worked');
+    const foot = [[0, h]];
+    for (let i = 0; i < HOURS; i++) {
+      const turned = drag(Math.min(1, Math.max(0, 2 * p - (HOURS - 1 - i) / (HOURS - 1))));
+      const open = 1 - turned * (1 - end);
+      foot.push([foot[i][0] + hour * open, h - (i % 2 ? hour * open * .6 * Math.sqrt(1 - open * open) : 0)]);
+    }
+    const shape = points => `polygon(${points.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(',')})`;
+    const edge = [...foot].reverse();
+    const pleat = i => [[i * hour, 0], [(i + 1) * hour, 0], foot[i + 1], foot[i]];
+    const dark = [];
+    for (let i = 1; i < HOURS; i += 2) dark.push(...pleat(i), [i * hour, 0]);
+    white.style.clipPath = shape([[0, 0], [w, 0], ...edge]);
+    shade.style.clipPath = shape([[0, 0], [w, 0], [w + sx, sy], ...edge.map(([x, y]) => [x + sx, y + sy]), [0, h]]);
+    pleats.style.clipPath = shape(dark);
+    // Laid out flat it is nearly blank. Turning the pleats gives them a shaded side.
+    pleats.style.opacity = .25 + .45 * drag(p);
+    work.style.clipPath = shape(pleat(worked));
+    // Red marks what is moving: the loose edge. It comes to rest as the 5 minutes, then runs down to the number.
+    if (p === 1) sliver.style.transition = 'transform var(--move-draw) var(--ease-arrive)';
+    sliver.style.transform = `translateX(${(foot[HOURS][0] - sliver.offsetWidth).toFixed(2)}px) scaleY(${p < 1 ? .2 : 1})`;
   }
-  // Around the three steps, from a corner to the full width.
-  function steps(state) {
-    const from = find('.intake-read'), to = find('.intake-write'), { offsetLeft: x, offsetTop: y } = from.offsetParent;
-    const pad = from.offsetWidth * .1;
-    return { left: x + from.offsetLeft - pad, top: y + from.offsetTop - pad,
-      width: state === 'point' ? pad : to.offsetLeft + to.offsetWidth - from.offsetLeft + 2 * pad,
-      height: state === 'point' ? pad : from.offsetHeight + 2 * pad };
-  }
-  // Beside the result: as wide as 48 hours, then as wide as 5 minutes.
-  function bar(state) {
-    const gone = find('.intake-gone');
-    return { left: gone.offsetLeft, top: gone.offsetTop, height: gone.offsetHeight,
-      width: state === 'whole' ? gone.offsetWidth : find('.intake-sliver').offsetWidth };
+  function unfold() {
+    for (const part of [white, shade, pleats, work]) { part.style.removeProperty('clip-path'); part.style.removeProperty('opacity'); }
+    sliver.style.removeProperty('transform');
+    sliver.style.removeProperty('transition');
+    wall.removeAttribute('data-folding');
   }
   // Position comes from layout, because a waiting sheet is scaled to nothing.
   function bottom(node) {
@@ -165,7 +175,7 @@
       if (!await clock(step.wait)) return;
       if (!await untilSeen(step.seen, !first, step.hold)) return;
       if (wall.getBoundingClientRect().bottom <= 0) break;
-      if (step.frame) outline(step.frame);
+      if (step.fold) { wall.setAttribute('data-folding', ''); clock(ms('--move-squeeze'), fold); }
       if (step.on) for (const part of parts) if (part.dataset.at === step.on) part.classList.add('on');
     }
     settle();
@@ -206,16 +216,12 @@
   });
   wall.addEventListener('focusin', () => { if (wall.hasAttribute('data-waiting')) settle(); });
   addEventListener('beforeprint', settle);
-  // Phone toolbars change only the height. The frame moves with the sheets when the width changes.
+  // Phone toolbars change only the height. A new width needs the sheet drawn again.
   let width = wall.clientWidth;
   addEventListener('resize', () => {
     if (width === (width = wall.clientWidth)) return;
-    if (pull.style.opacity === '1') return settle();
-    if (frame.style.opacity !== '1') return;
-    const { state } = frame.dataset;
-    if (state === 'open') outline('point');
-    // Mid-move there is nothing to line up with.
-    if (state === 'squeeze') settle(); else outline(state);
+    if (pull.style.opacity === '1' || wall.hasAttribute('data-folding')) return settle();
+    if (wall.hasAttribute('data-armed')) fold(0);
   });
   still.addEventListener('change', settle);
   // Coming back to the page, the browser returns the reader to where they were. Leave the

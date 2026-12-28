@@ -190,18 +190,17 @@
     <div class="w30-wrap"><h2>Motion</h2><p>Each section makes one move, once, and it shows something: a needle finds its number, a wait gets shorter. Nothing loops except the compass.</p>
       <button class="w30-button" type="button" data-play>Play them all</button>
       <h3 class="w30-marker">Times</h3>
-        <div class="sys-row"><div><p class="sys-name">move-row</p><p class="sys-spec">60ms</p></div><div><div class="sys-run" style="--time: var(--move-row); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">Wait added per row when the lines on a sheet appear one after another.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-fade</p><p class="sys-spec">160ms</p></div><div><div class="sys-run" style="--time: var(--move-fade); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A mark appearing or leaving. Never used to bring in text.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-answer</p><p class="sys-spec">220ms</p></div><div><div class="sys-run" style="--time: var(--move-answer); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A control answers a pointer, tap or key.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-beat</p><p class="sys-spec">260ms</p></div><div><div class="sys-run" style="--time: var(--move-beat); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The even beat. Each piece of work arrives one beat after the last.</p></div></div>
-        <div class="sys-row"><div><p class="sys-name">move-frame</p><p class="sys-spec">320ms</p></div><div><div class="sys-run" style="--time: var(--move-frame); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The red frame opens over the work.</p></div></div>
+        <div class="sys-row"><div><p class="sys-name">move-frame</p><p class="sys-spec">320ms</p></div><div><div class="sys-run" style="--time: var(--move-frame); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A small panel opens, like the menu on a phone.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-draw</p><p class="sys-spec">420ms</p></div><div><div class="sys-run" style="--time: var(--move-draw); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A line draws in the direction you read.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-land</p><p class="sys-spec">520ms</p></div><div><div class="sys-run" style="--time: var(--move-land); --curve: var(--ease-land)" aria-hidden="true"><i></i></div><p class="sys-use">The one springy move in a section: its result landing.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-arrive</p><p class="sys-spec">560ms</p></div><div><div class="sys-run" style="--time: var(--move-arrive); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A sheet grows in from its base.</p></div></div>
-        <div class="sys-row"><div><p class="sys-name">move-squeeze</p><p class="sys-spec">720ms</p></div><div><div class="sys-run" style="--time: var(--move-squeeze); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The red frame closes from the time it used to take to the time it takes now.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-open</p><p class="sys-spec">760ms</p></div><div><div class="sys-run" style="--time: var(--move-open); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A flat plane is dragged open, once, the first time you reach it.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-wait</p><p class="sys-spec">900ms</p></div><div><div class="sys-run" style="--time: var(--move-wait); --curve: linear" aria-hidden="true"><i></i></div><p class="sys-use">The long bar of waiting fills, at one steady speed, so you feel its length.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">move-arrive-wide</p><p class="sys-spec">900ms</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">A large object arriving once: the sheet standing up, the footer needle swinging to its bearing, the gauge.</p></div></div>
+        <div class="sys-row"><div><p class="sys-name">move-squeeze</p><p class="sys-spec">1300ms</p></div><div><div class="sys-run" style="--time: var(--move-squeeze); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">The sheet of 48 hours folds up, pleat over pleat, until it is 5 minutes wide.</p></div></div>
       <h3 class="w30-marker">Curves</h3>
         <div class="sys-row"><div><p class="sys-name">ease-arrive</p><p class="sys-spec">cubic-bezier(0.2, 0.7, 0.2, 1)</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-arrive)" aria-hidden="true"><i></i></div><p class="sys-use">Arrivals and drawn lines: quick off the mark, soft stop.</p></div></div>
         <div class="sys-row"><div><p class="sys-name">ease-frame</p><p class="sys-spec">cubic-bezier(0.3, 0, 0, 1)</p></div><div><div class="sys-run" style="--time: var(--move-arrive-wide); --curve: var(--ease-frame)" aria-hidden="true"><i></i></div><p class="sys-use">Frames that open and move.</p></div></div>
@@ -332,58 +331,50 @@
     <div class="sys-live" id="sys-intake">
       <div class="w30-wrap w30-grid sys-label">
         <h3>Intake story</h3>
-        <div><p>One true example. A job waited up to 48 hours, and now takes 5 minutes, drawn to the same scale.</p><p class="sys-use">The long bar fills at a steady speed, an agent does the paperwork, and a red frame closes from 48 hours to 5 minutes.</p><p class="sys-spec">components/Intake</p></div>
+        <div><p>One true example. A job waited up to 48 hours, and now takes 5 minutes, drawn as one sheet of paper.</p><p class="sys-use">The sheet of 48 hours folds up, pleat over pleat, until its foot is 5 minutes wide.</p><p class="sys-spec">components/Intake</p></div>
         
       </div>
 <section class="intake-story" id="case-study" aria-labelledby="case-title" tabindex="-1">
     <div class="intake-wall" data-intake-story>
       <div class="intake-plane"></div>
       <div class="intake-field">
-        <div class="intake-row">
+        <div class="intake-top">
           <div>
             <p class="intake-principle"><span>01</span> Optimization</p>
             <h2 id="case-title"><span>The job was waiting</span> <span>on paperwork.</span></h2>
           </div>
-          <dl class="intake-time intake-was">
-            <dt>Time to reach the person who does the work</dt>
-            <dd>Up to 48 hours</dd>
-          </dl>
-        </div>
-        <!-- Both bars share one scale: the full width is 48 hours. -->
-        <div class="intake-track" aria-hidden="true" data-at="was" data-v="fill"><b>Team 1</b><i>Waiting</i><b>Team 2</b><i>Waiting</i><b>Team 3</b></div>
-        <div class="intake-drawing" aria-hidden="true">
-          <div class="sheet intake-paper" data-at="paper" data-v="grow">
-            <i class="under"></i>
-            <div class="sheet-face"><span class="sheet-name">Paperwork</span><span class="sheet-row"><i style="--w:82%"></i></span><span class="sheet-row"><i style="--w:62%"></i></span><span class="sheet-row"><i style="--w:74%"></i></span></div>
-          </div>
-          <i class="intake-line intake-line-1" data-at="paper" data-v="fill"></i>
-          <span class="intake-agent" data-at="agent" data-v="show">AI agent</span>
-          <div class="sheet intake-step intake-read" data-at="read" data-v="grow">
-            <div class="sheet-face"><span class="sheet-name">Read</span><span class="sheet-row"><b></b><i style="--w:62%"></i></span><span class="sheet-row"><b></b><i style="--w:48%"></i></span><span class="sheet-row"><b></b><i style="--w:68%"></i></span></div>
-          </div>
-          <i class="intake-line intake-line-2" data-at="read" data-v="fill"></i>
-          <div class="sheet intake-step intake-check" data-at="check" data-v="grow">
-            <div class="sheet-face"><span class="sheet-name">Check</span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span><span class="sheet-row"><i style="--w:52%"></i><b></b><b></b></span></div>
-          </div>
-          <i class="intake-line intake-line-3" data-at="check" data-v="fill"></i>
-          <div class="sheet intake-step intake-write" data-at="write" data-v="grow">
-            <div class="sheet-face"><span class="sheet-name">Write</span><span class="sheet-row"><i style="--w:62%"></i><b></b></span><span class="sheet-row"><i style="--w:62%"></i><b></b></span><span class="sheet-row"><i style="--w:62%"></i><b></b></span></div>
-          </div>
-          <i class="intake-line intake-line-4" data-at="write" data-v="fill"></i>
-          <div class="sheet intake-order" data-at="order" data-v="grow">
-            <i class="under"></i><i class="under"></i>
-            <div class="sheet-face"><span class="sheet-name">Ready to start</span><span class="sheet-row"><b></b><i style="--w:78%"></i></span><span class="sheet-row"><b></b><i style="--w:60%"></i></span><span class="sheet-row"><b></b><i style="--w:72%"></i></span></div>
+          <div class="intake-apart">
+            <p><i class="job-box" aria-hidden="true" data-at="box" data-v="grow"><b>Job</b></i> <span>The job waited on a shelf.</span></p>
+            <p><span>Its paperwork waited on a desk.</span> <i class="job-page" aria-hidden="true" data-at="page" data-v="grow"><i></i><i></i><i></i><i></i></i></p>
           </div>
         </div>
-        <div class="intake-gone" aria-hidden="true" data-at="gone" data-v="after"><i class="intake-sliver"></i></div>
-        <div class="intake-row">
+        <!-- One sheet of paper, one scale. Its top edge is 48 hours, a pleat for each. Its foot is 5 minutes. -->
+        <div class="intake-strip">
+          <div class="intake-sheet" aria-hidden="true" data-at="was" data-v="fill"><i class="sheet-band"></i><i class="sheet-fold"><i class="fold-shade"></i><i class="fold-white"></i><i class="fold-pleats"></i><i class="fold-work"></i></i></div>
+          <div class="intake-band">
+            <dl class="intake-time intake-was">
+              <dt>Time to reach the person who does the work</dt>
+              <dd>Up to 48 hours</dd>
+            </dl>
+            <p class="intake-hour"><b>About 1 hour of work,</b> by three teams. The rest was waiting.</p>
+          </div>
+          <i class="intake-sliver" aria-hidden="true"></i>
+        </div>
+        <div class="intake-end">
           <dl class="intake-time intake-now">
-            <dt data-at="now" data-v="show">The same trip with an AI agent</dt>
+            <dt data-at="now" data-v="show">The same trip now, on the same scale</dt>
             <dd data-at="now" data-v="grow">5 minutes</dd>
           </dl>
+          <div class="intake-job" data-at="job" data-v="grow">
+            <p class="job-ready" data-at="ready" data-v="fill">Ready to start</p>
+            <div class="job-both" aria-hidden="true"><i class="job-box" aria-hidden="true"><b>Job</b></i><i class="job-page" data-at="both" data-v="meet"><i></i><i></i><i></i><i></i></i></div>
+            <div class="job-how">
+              <p>One person</p>
+              <ul role="list"><li data-at="tick-1" data-v="tick">photographs both</li><li data-at="tick-2" data-v="tick">lets AI read the paperwork</li><li data-at="tick-3" data-v="tick">checks every field</li></ul>
+            </div>
+          </div>
           <button class="replay" type="button" hidden>Replay</button>
         </div>
-        <div class="intake-frame" aria-hidden="true"></div>
       </div>
       <div class="intake-pull" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.1 2.6-1.1-2.6-6h5.6z"/></svg></div>
     </div>
@@ -392,7 +383,7 @@
         <p class="note-lead">Where do jobs wait in your business?</p>
         <p>It might be a quote waiting to be typed up, an order waiting for approval or an invoice waiting to go out.</p>
       </div>
-      <p class="note-detail">This example comes from an aerospace repair shop. Each job passed through three teams and two queues before a technician could start. Now an AI agent reads the paperwork and prepares the work order, and staff check any field it flags. Built by Reed Garrett at Mach.AI.</p>
+      <p class="note-detail">This example comes from an aerospace repair shop. Three teams handled each job, one after another, before a technician could start. Now the person who opens the box photographs the part and its paperwork. AI reads the paperwork and fills in the work order, and that same person checks every field. Built by Reed Garrett at Mach.AI.</p>
       <dl class="note-figures">
         <div><dt>of the shop’s work went through it within weeks</dt><dd>90%</dd></div>
         <div><dt>intakes so far, and none lost</dt><dd>7,341</dd></div>
