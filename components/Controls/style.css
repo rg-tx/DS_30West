@@ -1,0 +1,120 @@
+/* Controls: button, link and field. They share one answer. Point at any of them,
+   or reach it by keyboard, and one line draws from left to right. */
+.w30-button, .w30-link, .w30-input {
+  --line-drawn: 0%;
+  background-image: linear-gradient(var(--line-ink), var(--line-ink));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: var(--line-drawn) var(--stroke-answer);
+}
+.w30-button {
+  --line-ink: var(--accent);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  min-height: var(--control-height);
+  padding: 0 var(--space-22);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--ink-900);
+  color: var(--white);
+  font: var(--text-page-action);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.w30-button:disabled, .w30-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.w30-button[aria-busy="true"] { opacity: 1; cursor: progress; --line-drawn: 100%; }
+.w30-button--quiet { box-shadow: inset 0 0 0 var(--stroke-mark) var(--ink-900); background-color: transparent; color: var(--ink-900); }
+
+/* The line under a link is there at rest. The red one draws over it. */
+.w30-link {
+  --line-ink: var(--accent);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-2) var(--space-4);
+  box-shadow: 0 var(--stroke-hair) 0 currentColor;
+  color: var(--text-primary);
+  font: var(--text-page-action);
+  letter-spacing: 0;
+  text-decoration: none;
+}
+/* An unseen area makes every link as tall as a fingertip. */
+.w30-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--tap-target); transform: translateY(-50%); }
+:is(.w30-button, .w30-link) svg { flex: none; width: 18px; height: 18px; fill: none; }
+
+.w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
+.w30-field label { font: var(--text-page-action); letter-spacing: 0; }
+.w30-field label span { color: var(--text-muted); font: var(--text-page-small); }
+/* A ruled line to write on, like a paper form. */
+.w30-input {
+  --line-ink: var(--ink-900);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--space-10) 0;
+  border: 0;
+  border-block-end: var(--stroke-mark) solid var(--line-control);
+  border-radius: 0;
+  background-color: transparent;
+  background-origin: border-box;
+  color: var(--text-primary);
+  font: var(--text-page-body);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+.w30-input::placeholder { color: var(--text-muted); opacity: 1; }
+.w30-input:focus { --line-drawn: 100%; outline: none; }
+.w30-input:focus-visible { outline: var(--focus-width) solid transparent; }
+.w30-input[aria-invalid="true"] { border-color: var(--accent); }
+.w30-input:disabled { opacity: .55; }
+textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
+/* The arrow is part of the line drawing, so the select looks like its neighbours. */
+.w30-select { position: relative; display: block; }
+.w30-select .w30-input { padding-inline-end: var(--space-28); cursor: pointer; }
+.w30-select::after {
+  content: "";
+  position: absolute;
+  inset: 50% var(--space-4) auto auto;
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink-900);
+  border-width: 0 var(--stroke-mark) var(--stroke-mark) 0;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-weight: 600; letter-spacing: 0; }
+/* The compass needle, pointing at what needs fixing. */
+.w30-needle { flex: none; width: 5px; height: 13px; background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+@media (hover: hover) {
+  :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):hover { --line-drawn: 100%; }
+  .w30-input:hover { border-color: var(--text-primary); }
+}
+:is(.w30-button, .w30-link):is(:focus-visible, :active, [aria-current]) { --line-drawn: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .w30-button, .w30-link, .w30-input { transition: background-size var(--move-answer) var(--ease-arrive); }
+  :is(.w30-button, .w30-link) svg { transition: transform var(--move-answer) var(--ease-arrive); }
+  :is(.w30-button, .w30-link):is(:focus-visible, :active) svg { transform: var(--answer, translateX(var(--answer-travel))); }
+  @media (hover: hover) {
+    :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):hover svg { transform: var(--answer, translateX(var(--answer-travel))); }
+  }
+}
+@media (max-width: 560px) { .w30-actions > .w30-button { width: 100%; } }
+@media (forced-colors: active) {
+  .w30-button { border: var(--stroke-mark) solid; }
+  .w30-link { border-block-end: var(--stroke-hair) solid; }
+  .w30-input { appearance: auto; }
+  .w30-input:focus-visible { outline-color: Highlight; }
+  .w30-select::after { border-color: CanvasText; }
+  .w30-needle { background: Highlight; forced-color-adjust: none; }
+}

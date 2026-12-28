@@ -1,0 +1,136 @@
+/* The opening: the compass on a sheet of paper in soft north light.
+   The compass itself comes from the Compass Lab (gemini-hero.css and compass.min.js).
+   This file sets the paper, the light and the words beside it. */
+.north-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(150deg, transparent 59%,
+      color-mix(in srgb, var(--light-far) 3%, transparent) 60%,
+      color-mix(in srgb, var(--light-far) 16%, transparent) 62%,
+      color-mix(in srgb, var(--light-far) 20%, transparent) 64%, transparent 105%),
+    linear-gradient(122deg, var(--surface-band), var(--white) 42%, var(--surface-band));
+}
+.north-light::before,
+.north-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.north-light::before {
+  background: linear-gradient(150deg, var(--line), transparent 20%);
+}
+.north-light::after {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: .16;
+}
+
+/* Measured in the supplied camera frames. Keep the course sector opaque
+   and attenuate only the outer cast on the lower half of the desktop shot. */
+[data-gemini-hero] .north-light .w30-compass :is(.still, canvas) {
+  mask-image:
+    radial-gradient(ellipse 34% 35.5% at 51% 53%, black 100%, #000c 104%, #0003 112%, transparent 119%),
+    linear-gradient(black 48%, transparent 68%);
+  mask-composite: add;
+}
+
+@media (forced-colors: active) {
+  .north-light { background: Canvas; }
+  .north-light::before, .north-light::after, .north-light .w30-compass::before { display: none; }
+}
+
+[data-gemini-hero] .north-light .gemini-hero-copy :is(h1, .w30-eyebrow, .w30-lede) {
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+@container gemini-hero (max-width: 720px) {
+  .north-light { background: var(--surface-page); }
+  .north-light::before {
+    background: linear-gradient(146deg, var(--line) 6%, var(--light-near) 22%, transparent 24%);
+  }
+
+  /* Preserve the vertical space the Lab's 4:3 frame and gap occupied.
+     A quarter of the spare height goes above the shot, a quarter above
+     the copy and the remaining half below the actions. */
+  [data-gemini-hero] .north-light[data-framing="wide"] {
+    --lab-frame: min(103cqi, 720px, 61svh, max(236px, 112svh - 387px));
+    /* In short landscape views the Lab already fits a smaller frame.
+       Never enlarge that shot or pull its upper edge toward the header. */
+    --wide-frame: min(var(--lab-frame), 82cqi,
+      max(236px, var(--lab-frame) * .85));
+    --frame-gap: clamp(var(--space-12), 5svh - 17px, var(--space-32));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 2fr);
+    gap: 0;
+    justify-items: center;
+  }
+  [data-gemini-hero] .north-light[data-framing="wide"] .w30-compass {
+    grid-row: 2;
+    width: var(--wide-frame);
+    /* Resize the shadow, hit area and both layers together. Split the
+       recovered height equally around the instrument. */
+    margin-block: calc((var(--lab-frame) - var(--wide-frame)) * 3 / 8);
+  }
+  .north-light[data-framing="wide"] .gemini-hero-inner {
+    grid-row: 4;
+    margin-block-start: var(--frame-gap);
+  }
+
+  /* The mobile case is centered at 52.2%, 59.4% of its source. The lower
+     ellipse ends exactly at the image edge. The second mask protects the
+     upper rim during movement. The renderer reads scale from the host,
+     so only resize the paired image and canvas. */
+  [data-gemini-hero] .north-light .w30-compass :is(.still, canvas) {
+    --studio-scale: 1.28;
+    translate: -2.2% -10%;
+    mask-image:
+      radial-gradient(ellipse 36.5% 40.6% at 52.2% 59.4%, black 95.5%, #000a 97%, #0002 99%, transparent),
+      linear-gradient(black 53%, transparent 70%);
+  }
+
+  /* Only the diffuse part continues onto the paper. Stop it inside the
+     original gap so the label and both actions retain their positions. */
+  .north-light .w30-compass::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0 -8% clamp(-7%, 15px - 4svh, -3.5%) 0;
+    background: radial-gradient(ellipse 49% 42% at 51% 58%,
+      color-mix(in srgb, var(--light-far) 30%, transparent) 72%,
+      color-mix(in srgb, var(--light-far) 15%, transparent) 85%,
+      color-mix(in srgb, var(--light-far) 4%, transparent) 95%, transparent);
+  }
+  @media (max-height: 600px) {
+    [data-gemini-hero] .north-light .w30-compass :is(.still, canvas) { --studio-scale: 1.22; }
+  }
+}
+
+/* The first screen holds the menu and the opening. */
+body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
+.hero-panel {
+  --fluid-hero-title: clamp(2.55rem, 17.1cqi, 5.25rem);
+  --fluid-hero-title-stacked: clamp(2.45rem, 12.5cqi, 3.625rem);
+}
+/* The picture stays until the live compass is ready to take its place. */
+.w30-compass canvas, .w30-compass.is-live .still { visibility: hidden; }
+.w30-compass.is-live canvas { visibility: visible; }
+[data-gemini-hero] .hero-copy .w30-lede { letter-spacing: 0; text-wrap: balance; }
+.hero-copy .w30-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) clamp(16px, 2vw, 30px); margin-block-start: var(--space-34); }
+.hero-copy .w30-actions > .w30-button { width: auto; }
+@media (max-width: 740px) {
+  body { --hero-header: calc(var(--tap-target) + 2 * var(--space-8) + var(--stroke-hair)); }
+}
+@media (max-width: 560px) {
+  .hero-copy .w30-actions { margin-block-start: var(--space-22); }
+  [data-gemini-hero] .hero-copy .w30-lede { max-width: 29ch; font-size: 1.125rem; line-height: 1.375; }
+}
+/* Short phones put the second link on its own row. Keep it on the first screen. */
+@media (max-width: 359px) {
+  .hero-copy .w30-actions { margin-block-start: clamp(var(--space-10), 50svh - 320px, var(--space-22)); }
+}

@@ -1,0 +1,27 @@
+/* The three principles: the walls first, then the same three words explained. */
+.principles { padding-block-end: var(--section-pad); }
+.principles .w30-marker { margin-block-end: var(--space-24); }
+.principles .walls-scene { margin-block-end: var(--section-gap); }
+.principle-row { align-items: start; padding-block: var(--row-pad); border-block-start: var(--stroke-hair) solid currentColor; }
+.principle-row:last-child { padding-block-end: 0; }
+.principle-row h3 {
+  grid-column: 1 / 8;
+  display: grid;
+  grid-template-columns: subgrid;
+  font: var(--text-page-title);
+  letter-spacing: var(--tracking-title);
+}
+.principle-row .term { grid-column: 2 / -1; }
+.principle-row .index { margin-block-start: .57em; color: var(--ink-green); font: var(--text-page-label); line-height: 1; letter-spacing: var(--tracking-copy); font-variant-numeric: tabular-nums; }
+.principle-row p { grid-column: 8 / -1; max-width: 22em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+@media (max-width: 820px) {
+  .principle-row h3 { grid-column-end: 7; }
+  .principle-row p { grid-column-start: 7; }
+}
+/* Larger text settings also move the explanation under its word. */
+@container edition (width <= max(760px, 47.5rem)) {
+  .principle-row { row-gap: var(--space-14); }
+  .principle-row h3 { grid-column: 1 / -1; grid-template-columns: var(--space-48) 1fr; column-gap: 0; }
+  .principle-row .index { margin-block-start: .35em; }
+  .principle-row p { grid-column: 1 / -1; margin-inline-start: var(--space-48); }
+}

@@ -1,0 +1,60 @@
+/* Base: the sheet every page starts from. */
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: var(--text-page-body);
+  letter-spacing: var(--tracking-copy);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+:where(h1, h2, h3, p, dl, dd, figure, fieldset, legend) { margin: 0; }
+:where(p) { text-wrap: pretty; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(img) { display: block; max-width: 100%; height: auto; }
+:where(a) { color: inherit; text-underline-offset: var(--space-4); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-inset);
+}
+:where(section, main)[tabindex]:focus { outline: none; }
+
+/* The page column and the twelve columns inside it. */
+.w30-wrap { box-sizing: border-box; width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.w30-grid { display: grid; grid-template-columns: var(--columns); column-gap: var(--column-gap); }
+.w30-grid > * { min-width: 0; }
+
+/* A section whose layout follows its own width, so larger text settings also reflow it. */
+.edition { container: edition / inline-size; background: var(--surface-page); }
+
+.w30-skip {
+  position: absolute;
+  z-index: 9;
+  inset: calc(-1 * var(--space-88)) auto auto var(--gutter-phone);
+  padding: var(--space-14) var(--space-18);
+  background: var(--ink-900);
+  color: var(--white);
+  font: var(--text-page-action);
+}
+.w30-skip:focus { inset-block-start: var(--gutter-phone); }
+
+/* A quiet heading that marks a change of subject: a label, then a line to the edge. */
+.w30-marker { display: flex; align-items: center; gap: var(--space-18); font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
+.w30-marker::after { content: ""; flex: 1; border-block-start: var(--stroke-hair) solid var(--line); }
+
+@media (max-width: 560px) { .w30-wrap { width: min(100% - 2 * var(--gutter-phone), var(--container)); } }
+
+/* A flat plane with the shade of the building across it. The edge of the shade
+   falls at the angle of every other shadow. Set --ground and --shade together. */
+.sun-plane { --shade-from: 58vw; position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--ground); }
+.sun-plane::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--shade);
+  clip-path: polygon(var(--shade-from) 0, 100% 0, 100% calc((100vw - var(--shade-from)) * var(--sun-y) / var(--sun-x)));
+}

@@ -1,0 +1,41 @@
+/* The free website review: the offer on a flat plane, the form beside it on paper. */
+.review-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: calc(100svh - var(--mast-height) - 1px); }
+.review-offer, .review-ask { padding-block: var(--section-pad); }
+.review-offer { --ground: var(--plane-sand); --shade: var(--plane-sand-shade); --shade-from: 14vw; padding-inline: max(var(--gutter), (100vw - var(--container)) / 2) clamp(var(--space-28), 5vw, 72px); }
+.review-offer h1 { max-width: 5em; margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); text-wrap: wrap; }
+.review-intro { margin-block-start: var(--space-40); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+.review-checks { margin: var(--space-28) 0; padding: 0; list-style: none; }
+.review-checks li { padding-block: var(--space-14); border-block-start: var(--stroke-hair) solid currentColor; font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
+.review-checks li:last-child { border-block-end: var(--stroke-hair) solid currentColor; }
+.review-offer > p:not([class]) { max-width: 24em; margin-block-end: var(--space-28); }
+.review-ask { padding-inline: clamp(var(--space-28), 5vw, 72px) max(var(--gutter), (100vw - var(--container)) / 2); background: var(--surface-field); }
+.review-ask h2 { margin-block-end: var(--space-40); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
+.review-ask form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-28); }
+.review-ask .full { grid-column: 1 / -1; }
+.review-ask #review-consent { color: var(--text-muted); font: var(--text-page-small); }
+.review-submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-14) var(--space-22); }
+.review-submit [role="status"] { font: var(--text-page-small); }
+.review-ask #receipt { display: grid; gap: var(--space-14); }
+.review-ask #receipt h3 { font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
+.review-ask :is(#receipt, #form-error):focus { outline: none; }
+@media (max-width: 860px) {
+  .review-page { display: block; }
+  .review-offer { --shade-from: 40vw; }
+  .review-offer, .review-ask { padding-inline: var(--gutter); }
+}
+@media (max-width: 560px) {
+  .review-offer, .review-ask { padding-inline: var(--gutter-phone); }
+  .review-ask form { grid-template-columns: minmax(0, 1fr); gap: var(--space-22); }
+  .review-submit .w30-button { width: 100%; }
+}
+
+/* The credits page: a title on a plane, then a ruled list. */
+.credits-head { --ground: var(--plane-concrete); --shade: var(--plane-concrete-shade); }
+.credits-head > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-22); padding-block: clamp(var(--space-88), 13vw, 190px) var(--space-40); }
+.credits-head h1 { margin-inline-start: var(--hang); font-family: var(--font-body); font-weight: 600; font-size: var(--fluid-scene); line-height: .96; letter-spacing: var(--tracking-title); }
+.credits-page { padding-block: var(--space-28) var(--section-pad); }
+.credits-page .photo-credits-list > div:first-child { border-block-start: 0; }
+.credits-page .photo-credits-list > div { grid-template-columns: var(--columns); column-gap: var(--column-gap); padding-block: var(--space-22); }
+.credits-page dt { grid-column: 1 / 5; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
+.credits-page dd { grid-column: 5 / -1; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+@media (max-width: 720px) { .credits-page .photo-credits-list > div { display: block; } .credits-page dd { margin-block-start: var(--space-4); } }

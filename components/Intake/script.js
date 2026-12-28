@@ -1,0 +1,191 @@
+// Plays the intake story once when it scrolls into view, then on Replay.
+// The page already holds the finished picture, so every way out of this script
+// (reduced motion, printing, a fast scroll, an error) ends at settle().
+(() => {
+  const wall = document.querySelector('[data-intake-story]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!wall || !('IntersectionObserver' in window)) return;
+  const find = selector => wall.querySelector(selector);
+  const plane = find('.intake-plane'), field = find('.intake-field');
+  const frame = find('.intake-frame'), pull = find('.intake-pull'), replay = find('.replay');
+  const parts = [...wall.querySelectorAll('[data-at]')];
+  const tokens = getComputedStyle(document.documentElement);
+  const ms = name => parseFloat(tokens.getPropertyValue(name)) || 0;
+  const beat = ms('--move-beat');
+
+  // Each beat follows the one before it. The ones marked "seen" also wait for
+  // that part of the picture to be on screen, within reason: see untilSeen().
+  // The result holds for as long as it takes. Nothing above it looks unfinished.
+  const beats = [
+    // Before: the long wait.
+    { wait: 320, seen: '.intake-track', on: 'was' },
+    { wait: ms('--move-wait') - 160, on: 'total' },
+    // The agent does the paperwork.
+    { wait: 520, seen: '.intake-read', on: 'paper' },
+    { wait: 180, frame: 'point' },
+    { wait: 40, frame: 'open', on: 'agent' },
+    { wait: beat, on: 'read' },
+    { wait: beat, on: 'check' },
+    { wait: beat, on: 'write' },
+    { wait: beat, seen: '.intake-order', on: 'order' },
+    { wait: 420, frame: 'off' },
+    // After: the same bar, squeezed to what it takes now.
+    { wait: 180, seen: '.intake-gone', frame: 'whole' },
+    { wait: 260, seen: '.intake-now', hold: true, frame: 'squeeze', on: 'gone' },
+    { wait: ms('--move-squeeze') - 120, on: 'now' },
+    { wait: 200, frame: 'off' },
+    { wait: 700 },
+  ];
+  let run = 0;
+
+  const clock = (length, step = () => {}) => new Promise(done => {
+    const id = run, start = performance.now();
+    requestAnimationFrame(function tick(now) {
+      if (id !== run) return done(false);
+      const part = Math.min(1, Math.max(0, (now - start) / length));
+      step(part);
+      if (part < 1) requestAnimationFrame(tick); else done(true);
+    });
+  });
+  const drag = p => p * p * p * (p * (p * 6 - 15) + 10);
+
+  function clear() {
+    for (const node of [plane, field]) node.style.removeProperty('transform');
+    frame.style.opacity = pull.style.opacity = 0;
+    wall.removeAttribute('data-waiting');
+  }
+  function settle() {
+    run++;
+    clear();
+    wall.removeAttribute('data-armed');
+    for (const part of parts) part.classList.add('on');
+    replay.hidden = still.matches;
+  }
+  function arm() {
+    wall.classList.add('arming');
+    wall.setAttribute('data-armed', '');
+    for (const part of parts) part.classList.remove('on', 'due');
+    frame.style.opacity = 0;
+    void wall.offsetWidth;
+    wall.classList.remove('arming');
+  }
+  function outline(state) {
+    if (state === 'off') { frame.style.opacity = 0; return; }
+    const box = state === 'whole' || state === 'squeeze' ? bar(state) : steps(state);
+    frame.classList.toggle('squeeze', state === 'squeeze');
+    if (state === 'point' || state === 'whole') frame.style.transition = 'none';
+    for (const [side, value] of Object.entries(box)) frame.style[side] = value + 'px';
+    void frame.offsetWidth;
+    frame.style.removeProperty('transition');
+    frame.style.opacity = 1;
+    frame.dataset.state = state;
+    if (state === 'whole') find('.intake-gone').classList.add('due');
+  }
+  // Around the three steps, from a corner to the full width.
+  function steps(state) {
+    const from = find('.intake-read'), to = find('.intake-write'), { offsetLeft: x, offsetTop: y } = from.offsetParent;
+    const pad = from.offsetWidth * .1;
+    return { left: x + from.offsetLeft - pad, top: y + from.offsetTop - pad,
+      width: state === 'point' ? pad : to.offsetLeft + to.offsetWidth - from.offsetLeft + 2 * pad,
+      height: state === 'point' ? pad : from.offsetHeight + 2 * pad };
+  }
+  // Beside the result: as wide as 48 hours, then as wide as 5 minutes.
+  function bar(state) {
+    const gone = find('.intake-gone');
+    return { left: gone.offsetLeft, top: gone.offsetTop, height: gone.offsetHeight,
+      width: state === 'whole' ? gone.offsetWidth : find('.intake-sliver').offsetWidth };
+  }
+  // Position comes from layout, because a waiting sheet is scaled to nothing.
+  function bottom(node) {
+    let y = node.offsetHeight;
+    for (let at = node; at !== wall; at = at.offsetParent) y += at.offsetTop;
+    return wall.getBoundingClientRect().top + y;
+  }
+  // Hold while the reader is above the picture. Once its top has reached the
+  // top of the window, a short window waits a second for the scroll, then goes on.
+  async function untilSeen(selector, replayed, hold) {
+    const target = selector && find(selector);
+    let patience = 1000;
+    for (;;) {
+      const { top } = wall.getBoundingClientRect();
+      if (top < innerHeight && (!target || bottom(target) <= innerHeight + 24)) return true;
+      if (top < innerHeight * .15 || (replayed && top < innerHeight)) patience -= 100;
+      if (patience <= 0 && !hold) return true;
+      if (!await clock(100)) return false;
+    }
+  }
+  async function open() {
+    const width = wall.clientWidth, height = wall.clientHeight;
+    pull.querySelector('svg').style.display = matchMedia('(pointer: fine)').matches ? '' : 'none';
+    for (const node of [plane, field]) { node.style.transformOrigin = '0 0'; node.style.transform = 'scale(.001)'; }
+    wall.removeAttribute('data-waiting');
+    pull.style.opacity = 1;
+    const finished = await clock(ms('--move-open'), part => {
+      const p = drag(part);
+      for (const node of [plane, field]) node.style.transform = `scale(${Math.max(p, .001)})`;
+      pull.style.width = width * p + 'px';
+      pull.style.height = height * p + 'px';
+    });
+    if (finished) clear();
+    return finished;
+  }
+  async function play(first) {
+    run++;
+    clear();
+    arm();
+    if (first && !await open()) return;
+    for (const step of beats) {
+      if (!await clock(step.wait)) return;
+      if (!await untilSeen(step.seen, !first, step.hold)) return;
+      if (wall.getBoundingClientRect().bottom <= 0) break;
+      if (step.frame) outline(step.frame);
+      if (step.on) for (const part of parts) if (part.dataset.at === step.on) part.classList.add('on');
+    }
+    settle();
+  }
+
+  let watching, hesitating;
+  function ready() {
+    replay.hidden = still.matches;
+    if (still.matches || wall.getBoundingClientRect().bottom <= 0) return settle();
+    arm();
+    wall.setAttribute('data-waiting', '');
+    const go = then => {
+      watching.disconnect();
+      clearTimeout(hesitating);
+      if (wall.hasAttribute('data-waiting')) then();
+    };
+    const begin = () => play(true);
+    // The tall margin counts "above the window" as reached, so a jump past the
+    // story leaves the finished picture instead of a hidden one.
+    watching = new IntersectionObserver(([{ boundingClientRect: at, isIntersecting }]) => {
+      clearTimeout(hesitating);
+      if (!isIntersecting) return;
+      if (at.bottom <= 0) return go(settle);
+      if (innerHeight - at.top >= Math.min(200, at.height)) return go(begin);
+      // Someone stopped with just a strip of it showing: open it anyway.
+      hesitating = setTimeout(go, 700, begin);
+    }, { rootMargin: '1000000px 0px 0px 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+    watching.observe(wall);
+  }
+  replay.addEventListener('click', () => {
+    // In a short window the story starts above the button that replays it.
+    if (find('.intake-was').getBoundingClientRect().top < 0) wall.scrollIntoView({ behavior: 'instant' });
+    play(false);
+  });
+  wall.addEventListener('focusin', () => { if (wall.hasAttribute('data-waiting')) settle(); });
+  addEventListener('beforeprint', settle);
+  // Phone toolbars change only the height. The frame moves with the sheets when the width changes.
+  let width = wall.clientWidth;
+  addEventListener('resize', () => {
+    if (width === (width = wall.clientWidth)) return;
+    if (pull.style.opacity === '1') return settle();
+    if (frame.style.opacity !== '1') return;
+    const { state } = frame.dataset;
+    if (state === 'open') outline('point');
+    // Mid-move there is nothing to line up with.
+    if (state === 'squeeze') settle(); else outline(state);
+  });
+  still.addEventListener('change', settle);
+  try { ready(); } catch (error) { settle(); throw error; }
+})();

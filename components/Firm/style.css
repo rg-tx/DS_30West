@@ -1,0 +1,8 @@
+/* Our firm: the stairway, then what we do in two sentences. */
+.firm-intro { align-items: start; row-gap: var(--section-gap); padding-block: var(--section-pad); }
+.firm-lead { grid-column: 5 / -1; max-width: 12em; margin-inline-start: var(--hang); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
+.firm-detail { grid-area: 1 / 1 / auto / 5; max-width: 19em; padding-block-start: var(--space-16); border-block-start: var(--stroke-hair) solid currentColor; text-wrap: balance; }
+@container edition (width <= max(760px, 47.5rem)) {
+  .firm-lead { grid-column: 1 / -1; }
+  .firm-detail { grid-area: 2 / 1 / auto / -1; max-width: 28em; padding: 0; border: 0; }
+}

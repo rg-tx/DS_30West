@@ -1,0 +1,54 @@
+/* How we work: three white steps on a concrete floor. */
+/* Three white steps climb out of the floor of the room, left to right like the
+   stairway in Our firm. parallax.js starts them level and lifts them with the
+   scroll. Without it, or with reduced motion, they stand in place. */
+.stair-ground { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--plane-concrete); }
+.stair-steps {
+  --rise: var(--step-rise);
+  --climb: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin-block: 0;
+  padding: var(--section-pad) 0 0;
+}
+.stair-step {
+  --up: calc(2 - var(--n));
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: var(--space-22);
+  margin-block-start: calc(var(--up) * var(--rise));
+  padding: var(--space-32) var(--space-40) var(--section-pad) 0;
+  background: var(--surface-field);
+  transform: translateY(calc((1 - var(--climb)) * var(--n) * var(--rise)));
+}
+.stair-step:nth-child(1) { --n: 0; } .stair-step:nth-child(2) { --n: 1; } .stair-step:nth-child(3) { --n: 2; }
+/* The outer steps run to the edges of the window. */
+.stair-step::before { content: ""; position: absolute; z-index: -1; inset: 0; background: inherit; }
+.stair-step:first-child::before { inset-inline-start: -50vw; }
+.stair-step:last-child::before { inset-inline-end: -50vw; }
+.stair-step { isolation: isolate; }
+.stair-step + .stair-step { padding-inline-start: var(--space-40); }
+.stair-step .index { color: var(--ink-green); font: var(--text-page-label); line-height: 1; letter-spacing: var(--tracking-copy); }
+.stair-step h3 { margin: 0; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
+.stair-step p { margin: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); text-wrap: pretty; }
+.stair-step a { display: inline-block; max-inline-size: 100%; color: inherit; text-underline-offset: var(--space-4); }
+.stair-step a:is(:hover, :focus-visible) { text-decoration-thickness: var(--focus-width); }
+.stair-step a:active { text-decoration-style: double; }
+/* On one column the stairs run down the right edge, each step a little longer. */
+@container edition (width <= max(760px, 47.5rem)) {
+  .stair-steps { --rise: clamp(28px, 11vw, 88px); display: block; padding-block-start: var(--space-40); }
+  .stair-step, .stair-step + .stair-step {
+    margin: 0;
+    padding: var(--space-28) calc(var(--up) * var(--rise)) var(--space-40) 0;
+    background: none;
+    gap: var(--space-14);
+    transform: none;
+  }
+  .stair-step:nth-child(n)::before { background: var(--surface-field); inset-inline: -50vw calc(var(--climb) * var(--up) * var(--rise) - var(--gutter-phone)); }
+  .stair-step:last-child::before { inset-inline-end: -50vw; }
+}
+
+@media print { .stair-step { --climb: 1 !important; } }

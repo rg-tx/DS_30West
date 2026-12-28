@@ -1,0 +1,256 @@
+/* The intake story: one job, before and after. The top bar is the wait a job
+   used to have. The agent does the paperwork below it. The bottom bar is the
+   same trip now, on the same scale: --track is 48 hours wide, the red sliver
+   is 5 minutes, and the shade is the wait that has gone.
+   The drawing is in scene units like the photo scenes, so sheets, shadows and
+   lines scale together. The words are in normal flow, so the wall grows with
+   larger text. The HTML is the finished picture.
+   intake-story.js sets [data-armed] and plays the beats; without it nothing
+   here is hidden. */
+.intake-story { background: var(--surface-page); color: var(--text-primary); }
+.intake-wall {
+  /* The page column up to 1440. Above that it grows with the photo scenes, as
+     long as both numbers still fit in the window together. */
+  --edge: max(var(--gutter), (100vw - clamp(var(--container), min(82vw, 130svh), 1700px)) / 2);
+  --gap: var(--px);
+  --px: calc((100vw - 2 * var(--edge)) / 2046);
+  --sx: calc(var(--sun-x) * var(--px));
+  --sy: calc(var(--sun-y) * var(--px));
+  --shade: var(--plane-sand-shade);
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+.intake-plane { position: absolute; inset: 0; background: var(--plane-sand); }
+/* The building's own shadow. Its edge runs at the angle of every sheet's shadow. */
+.intake-plane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+  clip-path: polygon(80% 0, 100% 0, 100% calc(20vw * var(--sun-y) / var(--sun-x)));
+}
+.intake-field {
+  position: relative;
+  isolation: isolate;
+  padding: calc(80 * var(--gap)) var(--edge) calc(68 * var(--gap));
+  --track: calc(100vw - 2 * var(--edge));
+  /* 5 minutes of 48 hours, and never too thin to see. */
+  --sliver: max(var(--track) * 5 / 2880, 2px);
+}
+/* Words side by side while they fit, one under the other when they do not. */
+.intake-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-24) var(--space-40); }
+.intake-principle { margin: 0 0 var(--space-12); font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
+.intake-principle span { margin-inline-end: var(--space-8); color: var(--ink-green); }
+.intake-story h2 { margin: 0; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.intake-story h2 span { display: block; }
+
+/* Sheets: white, square cornered. The one hard shadow falls from the back of a stack. */
+.intake-drawing { position: relative; height: calc(436 * var(--px)); margin-block-start: calc(80 * var(--gap)); }
+.sheet, .intake-line { position: absolute; }
+.sheet { --stack: 0px; z-index: 0; isolation: isolate; }
+.sheet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--stack) calc(-1 * (var(--stack) + var(--sx))) calc(-1 * (var(--stack) + var(--sy))) var(--stack);
+  background: var(--shade);
+  clip-path: polygon(0 0, calc(100% - var(--sx)) 0, 100% var(--sy), 100% 100%, var(--sx) 100%, 0 calc(100% - var(--sy)));
+}
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--px));
+  padding: calc(34 * var(--px));
+  background: var(--surface-field);
+}
+/* Drawn names, sized with their sheet. The headline says the same in text. */
+.sheet-name { font: var(--text-page-label); font-size: max(35 * var(--px), 12px); letter-spacing: var(--tracking-copy); white-space: nowrap; }
+.sheet-row { display: flex; align-items: center; gap: calc(16 * var(--px)); }
+.sheet-row i { display: block; width: var(--w); height: calc(11 * var(--px)); background: var(--line); }
+.sheet-row b { display: block; flex: none; width: calc(28 * var(--px)); height: calc(28 * var(--px)); background: var(--ink-green); }
+.sheet-row i:first-child { margin-inline-end: auto; }
+.sheet .sheet-name + .sheet-row { margin-block-start: calc(12 * var(--px)); }
+.sheet .under { position: absolute; inset: 0; background: var(--surface-field); transform: translate(var(--stack), var(--stack)); }
+.sheet .under + .under { transform: translate(calc(var(--stack) / 2), calc(var(--stack) / 2)); }
+:is(.intake-paper, .intake-order) :is(.under, .sheet-face) { border: var(--stroke-hair) solid var(--line); }
+
+.intake-paper { --stack: calc(16 * var(--px)); left: 0; top: calc(20 * var(--px)); width: calc(310 * var(--px)); height: calc(350 * var(--px)); }
+.intake-step { top: calc(47 * var(--px)); width: calc(312 * var(--px)); height: calc(296 * var(--px)); }
+.intake-read { left: calc(408 * var(--px)); }
+.intake-check { left: calc(780 * var(--px)); }
+.intake-write { left: calc(1152 * var(--px)); }
+.intake-order { --stack: calc(32 * var(--px)); left: calc(1543 * var(--px)); top: 0; width: calc(441 * var(--px)); height: calc(390 * var(--px)); }
+.intake-order .sheet-face { padding-block-start: 0; }
+.intake-order .sheet-name { margin-inline: calc(-34 * var(--px)); padding: calc(34 * var(--px)); background: var(--lume-200); }
+
+/* Whose work this is. The name sits on the red frame and stays when it goes. */
+.intake-agent {
+  position: absolute;
+  z-index: 4;
+  left: calc(432 * var(--px));
+  top: calc(16 * var(--px));
+  padding-inline: calc(10 * var(--px));
+  background: var(--plane-sand);
+  font: var(--text-page-label);
+  font-size: max(35 * var(--px), 12px);
+  line-height: 1;
+  letter-spacing: var(--tracking-copy);
+  transform: translateY(-50%);
+}
+
+/* Hairlines carry the work from sheet to sheet. */
+.intake-line { top: calc(195 * var(--px)); height: var(--stroke-mark); background: currentColor; }
+.intake-line-1 { left: calc(326 * var(--px)); width: calc(82 * var(--px)); }
+.intake-line-2 { left: calc(720 * var(--px)); width: calc(60 * var(--px)); }
+.intake-line-3 { left: calc(1092 * var(--px)); width: calc(60 * var(--px)); }
+.intake-line-4 { left: calc(1464 * var(--px)); width: calc(79 * var(--px)); }
+
+/* The wait, drawn as one long sheet: three teams and the queues between them. */
+.intake-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 5fr 2fr 5fr 2fr;
+  margin-block-start: calc(42 * var(--gap));
+  box-shadow: 0 0 0 var(--stroke-hair) var(--line);
+  font: var(--text-page-action);
+  font-size: max(28 * var(--px), 12px);
+  letter-spacing: var(--tracking-copy);
+}
+.intake-track > * { padding: calc(30 * var(--px)) calc(34 * var(--px)); font: inherit; white-space: nowrap; }
+.intake-track > b { background: var(--surface-field); }
+.intake-track > i { background: var(--line); }
+.intake-track::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--sx)) calc(-1 * var(--sy)) 0;
+  background: var(--shade);
+  clip-path: polygon(0 0, calc(100% - var(--sx)) 0, 100% var(--sy), 100% 100%, var(--sx) 100%, 0 calc(100% - var(--sy)));
+}
+
+/* One measure, before and after. Each number stands at the end of its own bar. */
+.intake-time { display: grid; row-gap: max(18 * var(--px), .4rem); margin: 0; }
+.intake-time dt { font: var(--text-page-body); letter-spacing: var(--tracking-copy); text-wrap: balance; }
+.intake-time dd { margin: 0; white-space: nowrap; letter-spacing: var(--tracking-title); line-height: .86; }
+/* The number sets the width. A long label wraps above it. */
+.intake-was dt { width: 0; min-width: 100%; }
+.intake-was dd { margin-inline-start: -.06em; font-size: calc(150 * var(--px)); font-weight: 400; }
+.intake-gone + .intake-row { margin-block-start: calc(40 * var(--gap)); }
+.intake-now dd { margin-inline-start: -.04em; font-size: calc(218 * var(--px)); font-weight: 600; }
+/* The same bar, now. The white is there only while the frame squeezes it. */
+.intake-gone { position: relative; height: calc(96 * var(--px)); margin-block-start: calc(64 * var(--gap)); background: var(--shade); }
+.intake-gone::before { content: ""; position: absolute; inset: 0; background: var(--surface-field); transform: scaleX(0); transform-origin: left; }
+.intake-sliver { position: absolute; inset-block: calc(-14 * var(--px)); left: 0; width: var(--sliver); background: var(--accent); }
+.intake-story .replay {
+  flex: none;
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--text-page-action);
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-mark);
+  text-underline-offset: var(--space-4);
+  cursor: pointer;
+}
+.replay[hidden] { display: none; }
+.replay:hover { text-decoration-thickness: 3px; }
+.replay:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Red is the needle: it marks whatever is moving. */
+.intake-frame, .intake-pull { position: absolute; z-index: 3; left: 0; top: 0; border: 2px dashed var(--accent); opacity: 0; pointer-events: none; transition: opacity var(--move-fade); }
+.intake-frame { transition: left var(--move-frame) var(--ease-frame), top var(--move-frame) var(--ease-frame), width var(--move-frame) var(--ease-frame), height var(--move-frame) var(--ease-frame), opacity var(--move-fade); }
+.intake-pull svg { position: absolute; left: calc(100% - 2px); top: calc(100% - 2px); width: 24px; height: 30px; fill: var(--accent); stroke: var(--surface-field); stroke-width: 1.4; }
+
+/* Beats. These starting states exist only while the story is armed. */
+.intake-wall [data-v] { transition: clip-path var(--move-draw) var(--ease-arrive), transform var(--move-arrive) var(--ease-arrive), opacity var(--move-answer) ease; }
+.intake-wall .intake-now dd[data-v] { transition: transform var(--move-land) var(--ease-land), opacity var(--move-answer) ease; }
+.intake-wall [data-v] .sheet-row { transition: opacity var(--move-answer) ease calc(var(--move-fade) + var(--i, 0) * var(--move-row)); }
+.sheet-row:nth-of-type(2) { --i: 1; } .sheet-row:nth-of-type(3) { --i: 2; } .sheet-row:nth-of-type(4) { --i: 3; }
+.intake-wall [data-v="grow"] { transform-origin: center bottom; }
+.intake-wall .intake-track[data-v] { transition: clip-path var(--move-wait) linear; }
+/* The frame squeezes 48 hours down to 5 minutes. */
+.intake-gone[data-v]::before { transition: transform var(--move-squeeze) var(--ease-frame); }
+.intake-wall[data-armed] .intake-gone:not(.on)::before { transform: none; transition: none; }
+.intake-wall[data-armed] .intake-gone:not(.on, .due) { opacity: 0; }
+.intake-frame.squeeze { transition: width var(--move-squeeze) var(--ease-frame), opacity var(--move-fade); }
+.intake-wall .intake-now dd { transform-origin: left 70%; }
+.intake-wall[data-armed] [data-v="fill"]:not(.on) { clip-path: inset(0 100% 0 0); }
+.intake-wall[data-armed] .intake-track { clip-path: inset(-2px calc(-1 * var(--sx)) calc(-1 * var(--sy)) -2px); }
+.intake-wall[data-armed] .intake-track:not(.on) { clip-path: inset(-2px 100% calc(-1 * var(--sy)) -2px); }
+.intake-wall[data-armed] [data-v="grow"]:not(.on) { transform: scale(0); opacity: 0; }
+.intake-wall[data-armed] [data-v="show"]:not(.on) { opacity: 0; }
+.intake-wall[data-armed] [data-v]:not(.on) .sheet-row { opacity: 0; }
+.intake-wall.arming, .intake-wall.arming * { transition: none !important; }
+/* Unseen but still there for screen readers, find in page and the keyboard. */
+.intake-wall[data-waiting] :is(.intake-plane, .intake-field) { opacity: 0; }
+
+/* The words under the picture: your business first, then the shop. */
+.intake-note { padding-block: var(--section-pad); align-items: start; row-gap: var(--space-24); }
+.intake-note p { margin: 0; max-width: 24em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: pretty; }
+.intake-note .note-ask { grid-column: 1 / 8; display: grid; row-gap: var(--space-20); }
+.intake-note .note-lead { max-width: 11em; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
+.intake-note .note-detail { grid-column: 8 / -1; }
+
+@media (min-width: 721px) and (max-height: 880px) {
+  /* Closer together, so the two numbers can be seen at once. */
+  .intake-wall { --gap: calc(.5 * var(--px)); }
+}
+@media (max-width: 720px) {
+  /* The same story on a tall wall. Units are phone pixels here. */
+  .intake-wall { --px: min(100vw / 390, 1.5px); --sx: calc(var(--sun-x) * .4 * var(--px)); --sy: calc(var(--sun-y) * .4 * var(--px)); }
+  .intake-plane::before { clip-path: polygon(calc(150 * var(--px)) 0, 100% 0, 100% calc((100vw - 150 * var(--px)) * var(--sun-y) / var(--sun-x))); }
+  .intake-field { padding: calc(36 * var(--px)) calc((100vw - 358 * var(--px)) / 2) calc(24 * var(--px)); --track: calc(358 * var(--px)); }
+  .intake-row { display: block; }
+  .intake-was { margin-block-start: calc(26 * var(--px)); }
+  .intake-track { grid-template-columns: 56fr 95fr 56fr 95fr 56fr; margin-block-start: calc(14 * var(--px)); font-size: max(13 * var(--px), 12px); }
+  .intake-track > * { padding: calc(12 * var(--px)) calc(5 * var(--px)); line-height: 1.2; }
+  .intake-drawing { height: calc(356 * var(--px)); margin-block-start: calc(26 * var(--px)); }
+  .intake-gone { height: calc(40 * var(--px)); margin-block-start: calc(22 * var(--px)); }
+  .intake-sliver { inset-block: calc(-6 * var(--px)); }
+  .intake-gone + .intake-row { margin-block-start: calc(16 * var(--px)); }
+  .intake-story .replay { margin-block-start: calc(10 * var(--px)); }
+  .sheet-name { font-size: calc(16 * var(--px)); }
+  .sheet-face { gap: calc(9 * var(--px)); padding: calc(11 * var(--px)); }
+  .sheet-row { gap: calc(6 * var(--px)); }
+  .sheet-row i { height: calc(4 * var(--px)); }
+  .sheet-row b { width: calc(9 * var(--px)); height: calc(9 * var(--px)); }
+  .sheet .sheet-name + .sheet-row { margin-block-start: calc(3 * var(--px)); }
+  .intake-paper { --stack: calc(6 * var(--px)); top: 0; width: calc(150 * var(--px)); height: calc(92 * var(--px)); }
+  .intake-step { top: calc(126 * var(--px)); width: calc(98 * var(--px)); height: calc(94 * var(--px)); }
+  .intake-read { left: 0; }
+  .intake-check { left: calc(124 * var(--px)); }
+  .intake-write { left: calc(248 * var(--px)); }
+  .intake-order { --stack: calc(12 * var(--px)); left: calc(124 * var(--px)); top: calc(246 * var(--px)); width: calc(210 * var(--px)); height: calc(102 * var(--px)); }
+  .intake-order .sheet-name { margin-inline: calc(-11 * var(--px)); padding: calc(9 * var(--px)) calc(11 * var(--px)); }
+  .intake-agent { left: calc(62 * var(--px)); top: calc(116 * var(--px)); padding-inline: calc(5 * var(--px)); font-size: calc(16 * var(--px)); }
+  .intake-line { width: var(--stroke-mark); }
+  .intake-line-1 { left: calc(49 * var(--px)); top: calc(98 * var(--px)); height: calc(28 * var(--px)); }
+  .intake-line-2, .intake-line-3 { top: calc(173 * var(--px)); width: calc(26 * var(--px)); height: var(--stroke-mark); }
+  .intake-line-2 { left: calc(98 * var(--px)); }
+  .intake-line-3 { left: calc(222 * var(--px)); }
+  .intake-line-4 { left: calc(297 * var(--px)); top: calc(220 * var(--px)); height: calc(26 * var(--px)); }
+  .intake-wall[data-armed] :is(.intake-line-1, .intake-line-4):not(.on) { clip-path: inset(0 0 100% 0); }
+  .intake-time { row-gap: max(6 * var(--px), .4rem); }
+  .intake-was dd { font-size: calc(42 * var(--px)); }
+  .intake-now dd { font-size: calc(76 * var(--px)); }
+  .intake-note .note-ask, .intake-note .note-detail { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  .sheet-face, .sheet .under, .intake-track > *, .intake-gone { border: 1px solid CanvasText; }
+  .sheet-row b, .sheet-row i, .intake-line, .intake-sliver { background: CanvasText; forced-color-adjust: none; }
+  /* High contrast paints a box behind each line of text. Give the numbers room. */
+  .intake-time dd { line-height: 1.2; }
+}
+@media print {
+  .intake-wall { break-inside: avoid; }
+  .intake-story .replay { display: none; }
+  .intake-wall :is([data-v], .intake-plane, .intake-field) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .sheet-face, .sheet .under, .intake-track, .intake-gone { border: 1px solid var(--line-control, currentColor) !important; }
+  .intake-sliver { border-inline-start: 3px solid; }
+  .intake-line { height: 0; border-block-start: 2px solid; }
+}

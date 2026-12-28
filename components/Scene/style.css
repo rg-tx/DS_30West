@@ -1,0 +1,87 @@
+/* Layered scenes for Our firm, the principles, How we work and Contact us.
+   Each scene is one picture cut into layers. --px is one pixel of its artwork, so every
+   layer, title and label scales together. --shift moves the crop sideways on phones. */
+.depth-scene {
+  --shift: 0px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+}
+.depth-scene > * { position: absolute; left: var(--shift); max-width: none; margin: 0; }
+.depth-scene.is-moving > [data-depth]:not([data-depth="0"]) { will-change: transform; }
+.depth-scene img { display: block; height: auto; max-width: none; pointer-events: none; user-select: none; }
+.depth-scene h2 { position: absolute; }
+.depth-scene h2, .walls-scene span {
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+}
+
+/* Our firm. The artwork is 2496 by 1662. */
+.stairs-scene { --px: calc(100vw / 2496); height: calc(1500 * var(--px)); background: var(--plane-sage); }
+.stairs-scene .stairs-back { top: 0; width: calc(2496 * var(--px)); }
+.stairs-scene .stairs-middle { top: calc(300 * var(--px)); width: calc(2496 * var(--px)); }
+.stairs-scene .stairs-front { top: 0; width: calc(730 * var(--px)); }
+.stairs-scene h2 { top: calc(264 * var(--px)); left: calc(775 * var(--px)); font-size: calc(314 * var(--px)); }
+
+/* The principles. One wall for each word, in a picture 1536 by 1024. */
+.walls-scene { --px: calc(100vw / 1536); height: calc(990 * var(--px)); background: var(--plane-sky); }
+.walls-scene > div { top: 0; width: calc(1536 * var(--px)); height: calc(1024 * var(--px)); }
+.walls-scene img { width: 100%; height: 100%; }
+.walls-scene span { position: absolute; letter-spacing: var(--tracking-lead); }
+/* The inner walls are enlarged so their openings leave room for the words. */
+.wall-sage img { transform: scale(1.25); }
+.wall-yellow img { transform: translateY(-3.9%) scale(1.25); }
+.wall-cream span { top: calc(854 * var(--px)); left: calc(516 * var(--px)); font-size: calc(106 * var(--px)); }
+.walls-scene .wall-sage span { top: calc(198 * var(--px)); right: calc(240 * var(--px)); color: var(--surface-page); font-size: calc(84 * var(--px)); }
+.wall-yellow span { top: calc(642 * var(--px)); left: calc(576 * var(--px)); font-size: calc(92 * var(--px)); }
+
+/* How we work. The artwork is 2496 by 1664. The type sits on the glass. Only the
+   lamps and people should pass in front of it. */
+.meeting-scene { --px: calc(100vw / 2496); height: calc(1590 * var(--px)); background: var(--plane-sky); }
+.meeting-scene .meeting-sky, .meeting-scene .meeting-room { top: 0; width: calc(2496 * var(--px)); }
+.meeting-scene :is(h2, .meeting-people, .meeting-lamps) { z-index: 1; }
+.meeting-scene .meeting-sky { filter: brightness(.93) saturate(1.2); }
+.meeting-scene .meeting-people { top: calc(932 * var(--px)); left: calc(var(--shift) + 962 * var(--px)); width: calc(1170 * var(--px)); }
+.meeting-scene .meeting-lamps { top: 0; left: calc(var(--shift) + 440 * var(--px)); width: calc(1821 * var(--px)); }
+.meeting-scene h2 { top: calc(376 * var(--px)); left: calc(556 * var(--px)); color: var(--surface-page); font-size: calc(302 * var(--px)); line-height: .88; }
+
+/* Contact us. The skyline artwork is 1470 units wide. */
+.skyline-scene { --px: calc(100vw / 1470); height: calc(640 * var(--px)); background: var(--plane-sand); }
+.skyline-scene img { width: calc(1470 * var(--px)); }
+.skyline-scene .skyline-sky { top: calc(-60 * var(--px)); }
+.skyline-scene .skyline-city { top: calc(273.2 * var(--px)); }
+.skyline-scene .skyline-trees { top: calc(410.4 * var(--px)); }
+.skyline-scene h2 { top: calc(102 * var(--px)); left: calc(557 * var(--px)); font-size: calc(164 * var(--px)); }
+
+/* Phones crop to the subject of each picture. */
+@media (max-width: 720px) {
+  .stairs-scene { --px: calc(205vw / 2496); --shift: -56vw; height: 122vw; }
+  .stairs-scene .stairs-front { left: -31vw; }
+  .stairs-scene h2 { top: 27vw; left: 31vw; font-size: 17vw; }
+
+  .walls-scene { --px: calc(200vw / 1536); --shift: -50vw; height: 129vw; }
+  .wall-cream span { top: calc(852 * var(--px)); font-size: calc(104 * var(--px)); }
+  .walls-scene .wall-sage span { top: calc(196 * var(--px)); right: calc(416 * var(--px)); font-size: calc(54 * var(--px)); }
+
+  .meeting-scene { --px: calc(165vw / 2496); --shift: -38vw; height: 105vw; }
+  .meeting-scene h2 { top: 26vw; left: 5vw; font-size: 17.6vw; }
+
+  /* Widen the field of view on small tablets. Keep the start of the
+     contact sheet in reach when arriving directly from the hero. */
+  .skyline-scene {
+    --city-span: clamp(150vw, 100vw + 380px, 200vw);
+    --px: calc(var(--city-span) / 1470);
+    --shift: calc(48vw - var(--city-span) / 2);
+    height: min(118vw, 870 * var(--px));
+  }
+  .skyline-scene .skyline-sky { top: 0; }
+  .skyline-scene .skyline-city { top: calc(333.2 * var(--px)); }
+  .skyline-scene .skyline-trees { top: calc(470.4 * var(--px)); }
+  .skyline-scene h2 { top: calc(135 * var(--px)); left: 5vw; font-size: 18.5vw; }
+}
+

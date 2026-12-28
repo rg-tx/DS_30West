@@ -1,0 +1,69 @@
+/* Our team: a poster. The first name, the person, then the last name, one in front
+   of the other, so the reader looks into it the way they look into the stairway. */
+.team-scene { --px: calc(100vw / 1440); height: calc(920 * var(--px)); background: var(--plane-concrete); }
+.team-wall { top: 0; left: calc(820 * var(--px)); width: calc(620 * var(--px)); height: 100%; overflow: hidden; background: var(--plane-sky); }
+.team-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--plane-sky-shade);
+  clip-path: polygon(0 0, 100% 0, 100% calc(620 * var(--px) * var(--sun-y) / var(--sun-x)));
+}
+.team-sill { z-index: 2; left: 0; bottom: 0; width: 100%; height: calc(124 * var(--px)); background: var(--plane-sage); }
+.team-scene h2, .team-words { z-index: 3; }
+.team-scene h2 { top: calc(40 * var(--px)); left: calc(130 * var(--px)); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.team-scene .op-name { display: contents; }
+.team-scene .op-name span {
+  position: absolute;
+  left: calc(112 * var(--px));
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(326 * var(--px));
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+}
+.team-scene .op-name .first { top: calc(96 * var(--px)); }
+.team-scene .op-name .last { z-index: 3; bottom: calc(-73 * var(--px)); left: calc(102 * var(--px)); }
+.team-person { left: calc(700 * var(--px)); bottom: calc(120 * var(--px)); width: calc(620 * var(--px)); aspect-ratio: 1; }
+.team-person img { position: absolute; inset: 0; width: 100%; }
+/* The same silhouette, thrown on the wall by the sun. */
+.team-person::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--plane-sky-shade);
+  mask: var(--cutout) center / contain no-repeat;
+  transform: translate(calc(var(--sun-x) * 3 * var(--px)), calc(var(--sun-y) * 3 * var(--px)));
+}
+.team-words { top: calc(452 * var(--px)); left: calc(130 * var(--px)); width: calc(560 * var(--px)); display: grid; gap: var(--space-10); }
+.op-role { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
+.op-biog { max-width: 21em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+
+@media (max-width: 1100px) and (min-width: 721px) {
+  .team-words { top: calc(430 * var(--px)); }
+  .op-biog { font-size: clamp(1rem, 2vw, 1.375rem); }
+}
+@media (max-width: 720px) {
+  /* The words leave the picture and stand under it. */
+  .team-scene { --px: calc(100vw / 390); height: auto; }
+  .team-scene { display: grid; padding-block-start: calc(488 * var(--px)); }
+  .team-wall { left: calc(150 * var(--px)); width: calc(240 * var(--px)); height: calc(488 * var(--px)); }
+  .team-wall::before { clip-path: polygon(0 0, 100% 0, 100% calc(240 * var(--px) * var(--sun-y) / var(--sun-x))); }
+  .team-sill { top: calc(432 * var(--px)); bottom: auto; height: calc(56 * var(--px)); }
+  .team-scene h2, .team-words { z-index: 3; }
+.team-scene h2 { top: calc(30 * var(--px)); left: calc(16 * var(--px)); }
+  .team-scene .op-name span { left: calc(12 * var(--px)); }
+  .team-scene .op-name .first { top: calc(66 * var(--px)); font-size: calc(108 * var(--px)); }
+  .team-scene .op-name .last { top: calc(398 * var(--px)); bottom: auto; left: calc(9 * var(--px)); font-size: calc(97 * var(--px)); }
+  .team-person { left: calc(62 * var(--px)); top: calc(118 * var(--px)); bottom: auto; width: calc(318 * var(--px)); }
+  .team-person::before { transform: translate(calc(var(--sun-x) * 1.2 * var(--px)), calc(var(--sun-y) * 1.2 * var(--px))); }
+  .team-scene .team-words { position: relative; top: auto; left: auto; width: auto; padding: var(--space-32) var(--gutter-phone) var(--space-48); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* He steps up from behind his last name. */
+  .team-person img, .team-person::before { transition: transform var(--move-arrive-wide) var(--ease-arrive); }
+  .team-scene[data-waiting] .team-person img { transform: translateY(22%); }
+  .team-scene[data-waiting] .team-person::before { transform: translateY(22%); }
+}
+@media (forced-colors: active) { .team-scene > * { forced-color-adjust: none; } }
