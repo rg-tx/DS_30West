@@ -66,3 +66,5 @@
   .team-scene[data-waiting] .team-person::before { transform: translateY(22%); }
 }
 @media (forced-colors: active) { :is(.team-wall, .team-sill, .team-person) { forced-color-adjust: none; } }
+/* Without its color the shadow prints as a white patch over his first name. */
+@media print { .team-person::before { display: none; } }

@@ -84,4 +84,6 @@
   .skyline-scene .skyline-trees { top: calc(470.4 * var(--px)); }
   .skyline-scene h2 { top: calc(135 * var(--px)); left: 5vw; font-size: 18.5vw; }
 }
+/* On a short phone the picture gives way, so the first field is in view when you arrive. */
+@media (max-width: 720px) and (max-height: 700px) { .skyline-scene { height: min(80vw, 766 * var(--px)); } }
 

@@ -123,8 +123,9 @@ body {
 :where(main, dialog) :where(a:not([class]), .replay):is(:focus-visible, :active) { background-size: 100% var(--stroke-answer); }
 
 .w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
-.w30-field label { font: var(--text-page-action); letter-spacing: 0; }
-.w30-field label span { color: var(--text-muted); font: var(--text-page-small); }
+/* Labels and errors grow with the reader's text size, like the answers they belong to. */
+.w30-field label { font: var(--text-page-action); font-size: 1rem; letter-spacing: 0; }
+.w30-field label span { color: var(--text-muted); font: var(--text-page-small); font-size: .9375em; }
 /* A ruled line to write on, like a paper form. */
 .w30-input {
   --line-ink: var(--ink-900);
@@ -165,7 +166,7 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
   transform: translateY(-75%) rotate(45deg);
   pointer-events: none;
 }
-.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-weight: 600; letter-spacing: 0; }
+.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
 /* The compass needle, pointing at what needs fixing. */
 .w30-needle { flex: none; width: 5px; height: 13px; background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
@@ -411,6 +412,11 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 @media (max-width: 359px) {
   .hero-copy .w30-actions { margin-block-start: clamp(var(--space-10), 50svh - 320px, var(--space-22)); }
 }
+/* A live canvas prints blank. Paper gets the picture. */
+@media print {
+  [data-gemini-hero] .w30-compass canvas { display: none; }
+  [data-gemini-hero] .w30-compass.is-live .still.light { visibility: visible; }
+}
 
 /* ---------- components/Scene/style.css ---------- */
 /* Layered scenes for Our firm, the principles, How we work and Contact us.
@@ -499,6 +505,8 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   .skyline-scene .skyline-trees { top: calc(470.4 * var(--px)); }
   .skyline-scene h2 { top: calc(135 * var(--px)); left: 5vw; font-size: 18.5vw; }
 }
+/* On a short phone the picture gives way, so the first field is in view when you arrive. */
+@media (max-width: 720px) and (max-height: 700px) { .skyline-scene { height: min(80vw, 766 * var(--px)); } }
 
 /* ---------- components/Firm/style.css ---------- */
 /* Our firm: the stairway, then what we do in two sentences. */
@@ -664,7 +672,8 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   position: relative;
   display: grid;
   grid-template-columns: 2fr 5fr 2fr 5fr 2fr;
-  margin-block-start: calc(42 * var(--gap));
+  /* Never closer than this: the sheet would cut the tails off the letters above it. */
+  margin-block-start: calc(42 * var(--px));
   box-shadow: 0 0 0 var(--stroke-hair) var(--line);
   font: var(--text-page-action);
   font-size: max(28 * var(--px), 12px);
@@ -755,7 +764,12 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   /* Closer together, so the two numbers can be seen at once. */
   .intake-wall { --gap: calc(.5 * var(--px)); }
 }
-@media (min-width: 721px) and (max-height: 760px) { .intake-wall { --gap: calc(.2 * var(--px)); } }
+@media (min-width: 721px) and (max-height: 760px) {
+  .intake-wall { --gap: calc(.2 * var(--px)); }
+  .intake-drawing { margin-block-start: calc(28 * var(--px)); }
+  .intake-gone { height: calc(56 * var(--px)); }
+  .intake-now dd { font-size: calc(190 * var(--px)); }
+}
 @media (max-width: 720px) {
   /* The same story on a tall wall. Units are phone pixels here. */
   .intake-wall { --px: min(100vw / 390, 1.5px); --sx: calc(var(--sun-x) * .4 * var(--px)); --sy: calc(var(--sun-y) * .4 * var(--px)); }
@@ -1019,6 +1033,8 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   .team-scene[data-waiting] .team-person::before { transform: translateY(22%); }
 }
 @media (forced-colors: active) { :is(.team-wall, .team-sill, .team-person) { forced-color-adjust: none; } }
+/* Without its color the shadow prints as a white patch over his first name. */
+@media print { .team-person::before { display: none; } }
 
 /* ---------- components/ConversationBand/style.css ---------- */
 /* Contact us: the form is a white sheet standing in the evening sun, between the

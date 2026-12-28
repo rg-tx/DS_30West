@@ -122,7 +122,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 2fr 5fr 2fr 5fr 2fr;
-  margin-block-start: calc(42 * var(--gap));
+  /* Never closer than this: the sheet would cut the tails off the letters above it. */
+  margin-block-start: calc(42 * var(--px));
   box-shadow: 0 0 0 var(--stroke-hair) var(--line);
   font: var(--text-page-action);
   font-size: max(28 * var(--px), 12px);
@@ -213,7 +214,12 @@
   /* Closer together, so the two numbers can be seen at once. */
   .intake-wall { --gap: calc(.5 * var(--px)); }
 }
-@media (min-width: 721px) and (max-height: 760px) { .intake-wall { --gap: calc(.2 * var(--px)); } }
+@media (min-width: 721px) and (max-height: 760px) {
+  .intake-wall { --gap: calc(.2 * var(--px)); }
+  .intake-drawing { margin-block-start: calc(28 * var(--px)); }
+  .intake-gone { height: calc(56 * var(--px)); }
+  .intake-now dd { font-size: calc(190 * var(--px)); }
+}
 @media (max-width: 720px) {
   /* The same story on a tall wall. Units are phone pixels here. */
   .intake-wall { --px: min(100vw / 390, 1.5px); --sx: calc(var(--sun-x) * .4 * var(--px)); --sy: calc(var(--sun-y) * .4 * var(--px)); }

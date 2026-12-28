@@ -134,3 +134,8 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 @media (max-width: 359px) {
   .hero-copy .w30-actions { margin-block-start: clamp(var(--space-10), 50svh - 320px, var(--space-22)); }
 }
+/* A live canvas prints blank. Paper gets the picture. */
+@media print {
+  [data-gemini-hero] .w30-compass canvas { display: none; }
+  [data-gemini-hero] .w30-compass.is-live .still.light { visibility: visible; }
+}

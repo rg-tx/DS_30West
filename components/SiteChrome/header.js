@@ -59,7 +59,8 @@
     const section = document.getElementById(link.hash.slice(1));
     if (!section) return;
     pendingJump = { event, hash: link.hash, section };
-    requestAnimationFrame(finishJump);
+    // Coming back by the same link changes no address, so mark it here too.
+    requestAnimationFrame(() => { syncLocation(); finishJump(); });
   });
   document.addEventListener('click', dismissOutsideHeader);
   document.addEventListener('focusin', dismissOutsideHeader);
@@ -76,14 +77,16 @@
   });
   // The line marks the section you are in. It goes when you leave.
   if ('IntersectionObserver' in window) {
-    const left = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) if (!isIntersecting) {
-        for (const link of routes) if (link.hash === '#' + target.id) link.removeAttribute('aria-current');
+    const inside = new Set();
+    const watch = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) inside.add(target);
+        else if (inside.delete(target)) routes.find(link => link.hash === '#' + target.id)?.removeAttribute('aria-current');
       }
     });
     for (const link of routes) {
       const section = document.getElementById(link.hash.slice(1));
-      if (section) left.observe(section);
+      if (section) watch.observe(section);
     }
   }
   syncViewport();

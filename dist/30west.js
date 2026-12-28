@@ -226,12 +226,15 @@
     frame.style.opacity = 0;
     removeEventListener('scroll', passing);
   }
-  function settle() {
+  // `instant` puts everything in place at once, for a reader who never saw the story start.
+  function settle(instant) {
     run++;
+    if (instant === true) wall.classList.add('arming');
     clear();
     wall.removeAttribute('data-armed');
     for (const part of parts) part.classList.add('on');
     replay.hidden = still.matches;
+    if (instant === true) { void wall.offsetWidth; wall.classList.remove('arming'); }
   }
   function arm() {
     wall.classList.add('arming');
@@ -343,21 +346,21 @@
     if (still.matches || wall.getBoundingClientRect().bottom <= 0) return settle();
     arm();
     wall.setAttribute('data-waiting', '');
+    const rest = () => settle(true);
     const go = then => {
       watching.disconnect();
       clearTimeout(hesitating);
       if (wall.hasAttribute('data-waiting')) then();
     };
-    // Coming back to the page, or landing below its top, shows the finished picture.
-    const back = performance.getEntriesByType?.('navigation')[0]?.type;
+    // Landing below its top, by a link, shows the finished picture.
     const landed = () => performance.now() - (loaded ?? Infinity) < 500 || loaded === undefined;
-    const begin = () => landed() && ((back && back !== 'navigate') || wall.getBoundingClientRect().top < -40) ? settle() : play(true);
+    const begin = () => landed() && wall.getBoundingClientRect().top < -40 ? rest() : play(true);
     // The tall margin counts "above the window" as reached, so a jump past the
     // story leaves the finished picture instead of a hidden one.
     watching = new IntersectionObserver(([{ boundingClientRect: at, isIntersecting }]) => {
       clearTimeout(hesitating);
       if (!isIntersecting) return;
-      if (at.bottom <= 0) return go(settle);
+      if (at.bottom <= 0) return go(rest);
       if (innerHeight - at.top >= Math.min(200, at.height)) return go(begin);
       // Someone stopped with just a strip of it showing: open it anyway.
       hesitating = setTimeout(go, 700, begin);
@@ -383,5 +386,17 @@
     if (state === 'squeeze') settle(); else outline(state);
   });
   still.addEventListener('change', settle);
-  try { ready(); } catch (error) { settle(); throw error; }
+  // Coming back to the page, the browser returns the reader to where they were. Leave the
+  // finished picture alone until then, and only set up the story if it is still to come.
+  function returned() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (wall.getBoundingClientRect().top < innerHeight) settle(true); else ready();
+    }));
+  }
+  const back = performance.getEntriesByType?.('navigation')[0]?.type;
+  try {
+    if (!back || back === 'navigate') ready();
+    else if (document.readyState === 'complete') returned();
+    else addEventListener('load', returned, { once: true });
+  } catch (error) { settle(); throw error; }
 })();

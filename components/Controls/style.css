@@ -57,8 +57,9 @@
 :where(main, dialog) :where(a:not([class]), .replay):is(:focus-visible, :active) { background-size: 100% var(--stroke-answer); }
 
 .w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
-.w30-field label { font: var(--text-page-action); letter-spacing: 0; }
-.w30-field label span { color: var(--text-muted); font: var(--text-page-small); }
+/* Labels and errors grow with the reader's text size, like the answers they belong to. */
+.w30-field label { font: var(--text-page-action); font-size: 1rem; letter-spacing: 0; }
+.w30-field label span { color: var(--text-muted); font: var(--text-page-small); font-size: .9375em; }
 /* A ruled line to write on, like a paper form. */
 .w30-input {
   --line-ink: var(--ink-900);
@@ -99,7 +100,7 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
   transform: translateY(-75%) rotate(45deg);
   pointer-events: none;
 }
-.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-weight: 600; letter-spacing: 0; }
+.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
 /* The compass needle, pointing at what needs fixing. */
 .w30-needle { flex: none; width: 5px; height: 13px; background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
