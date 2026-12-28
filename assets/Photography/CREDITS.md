@@ -6,6 +6,7 @@
 | Fort Worth skyline | [J. Amill Santiago via Unsplash](https://unsplash.com/photos/a-view-of-a-city-from-a-distance-Q_N-etBvHNY) |
 | How we work service-counter handoff | Generated for 30West with OpenAI ImageGen |
 | [Travis Fairbairn portrait](travis-fairbairn.webp) | Supplied for 30West Consulting |
+| [Travis Fairbairn portrait, 2,000 pixels](travis-fairbairn-2000.webp) | The same portrait, enlarged in Pixelmator by Reed on December 28, 2026. The website's cutout is made from this one. The enlargement guessed fine detail such as the glints in his eyes, so replace it if the photographer's original turns up. |
 
 List these sources in the footer’s Photo credits interstitial and the direct fallback page. [Published credits](https://30west-review.rmgtx.workers.dev/photo-credits/)
 
