@@ -16,6 +16,7 @@ body {
 :where(h1, h2, h3) { text-wrap: balance; }
 :where(img) { display: block; max-width: 100%; height: auto; }
 :where(a) { color: inherit; text-underline-offset: var(--space-4); }
+/* The ring for people who use a keyboard. A text field shows its cursor and a heavier line instead: see Controls. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: var(--focus-width) solid var(--focus-ring);
   outline-offset: var(--focus-inset);

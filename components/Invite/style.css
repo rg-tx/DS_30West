@@ -1,0 +1,137 @@
+/* The free review: words on the left, a white sheet folded into five panels on the right.
+   Everything drawn is in --px. It is 1px of the 1440 drawing. Between 721 and 1228 it
+   follows the page column, and past 1440 it follows the window. */
+.invite { --leaf-2: 1; --leaf-3: 1; --leaf-4: 1; --leaf-5: 1; overflow: hidden; overflow: clip; background: var(--plane-sand); color: var(--text-primary); }
+.invite-stage {
+  --side: var(--gutter);
+  --start: max(var(--side), (100vw - var(--container)) / 2);
+  --px: max(100vw / 1440, (100vw - 2 * var(--start)) / 1180);
+  /* Where the sheet begins. In a very wide window it stays near the words. */
+  --edge: min(700vw / 14.4, var(--start) + 570 * var(--px));
+  --words: calc(var(--edge) - var(--start) - var(--space-40));
+  --panel: calc(122 * var(--px));
+  --drop: calc(42 * var(--px));
+  --slope: .3443;
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--edge) - var(--start)) calc(5 * var(--panel));
+  padding: calc(84 * var(--px)) 0 calc(78 * var(--px)) var(--start);
+}
+/* Level with the top of the sheet at 1440. In a wider window, where the sheet is taller
+   than the words, they stand at its middle. */
+.invite-words { align-self: center; max-width: var(--words); margin-block-end: calc(20 * var(--px)); }
+/* 78px on desktop and 44px on a phone, as wide as the column allows. */
+.invite h2 { font: var(--text-page-title); font-size: min(var(--words) / 6.55, clamp(2.75rem, 6vw, 4.875rem)); letter-spacing: var(--tracking-title); white-space: nowrap; }
+.invite-words p { max-width: 18.4em; margin-block-start: var(--space-32); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: wrap; }
+.invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-18) var(--space-28); margin-block-start: var(--space-40); }
+
+/* The sheet. Each panel is a flat strip, leaned up or down so its edges meet its
+   neighbours. --leaf-2 to --leaf-5 say how far each panel is open: 0 is shut, 1 is as
+   drawn. A shut panel is thin and steep, so the leaflet starts as its first page with
+   the others folded behind. As it opens, everything to its right moves along with it. */
+@property --leaf-2 { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --leaf-3 { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --leaf-4 { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --leaf-5 { syntax: "<number>"; inherits: true; initial-value: 1; }
+.invite-sheet {
+  /* How wide each panel is, then how steep. */
+  --w2: calc(.05 + .95 * var(--leaf-2)); --w3: calc(.05 + .95 * var(--leaf-3)); --w4: calc(.05 + .95 * var(--leaf-4)); --w5: calc(.05 + .95 * var(--leaf-5));
+  --s2: calc(1.5 - .5 * var(--leaf-2)); --s3: calc(1.5 - .5 * var(--leaf-3)); --s4: calc(1.5 - .5 * var(--leaf-4)); --s5: calc(1.5 - .5 * var(--leaf-5));
+  /* Where each fold stands, across and down. */
+  --x2: 1; --x3: calc(var(--x2) + var(--w2)); --x4: calc(var(--x3) + var(--w3)); --x5: calc(var(--x4) + var(--w4)); --x6: calc(var(--x5) + var(--w5));
+  --y2: 1; --y3: calc(var(--y2) - var(--s2)); --y4: calc(var(--y3) + var(--s3)); --y5: calc(var(--y4) - var(--s4)); --y6: calc(var(--y5) + var(--s5));
+  position: relative;
+  min-height: calc(472 * var(--px));
+  margin-block-start: calc(6 * var(--px));
+}
+/* The shade runs from the foot of the sheet to the edge of the section, at the angle of
+   every other shadow. Its right side follows the last fold. */
+.invite-shade {
+  --right: calc(var(--x6) * var(--panel));
+  --foot: calc((1 + var(--y6)) * var(--drop));
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2 * var(--drop));
+  width: 100vw;
+  height: 100vw;
+  background: var(--plane-sand-shade);
+  clip-path: polygon(1px 0, calc(var(--right) - 1px) 0, var(--right) var(--foot), calc(var(--right) + 100vw) calc(var(--foot) + 100vw * var(--sun-y) / var(--sun-x)), 100vw calc(var(--drop) + 100vw * var(--sun-y) / var(--sun-x)), 0 var(--drop));
+}
+/* Each panel runs a pixel under the next one, so no seam shows at the fold. */
+.invite-panel {
+  --lean: var(--slope);
+  position: absolute;
+  inset: 0 auto var(--drop) 0;
+  width: calc(var(--panel) + 1px);
+  background: var(--surface-field);
+  transform-origin: 0 0;
+  transform: translate(calc(var(--x, 0) * var(--panel)), calc(var(--y, 0) * var(--drop))) matrix(var(--wide, 1), calc(var(--lean) * var(--steep, 1)), 0, 1, 0, 0);
+}
+.invite-panel:nth-child(odd) { --lean: calc(-1 * var(--slope)); background: var(--plane-concrete); }
+.invite-panel:nth-child(3) { --x: var(--x2); --y: var(--y2); --wide: var(--w2); --steep: var(--s2); --open: var(--leaf-2); }
+.invite-panel:nth-child(4) { --x: var(--x3); --y: var(--y3); --wide: var(--w3); --steep: var(--s3); --open: var(--leaf-3); }
+.invite-panel:nth-child(5) { --x: var(--x4); --y: var(--y4); --wide: var(--w4); --steep: var(--s4); --open: var(--leaf-4); }
+.invite-panel:last-child { width: var(--panel); --x: var(--x5); --y: var(--y5); --wide: var(--w5); --steep: var(--s5); --open: var(--leaf-5); }
+/* A number leans the other way, so it stands straight once its panel is open. On a shut
+   panel, seen edge on, there is nothing to read. */
+.invite-panel b {
+  position: absolute;
+  inset: 27.44% 0 auto;
+  padding-inline-start: calc(var(--panel) * .213);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(var(--panel) * 1.05);
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  transform-origin: 0 0;
+  transform: matrix(1, calc(-1 * var(--lean)), 0, 1, 0, 0);
+  opacity: calc(99 * var(--open, 1));
+}
+.invite-panel:nth-child(odd) b { inset-block-start: calc(27.44% - var(--drop)); }
+
+/* On phones, and with large text, the words stand over the sheet. Here --px is 1px of the
+   390 drawing. */
+@container edition (width <= max(720px, 90rem - 720px)) {
+  .invite-stage {
+    --px: min(100vw / 390, 1.85px);
+    --words: calc(100vw - 2 * var(--start));
+    --panel: calc(70 * var(--px));
+    --drop: calc(22 * var(--px));
+    --slope: .3143;
+    display: block;
+    padding: calc(44 * var(--px)) var(--start) calc(50 * var(--px));
+  }
+  .invite-words { margin: 0; }
+  .invite h2 { font-size: min(13.4vw, 1.84rem + 3.74vw); line-height: .955; }
+  .invite-words p { margin-block-start: var(--space-20); }
+  .invite-actions { flex-direction: column; align-items: start; margin-block-start: var(--space-24); }
+  .invite-sheet { width: calc(5 * var(--panel)); min-height: 0; height: calc(244 * var(--px)); margin-block-start: var(--space-32); }
+  .invite-panel b { inset-block-start: 27.03%; padding-inline-start: calc(var(--panel) * .2); font-size: calc(var(--panel) * 1.057); }
+  .invite-panel:nth-child(odd) b { inset-block-start: calc(27.03% - var(--drop)); }
+}
+@media (max-width: 560px) { .invite-stage { --side: var(--gutter-phone); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The leaflet is pulled open from the left. The next panel starts before the last one is
+     done, so it reads as one steady pull. The section holds the time because it has no size
+     in vw: Safari drops a move when the window changes and the moving part is sized in vw. */
+  .invite {
+    transition: --leaf-2 var(--move-arrive) var(--ease-swing), --leaf-3 var(--move-arrive) var(--ease-swing) var(--move-beat),
+      --leaf-4 var(--move-arrive) var(--ease-swing) calc(2 * var(--move-beat)), --leaf-5 var(--move-arrive) var(--ease-swing) calc(3 * var(--move-beat));
+  }
+  .invite[data-waiting] { --leaf-2: 0; --leaf-3: 0; --leaf-4: 0; --leaf-5: 0; transition: none; }
+}
+/* Without the sand behind it, a white panel needs its edge drawn. */
+@media (forced-colors: active) {
+  .invite-sheet { forced-color-adjust: none; }
+  .invite-panel { outline: var(--stroke-hair) solid CanvasText; }
+  .invite-shade { display: none; }
+}
+@media print {
+  .invite { --leaf-2: 1 !important; --leaf-3: 1 !important; --leaf-4: 1 !important; --leaf-5: 1 !important; transition: none !important; }
+  /* A little smaller, so the words and the sheet share one page. */
+  .invite { break-inside: avoid; }
+  @container edition (width <= 720px) { .invite-stage { --px: 1.4px; } }
+  .invite-panel { outline: var(--stroke-hair) solid var(--line-control); print-color-adjust: exact; }
+  .invite-shade { display: none; }
+}

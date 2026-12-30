@@ -25,16 +25,19 @@ It starts from one picture, the stairway in Our firm. Light comes from the upper
 | Part | What it does |
 | --- | --- |
 | [Base](components/Base/README.md) | The page column, the twelve columns and the flat color with a shadow across it |
-| [Controls](components/Controls/README.md) | Button, link and field, with one shared answer |
+| [Controls](components/Controls/README.md) | Button, link and field. Letters roll when you point at a button or link |
 | [Site chrome](components/SiteChrome/README.md) | The menu and the big wordmark at the foot |
 | [Compass](components/Compass/README.md) | The opening |
 | [Scene](components/Scene/README.md) | A photograph in layers with a title between them |
-| [Our firm](components/Firm/README.md) | The stairway, and what we do |
-| [Principles](components/Principles/README.md) | Three walls, three ideas |
-| [Intake story](components/Intake/README.md) | From up to 48 hours to 5 minutes, drawn to scale |
-| [How we work](components/Method/README.md) | Three white steps |
+| [Our firm](components/Firm/README.md) | The stairway, and one sentence cut from a sunlit wall |
+| [It shouldn’t all rest on you](components/Rest/README.md) | A beam on one thin column, then on three more |
+| [How we help](components/Principles/README.md) | Three walls, with one principle written on each |
+| [The example](components/Intake/README.md) | From up to 48 hours to 5 minutes, drawn to scale |
+| [What to expect](components/Method/README.md) | Three white steps |
 | [Cash pressure](components/SurveyChart/README.md) | One gauge and a question |
-| [Our team](components/Office/README.md) | A poster of one person |
+| [Our team](components/Office/README.md) | Three people, each standing in a blue opening |
+| [Our partners](components/Partners/README.md) | Mach AI, its founders and one photo that runs off the page |
+| [Free review](components/Invite/README.md) | A folded sheet that offers a free website review |
 | [Contact](components/ConversationBand/README.md) | A sheet of paper standing in front of the city |
 | [Review and credits](components/Review/README.md) | The quiet pages |
 | [Sample report](components/Report/README.md) | What a customer receives |
@@ -49,7 +52,7 @@ The ground of the page is paper. Between the photographs, one large plane at a t
 - Pale green is a small finished mark. Dark green is for step numbers.
 - No section is black.
 
-The order on the homepage is white, sage stairway, sand, concrete, yellow, concrete with sky, sage, white. Two sections in a row never share a ground.
+The order on the homepage is white, sage stairway, white, sky, paper and three walls, sand, concrete, yellow, white, white, sand, city and sage, white. Two colored sections in a row never share a ground.
 
 ## Type
 

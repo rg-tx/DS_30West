@@ -7,6 +7,7 @@
     layers: Array.from(scene.querySelectorAll('[data-depth]'), layer => ({
       layer, depth: Number(layer.dataset.depth),
       approach: Number(layer.dataset.approach ?? layer.dataset.depth), offset: null,
+      reads: Boolean(layer.querySelector('p')),
     })).filter(part => part.depth > 0),
   }));
   if (!scenes.length || !('ResizeObserver' in window)) return;
@@ -74,9 +75,16 @@
       // Ease into the available bleed instead of hitting a hard stop.
       // The exit stays linear and the original composition is exact at zero.
       const travel = past < 0 ? item.height * Math.tanh(past / item.height) * .6 : past;
+      // A layer with a negative approach waits below its place, by that share of the scene's
+      // height, and rises as the scene comes up. It slows down before it stops.
+      const away = Math.max(0, Math.min(1, -past / (item.height * .6)));
+      const low = item.height * away * away * (3 - 2 * away);
       for (const part of item.layers) {
         const depth = past < 0 ? part.approach : part.depth;
-        const y = Math.max(travel * depth, -part.spare).toFixed(2);
+        let y = depth < 0 ? low * -depth : Math.max(travel * depth, -part.spare);
+        // Words land on whole pixels of the screen, so they stay sharp wherever you stop.
+        if (part.reads) y = Math.round(y * devicePixelRatio) / devicePixelRatio;
+        y = y.toFixed(2);
         if (y === part.offset) continue;
         part.offset = y;
         part.layer.style.transform = `translateY(${y}px)`;

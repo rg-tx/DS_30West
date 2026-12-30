@@ -1,56 +1,35 @@
 <section class="intake-story" id="case-study" aria-labelledby="case-title" tabindex="-1">
+    <!-- One sheet of paper, one scale. Its top edge is 48 hours, a stripe for each. Its foot is 5 minutes. -->
     <div class="intake-wall" data-intake-story>
-      <div class="intake-plane"></div>
-      <div class="intake-field">
-        <div class="intake-top">
-          <div>
-            <p class="intake-principle"><span>01</span> Optimization</p>
-            <h2 id="case-title"><span>The job was waiting</span> <span>on paperwork.</span></h2>
+      <p class="intake-kind"><span>One example of optimization:</span> <span>an aerospace repair shop</span></p>
+      <h2 id="case-title"><span>The repair was waiting</span> <span>on paperwork.</span></h2>
+      <div class="intake-picture">
+        <div class="intake-sheet" aria-hidden="true"><i class="sheet-band"></i><i class="sheet-fold"><i class="fold-shade"></i><i class="fold-white"></i><i class="fold-pleats"></i></i></div>
+        <i class="intake-needle" aria-hidden="true"></i>
+        <dl class="intake-times">
+          <div class="intake-was">
+            <dt>Time for a part to reach the person who repairs it</dt>
+            <dd>Up to 48 hours</dd>
+            <dd class="intake-waited">Most of that time, the part sat waiting.</dd>
           </div>
-          <div class="intake-apart">
-            <p><i class="job-box" aria-hidden="true" data-at="box" data-v="grow"><b>Job</b></i> <span>The job waited on a shelf.</span></p>
-            <p><span>Its paperwork waited on a desk.</span> <i class="job-page" aria-hidden="true" data-at="page" data-v="grow"><i></i><i></i><i></i><i></i></i></p>
+          <div class="intake-now">
+            <dt>The same trip now</dt>
+            <dd>5 minutes</dd>
           </div>
-        </div>
-        <!-- One sheet of paper, one scale. Its top edge is 48 hours, a pleat for each. Its foot is 5 minutes. -->
-        <div class="intake-strip">
-          <div class="intake-sheet" aria-hidden="true" data-at="was" data-v="fill"><i class="sheet-band"></i><i class="sheet-fold"><i class="fold-shade"></i><i class="fold-white"></i><i class="fold-pleats"></i><i class="fold-work"></i></i></div>
-          <div class="intake-band">
-            <dl class="intake-time intake-was">
-              <dt>Time to reach the person who does the work</dt>
-              <dd>Up to 48 hours</dd>
+        </dl>
+        <p class="intake-how">One person photographs the part and its paperwork. AI fills in the form. The same person checks everything on it.</p>
+        <p class="intake-yours">This is just one example. In your business, it might be a quote, an approval or an invoice that sits and waits.</p>
+        <details class="intake-more">
+          <summary class="w30-link">See what changed, step by step <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m5 9 7 7 7-7"/></svg></summary>
+          <div class="intake-changed">
+            <p>Before, three teams handled each job, one after another. Now the person who opens the box photographs the part and its paperwork. AI fills in the work order, and that same person checks every field.</p>
+            <dl class="intake-results">
+              <div><dt>of the shop’s work came in this way within weeks</dt><dd>90%</dd></div>
+              <div><dt>intakes so far, and none lost</dt><dd>7,341</dd></div>
             </dl>
-            <p class="intake-hour"><b>About 1 hour of handling and paperwork,</b> by three teams. The rest was waiting.</p>
           </div>
-          <i class="intake-sliver" aria-hidden="true"></i>
-        </div>
-        <div class="intake-end">
-          <dl class="intake-time intake-now">
-            <dt data-at="now" data-v="show">The same trip now, on the same scale</dt>
-            <dd data-at="now" data-v="grow">5 minutes</dd>
-          </dl>
-          <div class="intake-job" data-at="job" data-v="grow">
-            <p class="job-ready" data-at="ready" data-v="fill">Ready to start</p>
-            <div class="job-both" aria-hidden="true"><i class="job-box" aria-hidden="true"><b>Job</b></i><i class="job-page" data-at="both" data-v="meet"><i></i><i></i><i></i><i></i></i></div>
-            <div class="job-how">
-              <p>Now, one person</p>
-              <ul role="list"><li data-at="tick-1" data-v="tick">photographs both</li><li data-at="tick-2" data-v="tick">lets AI fill in the form</li><li data-at="tick-3" data-v="tick">checks every field</li></ul>
-            </div>
-          </div>
-          <button class="replay" type="button" hidden>Replay</button>
-        </div>
+        </details>
+        <p class="intake-credit">Reed Garrett built this system at Mach AI.</p>
       </div>
-      <div class="intake-pull" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1v15.5l4.2-3.9 2.7 6.1 2.6-1.1-2.6-6h5.6z"/></svg></div>
-    </div>
-    <div class="w30-wrap w30-grid intake-note">
-      <div class="note-ask">
-        <p class="note-lead">Where do jobs wait in your business?</p>
-        <p>It might be a quote waiting to be typed up, an order waiting for approval or an invoice waiting to go out.</p>
-      </div>
-      <p class="note-detail">This example comes from an aerospace repair shop. Three teams handled each job, one after another, before a technician could start. Now the person who opens the box photographs the part and its paperwork. AI reads the paperwork and fills in the work order, and that same person checks every field. Built by Reed Garrett at Mach.AI.</p>
-      <dl class="note-figures">
-        <div><dt>of the shop’s work came in this way within weeks</dt><dd>90%</dd></div>
-        <div><dt>intakes so far, and none lost</dt><dd>7,341</dd></div>
-      </dl>
     </div>
   </section>

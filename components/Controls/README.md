@@ -1,18 +1,25 @@
 # Controls
 
-Button, link and field. They share one answer, so everything you can press feels like one family.
+Button, link and field. Buttons and links share one answer, so everything you can press feels like one family. A field answers with the line you write on.
 
-**Move:** One line draws from left to right when you point at a control or reach it by keyboard. It takes 220ms.
+**Move:** The letters of a button or a link roll up one after another when you point at it or reach it by keyboard. Each letter takes 600ms and starts 26ms after the one before. An arrow slides through once with them.
 
 **Used on:** every page
 
 - One filled button per section. Anything else is a link.
+- Write the words and the arrow as usual. `script.js` adds the roll when the page loads, to `w30-button`, `w30-link`, and a plain link in `main` or a `dialog`. Do not write the letters into the page.
+- The real words stay in the page. They hold the size, and they are what people hear, copy and find. The letters that roll are hidden from screen readers.
+- A control with more than one piece of text, or a link longer than 30 characters, does not roll. Its line gets heavier.
+- The roll is off for reduced motion, on a touch screen and in high contrast, and on pages that do not load `30west.js`. There the line under a link gets heavier and the words of a button get an underline, at once.
+- A link has a line under it at rest. Red is never the answer to a pointer.
+- An arrow leaves the way it points. A link to `#top` sends its arrow up.
+- `aria-current` in the menu is a heavier line in ink under the name.
 - A field is a ruled line, like a paper form. Its label is always visible above it.
+- A text field you are in has no box around it. The cursor is there, and the line is about three times as thick. It grows into the field, so nothing moves.
 - Wrap a select in `w30-select`, which draws the arrow.
-- An error starts with the red needle and says what to do, in ink. Red is never used for words.
-- A plain link inside a sentence gets the same line without a class.
+- An error starts with the red needle and says what to do, in ink. The line of that field is red, also while you are in it. Red is never used for words.
 - A pressed button or link sets down one pixel.
-- Every focused control shows the ink ring, fields included.
+- Buttons, links, selects, checkboxes and radio buttons show the ink ring to people who use a keyboard. In high contrast, text fields do too.
 - Every control is at least 44px tall to a finger, even when it looks smaller.
 
 The markup in this folder is recorded from the website, and the styles go the other way. See [AGENTS.md](../../AGENTS.md).

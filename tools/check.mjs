@@ -16,8 +16,8 @@ const styled = new Set([...plain.matchAll(/\.(-?[a-z_][\w-]*)/gi)].map(m => m[1]
 // Names that carry no style: the compass, the site's scripts and the browser tests find things by them.
 const hooks = new Set(['light', 'still', 'gemini-hero', 'gemini-hero-inner', 'gemini-hero-copy', 'north-light', 'w30-compass', 'w30-lede', 'w30-eyebrow', 'w30-actions', 'hook-line', 'hero-copy', 'hero-panel',
   'review-link', 'footer-photo-link', 'lucide', 'lucide-arrow-right', 'lucide-arrow-down', 'lucide-arrow-up',
-  'page-stack', 'work-sheet', 'cs-primary', 'op-office', 'op-photo', 'city-frame', 'study-field']);
-const settings = new Set(['ground', 'shade', 'w', 'cutout', 'n', 'time', 'curve', 'answer', 'shade-from']);
+  'page-stack', 'cs-primary', 'city-frame', 'study-field']);
+const settings = new Set(['ground', 'shade', 'w', 'cutout', 'n', 'time', 'curve', 'shade-from']);
 const allowedSheets = /^\/consulting-assets\/(tokens\.css|30west\.css|compass\/gemini-hero\.css)$/;
 const near = (name, all) => [...all].map(o => [o, distance(name, o)]).sort((a, b) => a[1] - b[1])[0];
 function distance(a, b) {

@@ -79,7 +79,6 @@ const live = (name, html, extra = '') => {
 ${html}
     </div>`;
 };
-const firm = markup('Firm').replace(/ *<!-- Principles goes here[^\n]*-->\n/, '');
 const rest = fs.readdirSync(path.join(root, 'components')).filter(n => fs.existsSync(path.join(root, 'components', n, 'README.md')) && /Not used on the website/.test(read('components', n, 'README.md')));
 
 const page = `<!doctype html>
@@ -144,9 +143,7 @@ ${read('tools/showcase.css').trim()}
   <section class="sys-part" id="sections">
     <div class="w30-wrap"><h2>Sections</h2><p>The homepage from top to bottom. The menu works, the scenes move as you scroll and the gauge takes a choice. The form is only a drawing here and cannot be sent.</p></div>
 ${live('Compass', markup('SiteChrome', 'header.html') + '\n' + markup('Compass').replace(/<h1>([\s\S]*?)<\/h1>/, '<h1 role="presentation">$1</h1>'))}
-${live('Firm', firm)}
-${live('Principles', '<div class="edition">\n' + markup('Principles') + '\n</div>')}
-${['Intake', 'Method', 'SurveyChart', 'Office', 'ConversationBand'].map(n => live(n, markup(n))).join('\n')}
+${['Firm', 'Rest', 'Principles', 'Intake', 'Method', 'SurveyChart', 'Office', 'Partners', 'Invite', 'ConversationBand'].map(n => live(n, markup(n))).join('\n')}
 ${live('SiteChrome', markup('SiteChrome', 'footer.html'))}
   </section>
   <section class="sys-part" id="pages">

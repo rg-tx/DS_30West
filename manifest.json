@@ -37,12 +37,15 @@
     "components/HomePage/process.jpg",
     "components/HomePage/survey-phone.jpg",
     "components/HomePage/survey.jpg",
+    "components/Invite/README.md",
     "components/Method/README.md",
     "components/Offer/README.md",
     "components/Office/README.md",
+    "components/Partners/README.md",
     "components/Plate/README.md",
     "components/Readout/README.md",
     "components/Register/README.md",
+    "components/Rest/README.md",
     "components/Scale/README.md",
     "components/SiteChrome/README.md",
     "components/SiteChrome/desktop.png",
@@ -85,7 +88,7 @@
     {
       "name": "Controls",
       "group": "Controls",
-      "summary": "Button, link and field. They share one answer, so everything you can press feels like one family."
+      "summary": "Button, link and field. Buttons and links share one answer, so everything you can press feels like one family. A field answers with the line you write on."
     },
     {
       "name": "ConversationBand",
@@ -104,7 +107,7 @@
     },
     {
       "name": "Firm",
-      "summary": "The stairway, then what we do in two sentences. Every other section is measured against this one.",
+      "summary": "The stairway, then one sentence that ends in giant letters cut out of a sunlit wall. Every other section is measured against this one.",
       "group": "Sections"
     },
     {
@@ -120,13 +123,18 @@
     },
     {
       "name": "Intake",
-      "summary": "One true example. A job waited up to 48 hours, and now takes 5 minutes, drawn to the same scale.",
+      "summary": "One true example, on one screen. A part waited up to 48 hours, and now it takes 5 minutes, drawn as one sheet of paper.",
       "group": "Sections"
+    },
+    {
+      "name": "Invite",
+      "group": "Sections",
+      "summary": "An offer to review a visitor's website for free, beside a white sheet folded into five numbered panels."
     },
     {
       "name": "Method",
       "group": "Sections",
-      "summary": "A light room, then three white steps climbing out of a concrete floor."
+      "summary": "Three white steps climbing out of a concrete floor, with the title on the wall above the lower two."
     },
     {
       "name": "Offer",
@@ -136,7 +144,12 @@
     {
       "name": "Office",
       "group": "Sections",
-      "summary": "A poster of one person: first name behind them, last name in front."
+      "summary": "Three openings in a white wall, with a person standing in each."
+    },
+    {
+      "name": "Partners",
+      "group": "Sections",
+      "summary": "The company we work with, and one photo of its founders that runs off the right edge."
     },
     {
       "name": "Plate",
@@ -145,7 +158,7 @@
     },
     {
       "name": "Principles",
-      "summary": "Three walls, one inside the other, with one principle painted on each. The same three words are explained below.",
+      "summary": "Three walls, one inside the other, with one principle written on each.",
       "group": "Sections"
     },
     {
@@ -162,6 +175,11 @@
       "name": "Report",
       "summary": "A website review as the customer receives it. It has to print well.",
       "group": "Pages"
+    },
+    {
+      "name": "Rest",
+      "group": "Sections",
+      "summary": "A wide beam, “Your business”, resting on one thin black column, “You”, and on three wide ones."
     },
     {
       "name": "Review",
@@ -181,7 +199,7 @@
     {
       "name": "SiteChrome",
       "group": "Compositions",
-      "summary": "The menu at the top and the wordmark at the foot of the page."
+      "summary": "The bar with the menu at the top, and the wordmark at the foot of the page."
     },
     {
       "name": "SurveyChart",

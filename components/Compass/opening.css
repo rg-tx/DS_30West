@@ -55,20 +55,23 @@
   }
 
   /* Preserve the vertical space the Lab's 4:3 frame and gap occupied.
-     A quarter of the spare height goes above the shot, a quarter above
-     the copy and the remaining half below the actions. */
+     The spare height goes above the shot and above the copy in equal parts.
+     Little is left for below the actions, where there is already padding. */
   [data-gemini-hero] .north-light[data-framing="wide"] {
-    --lab-frame: min(103cqi, 720px, 61svh, max(236px, 112svh - 387px));
-    /* In short landscape views the Lab already fits a smaller frame.
+    /* The last value is the height that five lines of copy leave on a short phone. */
+    --lab-frame: min(103cqi, 720px, 61svh, max(228px, 80svh - 238px));
+    /* On a short phone the compass gives up the paper around it before its own size.
+       In short landscape views the Lab already fits a smaller frame.
        Never enlarge that shot or pull its upper edge toward the header. */
     --wide-frame: min(var(--lab-frame), 82cqi,
-      max(236px, var(--lab-frame) * .85));
+      max(308px, var(--lab-frame) * .85));
     --frame-gap: clamp(var(--space-12), 5svh - 17px, var(--space-32));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 2fr);
+    grid-template-rows: minmax(0, 9fr) auto minmax(0, 9fr) auto minmax(0, 2fr);
     gap: 0;
     justify-items: center;
+    padding-block-end: clamp(var(--space-20), 14svh - 58px, 78px);
   }
   [data-gemini-hero] .north-light[data-framing="wide"] .w30-compass {
     grid-row: 2;
@@ -120,19 +123,28 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 /* The picture stays until the live compass is ready to take its place. */
 .w30-compass canvas, .w30-compass.is-live .still { visibility: hidden; }
 .w30-compass.is-live canvas { visibility: visible; }
-[data-gemini-hero] .hero-copy .w30-lede { letter-spacing: 0; text-wrap: balance; }
+/* Beside the compass, the words stand in the middle of the sheet. */
+@media (min-height: 641px) {
+  @container gemini-hero (min-width: 721px) {
+    [data-gemini-hero] .north-light[data-framing="wide"] { padding-block-end: clamp(44px, 7svh, 84px); }
+  }
+}
+/* The same five lines at every size. */
+[data-gemini-hero] .hero-copy .w30-lede { max-width: 17.4em; font-size: clamp(1.125rem, 5.8cqi, 1.1875rem); line-height: 1.53; letter-spacing: 0; text-wrap: wrap; }
 .hero-copy .w30-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) clamp(16px, 2vw, 30px); margin-block-start: var(--space-34); }
 .hero-copy .w30-actions > .w30-button { width: auto; }
 @media (max-width: 740px) {
   body { --hero-header: calc(var(--tap-target) + 2 * var(--space-8) + var(--stroke-hair)); }
 }
-@media (max-width: 560px) {
-  .hero-copy .w30-actions { margin-block-start: var(--space-22); }
-  [data-gemini-hero] .hero-copy .w30-lede { max-width: 29ch; font-size: 1.125rem; line-height: 1.375; }
+@media (max-width: 720px) {
+  [data-gemini-hero] .hero-copy .w30-lede { font-size: clamp(1rem, min(2.57svh, 5.25vw), 1.125rem); line-height: 1.375; }
 }
-/* Short phones put the second link on its own row. Keep it on the first screen. */
+@media (max-width: 560px) {
+  .hero-copy .w30-actions { margin-block-start: clamp(var(--space-14), 8svh - 31px, var(--space-22)); }
+}
+/* The narrowest phones keep both links in one row, so both stay on the first screen. */
 @media (max-width: 359px) {
-  .hero-copy .w30-actions { margin-block-start: clamp(var(--space-10), 50svh - 320px, var(--space-22)); }
+  .hero-copy .w30-actions > .w30-button { padding-inline: var(--space-18); }
 }
 /* A live canvas prints blank. Paper gets the picture. */
 @media print {

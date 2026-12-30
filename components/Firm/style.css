@@ -1,8 +1,57 @@
-/* Our firm: the stairway, then what we do in two sentences. */
-.firm-intro { align-items: start; row-gap: var(--section-gap); padding-block: var(--section-pad); }
-.firm-lead { grid-column: 5 / -1; max-width: 12em; margin-inline-start: var(--hang); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
-.firm-detail { grid-area: 1 / 1 / auto / 5; max-width: 19em; padding-block-start: var(--space-16); border-block-start: var(--stroke-hair) solid currentColor; text-wrap: balance; }
-@container edition (width <= max(760px, 47.5rem)) {
-  .firm-lead { grid-column: 1 / -1; }
-  .firm-detail { grid-area: 2 / 1 / auto / -1; max-width: 28em; padding: 0; border: 0; }
+/* Our firm: the stairway, then one sentence on white that ends in giant letters. */
+.firm-words { padding-block-end: calc(var(--section-pad) * .18); background: var(--surface-field); }
+.firm-intro { padding-block: var(--section-pad); }
+.firm-lead { grid-column: 1 / -1; font: var(--text-page-title); line-height: 1.0625; letter-spacing: var(--tracking-title); text-wrap: wrap; }
+.firm-lead > span { display: block; max-width: 14.6em; }
+.firm-detail { grid-column: 5 / -1; max-width: 28.2em; margin-block-start: var(--space-28); font: var(--text-page-copy); line-height: 1.46; letter-spacing: var(--tracking-copy); }
+
+/* The end of the sentence, cut out of a photograph of the green wall. Two lines at every
+   width: the letters fill the page column, and grow past its right side once the window is
+   wider than the drawing. The padding keeps the tail of the y whole. */
+.firm-lead > .built-words {
+  --light: 0em;
+  --wall: image-set(url("/consulting-assets/photography/layers/built-wall-1600.webp") 1x, url("/consulting-assets/photography/layers/built-wall.webp") 2x);
+  width: max-content;
+  max-width: none;
+  padding-block-end: .164em;
+  /* Ink shows if the picture does not load. */
+  background-color: var(--text-primary);
+  /* The ribs are upright, so moving the picture up or down moves only the edge of the
+     sunlight. Two taller copies stand behind it: one fills what it uncovers below, and
+     one, stretched until it is plain ribs in shade, what it uncovers above. */
+  background-image: var(--wall), var(--wall), var(--wall);
+  background-position: 0 var(--light), 0 var(--light), 0 calc(var(--light) - 1.37em);
+  background-size: 5.48em 2.192em, 5.48em 2.4em, 5.48em 20em;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: calc(min(100cqi - 2 * var(--gutter), max(var(--container), 50cqi + 460px)) / 5.388);
+  line-height: .9315;
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
 }
+/* Its own layer while it is on screen, so the light repaints these letters and nothing else. */
+.built-words.is-moving { will-change: transform; }
+
+@container edition (width <= max(720px, 45rem)) {
+  .firm-lead { font: var(--text-page-lead); line-height: 1.095; letter-spacing: var(--tracking-lead); }
+  .firm-detail { grid-column: 1 / -1; max-width: 19.9em; margin-block-start: var(--space-14); }
+}
+/* A tablet, or a phone on its side. */
+@media (max-width: 960px) {
+  .firm-lead > .built-words { --wall: image-set(url("/consulting-assets/photography/layers/built-wall-1200.webp") 1x, url("/consulting-assets/photography/layers/built-wall-1600.webp") 2x); }
+}
+@media (max-width: 560px) {
+  .firm-lead > .built-words {
+    --wall: image-set(url("/consulting-assets/photography/layers/built-wall-800.webp") 2x, url("/consulting-assets/photography/layers/built-wall-1200.webp") 3x);
+    padding-block-end: .18em;
+    background-size: 5.56em 2.227em, 5.56em 2.4em, 5.56em 20em;
+    font-size: calc((100cqi - 2 * var(--gutter-phone)) / 5.424);
+    line-height: .94;
+  }
+}
+/* Paper and high contrast get plain letters. The browser would put a plate behind these,
+   and it would cover the line above, so they take the reader's color without one. */
+@media print { .firm-lead > .built-words { background: none; color: inherit; } }
+@media (forced-colors: active) { .firm-lead > .built-words { background: none; color: CanvasText; forced-color-adjust: none; } }

@@ -1,8 +1,10 @@
-/* How we work: three white steps on a concrete floor. */
-/* Three white steps climb out of the floor of the room, left to right like the
-   stairway in Our firm. Scene/script.js starts them level and lifts them with the
-   scroll. Without it, or with reduced motion, they stand in place. */
-.stair-ground { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background: var(--plane-concrete); }
+/* What to expect: three white steps on a concrete floor. */
+/* The steps climb from left to right, like the stairway in Our firm. Scene/script.js starts
+   them low and lifts them with the scroll. Without it, or with reduced motion, they stand in place. */
+.stair-ground { position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--plane-concrete); }
+/* The title stands on the wall over the two lower steps. */
+.stair-ground > * { grid-area: 1 / 1; }
+.stair-ground h2 { align-self: start; margin-block-start: clamp(var(--space-40), 4.45vw, 64px); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
 .stair-steps {
   --rise: var(--step-rise);
   --climb: 1;
@@ -13,39 +15,38 @@
   padding: var(--space-56) 0 0;
 }
 .stair-step {
+  --side: clamp(var(--space-20), 2.78vw, var(--space-40));
   --up: calc(2 - var(--n));
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-rows: auto auto 1fr;
   align-content: start;
-  gap: var(--space-22);
+  gap: clamp(var(--space-16), 1.6vw, 23px);
   margin-block-start: calc(var(--up) * var(--rise));
-  padding: var(--space-32) var(--space-40) var(--section-pad) 0;
-  background: var(--surface-field);
+  padding: clamp(var(--space-40), 5.14vw, 74px) var(--side) clamp(var(--space-56), 8.55vw, 123px) 0;
   transform: translateY(calc((1 - var(--climb)) * var(--n) * var(--rise)));
 }
 .stair-step:nth-child(1) { --n: 0; } .stair-step:nth-child(2) { --n: 1; } .stair-step:nth-child(3) { --n: 2; }
-/* The outer steps run to the edges of the window. */
-.stair-step::before { content: ""; position: absolute; z-index: -1; inset: 0; background: inherit; }
+.stair-step + .stair-step { padding-inline-start: var(--side); }
+/* The white of a step. The outer steps run to the edges of the window. */
+.stair-step::before { content: ""; position: absolute; z-index: -1; inset: 0 -1px 0 0; background: var(--surface-field); }
 .stair-step:first-child::before { inset-inline-start: -50vw; }
 .stair-step:last-child::before { inset-inline-end: -50vw; }
-.stair-step { isolation: isolate; }
-.stair-step + .stair-step { padding-inline-start: var(--space-40); }
-.stair-step .index { color: var(--ink-green); font: var(--text-page-label); line-height: 1; letter-spacing: var(--tracking-copy); }
-.stair-step h3 { margin: 0; font: var(--text-page-lead); letter-spacing: var(--tracking-lead); text-wrap: balance; }
-.stair-step p { margin: 0; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: pretty; }
+.stair-step h3 { font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
+.stair-step p { font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: wrap; }
+.stair-step:first-child p { max-width: 10em; }
+
 /* On one column the stairs run down the right edge, each step a little longer. */
-@container edition (width <= max(760px, 47.5rem)) {
-  .stair-steps { --rise: clamp(28px, 11vw, 88px); display: block; padding-block-start: var(--space-40); }
-  .stair-step, .stair-step + .stair-step {
-    margin: 0;
-    padding: var(--space-28) calc(var(--up) * var(--rise)) var(--space-40) 0;
-    background: none;
-    gap: var(--space-14);
-    transform: none;
-  }
-  .stair-step:nth-child(n)::before { background: var(--surface-field); inset-inline: -50vw calc(var(--climb) * var(--up) * var(--rise) - var(--gutter-phone)); }
-  .stair-step:last-child::before { inset-inline-end: -50vw; }
+@container edition (width <= max(720px, 45rem)) {
+  .stair-ground { display: block; }
+  .stair-ground h2 { margin-block-start: 0; padding-block: var(--space-40) var(--space-34); text-indent: -1px; }
+  .stair-steps { --rise: clamp(28px, 11vw, 88px); display: block; padding: 0; }
+  .stair-step, .stair-step + .stair-step { gap: .75rem; margin: 0; padding: var(--space-32) calc(var(--up) * var(--rise)) 36px 0; transform: none; }
+  .stair-step:last-child { padding-block-end: var(--space-56); }
+  .stair-step:nth-child(n)::before { --beside: calc((100% - 100cqi) / 2); inset-inline: var(--beside) calc(var(--beside) + var(--climb) * var(--up) * var(--rise)); }
+  .stair-step:first-child p { max-width: none; }
+  .stair-step:last-child br { display: none; }
 }
 
+@media (forced-colors: active) { .stair-step::before { border: var(--stroke-hair) solid; } }
 @media print { .stair-step { --climb: 1 !important; } }

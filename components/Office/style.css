@@ -1,70 +1,45 @@
-/* Our team: a poster. The first name, the person, then the last name, one in front
-   of the other, so the reader looks into it the way they look into the stairway. */
-.team-scene { --px: calc(100vw / 1440); height: calc(970 * var(--px)); background: var(--plane-concrete); }
-.team-wall { top: 0; left: calc(820 * var(--px)); width: calc(620 * var(--px)); height: calc(970 * var(--px)); overflow: hidden; background: var(--plane-sky); }
-.team-sill { z-index: 2; left: 0; top: calc(796 * var(--px)); width: 100%; height: calc(174 * var(--px)); background: var(--plane-sage); }
-.team-scene h2, .team-words { z-index: 3; }
-.team-scene h2 { top: calc(40 * var(--px)); left: calc(130 * var(--px)); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
-.team-scene .op-name { display: contents; }
-.team-scene .op-name span {
-  position: absolute;
-  left: calc(112 * var(--px));
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: calc(326 * var(--px));
-  line-height: 1;
-  letter-spacing: var(--tracking-title);
-  white-space: nowrap;
-}
-.team-scene .op-name .first { top: calc(96 * var(--px)); }
-.team-scene .op-name .last { z-index: 3; top: calc(664 * var(--px)); left: calc(102 * var(--px)); }
-.team-person { left: calc(700 * var(--px)); top: calc(180 * var(--px)); width: calc(620 * var(--px)); aspect-ratio: 1; }
-.team-person img { position: absolute; inset: 0; width: 100%; }
-/* The same silhouette, thrown on the wall by the sun. */
-.team-person::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--plane-sky-shade);
-  mask: var(--cutout) center / contain no-repeat;
-  transform: translate(calc(var(--sun-x) * 3 * var(--px)), calc(var(--sun-y) * 3 * var(--px)));
-}
-.team-words { top: calc(452 * var(--px)); left: calc(130 * var(--px)); width: calc(560 * var(--px)); display: grid; gap: var(--space-10); }
-.op-role { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
-.op-biog { max-width: 21em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+/* Our team: three openings in a white wall, and a person standing in each. The head rises
+   above the opening. The sides and the foot of the opening cut off the shoulders. */
+.op-office { background: var(--surface-field); }
+.team-wrap { padding-block: var(--section-pad) min(8.05cqi, 116px); }
+.team-wrap h2 { font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.team-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.78cqi, 40px); margin-block-start: min(7.05cqi, 101px); }
+/* 335 of the 407 are the opening. The rest is room for the head. */
+.team-opening { position: relative; aspect-ratio: 367 / 407; overflow: hidden; overflow: clip; }
+.team-wall { position: absolute; inset: auto 0 0; aspect-ratio: 367 / 335; overflow: hidden; overflow: clip; background: var(--plane-sky); }
+/* One pixel past the foot, so no line of wall shows under a coat. */
+.op-photo, .team-wall svg { position: absolute; left: -10%; bottom: -1px; width: 120%; max-width: none; height: auto; }
+/* The same silhouette, thrown on the wall by the sun. The wall is a little wider than it is
+   tall, so the two shares differ to keep the shadow at the angle of the others. */
+.team-wall svg { left: calc(var(--sun-x) * .509% - 10%); bottom: calc(var(--sun-y) * -.557%); fill: var(--plane-sky-shade); }
+.team-words { display: grid; gap: var(--space-4); max-width: 22rem; margin-block-start: var(--space-28); }
+.op-name { font: var(--text-page-intro); line-height: 1.2; letter-spacing: var(--tracking-intro); }
+.op-role, .op-biog { font: var(--text-page-label); line-height: 1.4; letter-spacing: 0; }
+.op-biog { font-weight: 400; text-wrap: wrap; }
 
-@media (max-width: 1100px) and (min-width: 721px) {
-  .team-words { top: calc(430 * var(--px)); }
-  .op-biog { font-size: clamp(1rem, 2vw, 1.375rem); }
+/* Phones: one person in each row, with the words beside the opening. */
+@container edition (width <= max(720px, 45rem)) {
+  .team-wrap { padding-block: var(--space-48) 58px; }
+  .team-row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-48); margin-block-start: 31px; }
+  .team-person { display: grid; grid-template-columns: min(44.7%, 367px) minmax(0, 1fr); column-gap: var(--space-16); align-items: start; }
+  /* Down past the head, to the top of the opening. */
+  .team-words { gap: var(--space-2); margin-block-start: min(8.76cqi - 5px, 70px); }
+  .op-name { font-size: clamp(1.25rem, 3.4cqi, 1.5rem); line-height: 1.3; }
+  .op-role, .op-biog { line-height: 1.375; letter-spacing: var(--tracking-copy); }
 }
-@media (max-width: 720px) {
-  /* The words leave the picture and stand under it. */
-  .team-scene { --px: calc(100vw / 390); height: auto; }
-  .team-scene { display: grid; padding-block-start: calc(488 * var(--px)); }
-  .team-wall { left: calc(150 * var(--px)); width: calc(240 * var(--px)); height: calc(488 * var(--px)); }
-  .team-sill { top: calc(432 * var(--px)); height: calc(56 * var(--px)); }
-  .team-scene h2 { top: calc(30 * var(--px)); left: calc(16 * var(--px)); }
-  .team-scene .op-name span { left: calc(12 * var(--px)); }
-  .team-scene .op-name .first { top: calc(66 * var(--px)); font-size: calc(108 * var(--px)); }
-  .team-scene .op-name .last { top: calc(398 * var(--px)); left: calc(9 * var(--px)); font-size: calc(97 * var(--px)); }
-  .team-person { left: calc(62 * var(--px)); top: calc(118 * var(--px)); width: calc(318 * var(--px)); }
-  .team-person::before { transform: translate(calc(var(--sun-x) * 1.2 * var(--px)), calc(var(--sun-y) * 1.2 * var(--px))); }
-  .team-scene .team-words { position: relative; top: auto; left: auto; width: auto; padding: var(--space-32) var(--gutter) var(--space-48); }
-}
-@media (max-width: 560px) { .team-scene .team-words { padding-inline: var(--gutter-phone); } }
-/* With large text on a wide window the picture stays and the words stand under it. */
-@media (min-width: 721px) and (max-width: 45.01rem) {
-  .team-scene { display: grid; height: auto; padding-block-start: calc(970 * var(--px)); }
-  .team-scene h2 { font-size: calc(56 * var(--px)); }
-  .team-scene .team-words { position: relative; top: auto; left: auto; width: auto; padding: var(--space-32) max(var(--gutter), 9vw) var(--space-48); }
-  .op-biog { font: var(--text-page-copy); }
+/* With large text on a phone the words stand under the person. */
+@container edition (width < 19rem) {
+  .team-person { grid-template-columns: minmax(0, 367px); }
+  .team-words { margin-block-start: var(--space-16); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* He steps up from behind his last name. */
-  .team-person img, .team-person::before { transition: transform var(--move-arrive-wide) var(--ease-arrive); }
-  .team-scene[data-waiting] .team-person img { transform: translateY(22%); }
-  .team-scene[data-waiting] .team-person::before { transform: translateY(22%); }
+  /* Each person rises from behind the foot of the opening, one beat after the last. */
+  .team-person:not([data-waiting]) :is(.op-photo, .team-wall svg) { transition: transform var(--move-arrive-wide) var(--ease-arrive) calc(var(--turn, 0) * var(--move-beat)); }
+  .team-person[data-waiting] :is(.op-photo, .team-wall svg) { transform: translateY(100%); }
+  @container edition (width > max(720px, 45rem)) {
+    .team-person:nth-child(2) { --turn: 1; }
+    .team-person:nth-child(3) { --turn: 2; }
+  }
 }
-@media (forced-colors: active) { :is(.team-wall, .team-sill, .team-person) { forced-color-adjust: none; } }
-/* Without its color the shadow prints as a white patch over his first name. */
-@media print { .team-person::before { display: none; } }
+@media (forced-colors: active) { .team-wall { forced-color-adjust: none; } }
+@media print { .team-wall { print-color-adjust: exact; } .team-person { break-inside: avoid; } }

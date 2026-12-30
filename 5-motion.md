@@ -10,15 +10,19 @@ Movement has a job here: it shows how something works. A needle finds its number
 
 | Section | Its one move | Time | Curve |
 | --- | --- | --- | --- |
-| Our firm, Principles | Layers separate as you scroll | yours | none |
-| Intake story | A sheet 48 hours wide is laid out, one person does the job, and the sheet folds up to 5 minutes | under 5 seconds | several, below |
-| How we work | Three steps rise into place as you scroll | yours | none |
+| Our firm | Layers separate as you scroll, then the sunlight climbs across the large words | yours | none |
+| It shouldn’t all rest on you | The beam leans on one thin column, then three columns rise and lift it level | `move-arrive` each, one `move-beat` apart | `ease-arrive` |
+| How we help | Three walls slide past each other as you scroll, each carrying its words | yours | none |
+| The example | A sheet 48 hours wide is laid out, then folds up to 5 minutes | a little over 3 seconds | several, below |
+| What to expect | Three steps rise into place as you scroll | yours | none |
 | Cash pressure | The needle travels from zero to the number | `move-arrive-wide` | `ease-land` |
-| Our team | Travis rises once from behind the sill, when you can see it happen | `move-arrive-wide` | `ease-arrive` |
+| Our team | Each person rises once from behind the foot of their opening, one after another | `move-arrive-wide`, one `move-beat` apart | `ease-arrive` |
+| Our partners | The photo slides left once into its line | `move-arrive-wide` | `ease-arrive` |
+| Free review | A folded sheet is pulled open from the left, one panel after another | four of `move-arrive`, one `move-beat` apart | `ease-swing` |
 | Contact | The sheet stands up and its shadow runs out | `move-arrive-wide` | `ease-arrive` |
 | Footer | The needle swings from north to 30° west | `move-arrive-wide` | `ease-land` |
 
-**3. Answers.** When you point at a control or reach it by keyboard, one line draws from left to right in `move-answer`. Every link, button and field uses the same line.
+**3. Answers.** When you point at a button or a link, or reach it by keyboard, its letters roll up one after another and its arrow slides through once. Where nothing should move, the line under it gets heavier at once. A text field answers with its cursor and a heavier line.
 
 The compass is the one thing that keeps moving by itself. Nothing else loops.
 
@@ -28,11 +32,13 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 
 | What is happening | Time | Curve |
 | --- | --- | --- |
-| A control answers | `move-answer` 220ms | `ease-arrive` |
-| A mark appears | `move-fade` 160ms | `ease` |
+| A letter rolls | `motion-roll` 600ms, 26ms apart (`motion-stagger`) | `ease-spring` |
+| An arrow slides through | `motion-swap` 500ms | `ease-settle` |
+| A small mark answers | `move-answer` 220ms | `ease-arrive` |
 | A small panel opens | `move-frame` 320ms | `ease-frame` |
 | A line draws | `move-draw` 420ms | `ease-arrive` |
 | A sheet grows from its base | `move-arrive` 560ms | `ease-arrive` |
+| A folded sheet opens | `move-arrive` 560ms for each panel | `ease-swing` |
 | A result lands | `move-land` 520ms | `ease-land` |
 | A wait passes | `move-wait` 900ms | steady |
 | A wait folds up | `move-squeeze` 1300ms | each pleat eases in and out |

@@ -1,0 +1,51 @@
+/* Our partners: who they are on the page column, and one photo that runs off the right edge. */
+.partners { background: var(--surface-field); }
+.partners-layout {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 367fr) minmax(0, 773fr);
+  gap: var(--space-48) clamp(20px, 2.78cqi, 40px);
+  padding-block: var(--section-pad);
+}
+.partners-words { display: grid; justify-items: start; align-content: start; gap: var(--space-16); }
+/* One word on each line. */
+.partners-words h2 { width: min-content; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+/* The file has space around the mark, so it moves left to line up with the words. */
+.partners-mark { margin: var(--space-24) 0 var(--space-4) -3px; }
+.partners-mark img { width: clamp(184px, 16cqi, 230px); max-width: none; }
+.partners-about { max-width: 17.5em; font: var(--text-page-label); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-wrap: wrap; }
+.partners-words .w30-link { font: var(--text-page-label); }
+.partners-founders { display: grid; gap: var(--space-4); padding-block-end: var(--space-4); }
+.partners-founders p { font: var(--text-page-label); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+.partners-founders ul { margin: 0; padding: 0; list-style: none; font: var(--text-page-intro); line-height: 1.2; letter-spacing: var(--tracking-intro); }
+
+/* The frame runs from its column to the edge of the window. It is never lower than the
+   whole photo, and it grows with the words beside it. */
+.partners-photo { grid-area: 1 / 2 / span 2; position: relative; display: grid; min-height: min(50.3cqi, 724px); margin-inline-end: calc((min(100cqi - 2 * var(--gutter), var(--container)) - 100cqi) / 2); overflow: hidden; overflow: clip; }
+.partners-photo::before { content: ""; padding-block-start: 74.9%; }
+.partners-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* A narrow frame moves toward the man on the right, so all three faces stay whole. */
+@container edition (width <= 1000px) { .partners-photo img { object-position: 55% 45%; } }
+
+/* Phones: the photo stands between the words and the names, from edge to edge. */
+@container edition (width <= max(720px, 45rem)) {
+  .partners-layout { grid-template: none / minmax(0, 1fr); row-gap: 0; padding-block: var(--space-40) var(--space-56); }
+  .partners-words { gap: var(--space-14); padding-block-end: 26px; }
+  .partners-words h2 { width: auto; }
+  .partners-mark { margin-block: 0; }
+  .partners-mark img { width: 184px; }
+  .partners-words .w30-link { margin-block-start: 3px; }
+  .partners-about { max-width: 34em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
+  .partners-photo { grid-area: auto; min-height: 0; max-height: 724px; margin-inline: calc((100% - 100cqi) / 2); }
+  .partners-photo::before { padding-block-start: 69.23%; }
+  .partners-founders { gap: var(--space-2); padding-block: var(--space-18) 0; }
+  .partners-founders p { line-height: 1.375; letter-spacing: var(--tracking-copy); }
+  .partners-founders ul { line-height: 1.27; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The photo slides in from the edge of the window and stops on its line. */
+  .partners-photo:not([data-waiting]) img { transition: transform var(--move-arrive-wide) var(--ease-arrive); }
+  .partners-photo[data-waiting] img { transform: translateX(8%); }
+}
+/* The mark is black, so it keeps its white ground. */
+@media (forced-colors: active) { .partners-mark img { forced-color-adjust: none; background: var(--surface-field); } }
+@media print { .partners-photo { break-inside: avoid; } }

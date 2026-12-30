@@ -26,7 +26,7 @@
 .report .overview, .report .section, .report .finding { margin-block-start: var(--section-pad); }
 .report :is(.overview, .section) h2 { margin-block-end: var(--space-28); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
 .report .index { margin: 0; padding: 0; list-style: none; border-block-end: var(--stroke-hair) solid var(--ink-900); }
-.report .index a { --line-ink: var(--accent); display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); box-shadow: none; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
+.report .index a { display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); box-shadow: none; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 .report .index-title { font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
 .report .index small { display: block; margin-block-start: var(--space-4); color: var(--text-muted); font: var(--text-page-small); }
 .report .n { color: var(--ink-green); font: var(--text-page-label); font-variant-numeric: tabular-nums; }

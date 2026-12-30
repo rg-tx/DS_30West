@@ -1,0 +1,146 @@
+/* It shouldn’t all rest on you: a wide beam on one thin column, then on three more. */
+/* Safari follows the rising columns when a link lands below them, so it may not scroll with them. */
+.rest { overflow: hidden; overflow: clip; overflow-anchor: none; background: var(--plane-sky); }
+/* --px is one pixel of the drawing, whose page column is 1180 wide. Title and beam start
+   at the page column. Past 1440 the whole scene grows with the window instead.
+   --fall is how far below its shape a shadow lands on the wall, --floor-fall on the floor. */
+.rest > * {
+  --edge: max(var(--gutter), min(100cqi * 130 / 1440, (100cqi - var(--container)) / 2));
+  --px: calc((100cqi - 2 * var(--edge)) / 1180);
+  --fall: calc(34 * var(--px));
+  --floor-fall: calc(17 * var(--px));
+  --run: calc(var(--fall) * var(--sun-x) / var(--sun-y));
+  --floor-run: calc(var(--floor-fall) * var(--sun-x) / var(--sun-y));
+}
+
+.rest-head {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 723fr 457fr;
+  align-items: start;
+  align-content: start; /* Safari adds the padding to the minimum height without this. */
+  min-height: calc(420 * var(--px));
+  padding: calc(84 * var(--px)) var(--edge) var(--space-56);
+}
+/* White passes on this blue only because it is large. */
+.rest-head h2 {
+  color: var(--surface-field);
+  font-family: var(--font-body);
+  font-size: calc(104 * var(--px));
+  font-weight: 600;
+  line-height: calc(100 * var(--px));
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+}
+.rest-head p { max-width: max(16.8em, 437 * var(--px)); padding-block-start: calc(8 * var(--px)); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); text-wrap: wrap; }
+
+/* From back to front: shadows on the wall, columns, floor, shadows on the floor, beam. */
+.rest-picture { position: relative; isolation: isolate; }
+.rest-beam {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  height: calc(180 * var(--px));
+  margin-inline: var(--edge) calc(-20 * var(--px));
+  padding: calc(6 * var(--px)) calc(24 * var(--px));
+  background: var(--surface-field);
+  font-size: calc(160 * var(--px));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+}
+/* The beam's shadow hangs from its lower edge, so the two lean together. */
+.rest-picture::before {
+  content: "";
+  position: absolute;
+  inset: calc(180 * var(--px) - 1px) calc(-20 * var(--px)) auto var(--edge);
+  height: calc(var(--fall) + 1px);
+  background: var(--plane-sky-shade);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--run) 100%);
+}
+/* The floor. The columns come up from behind it. */
+.rest-picture::after { content: ""; position: relative; z-index: 1; display: block; height: calc(120 * var(--px)); background: var(--plane-sand); }
+
+/* Every other track is a gap. Larger text widens a column and takes it from the gaps. */
+.rest-columns { display: grid; grid-template-columns: 30fr 76fr 190fr 260fr 52fr 260fr 52fr 260fr; min-height: calc(320 * var(--px)); margin-inline: var(--edge); }
+.rest-columns > p { position: relative; display: grid; grid-column: calc(2 * var(--n)); }
+.rest-columns > :nth-child(1) { --n: 1; } .rest-columns > :nth-child(2) { --n: 2; } .rest-columns > :nth-child(3) { --n: 3; } .rest-columns > :nth-child(4) { --n: 4; }
+.rest-columns span {
+  position: relative;
+  align-content: end;
+  margin-block: -1px; /* Under the beam and behind the floor, so no light gets between them. */
+  padding: 0 0 calc(23 * var(--px)) calc(22 * var(--px));
+  background: var(--plane-concrete);
+  font-size: max(min(1.35rem, 4.6cqi), 30.4 * var(--px)); /* Grows with larger text while it fits. */
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-intro);
+  text-wrap: balance;
+}
+.rest-columns > :first-child span { padding-inline: calc(11 * var(--px)) calc(9 * var(--px)); background: var(--ink-900); color: var(--surface-field); }
+.rest-columns span::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: var(--run);
+  background: var(--plane-sky-shade);
+  clip-path: polygon(0 0, 100% var(--fall), 100% 100%, 0 100%);
+}
+.rest-columns > p::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 100% auto auto 0;
+  width: calc(100% + var(--run) + var(--floor-run));
+  height: var(--floor-fall);
+  background: var(--plane-sand-shade);
+  clip-path: polygon(0 0, calc(100% - var(--floor-run)) 0, 100% 100%, var(--floor-run) 100%);
+}
+
+/* Phones have their own drawing, whose page column is 358 wide. */
+@container edition (width <= 720px) {
+  .rest > * { --edge: var(--gutter); --px: calc((100cqi - 2 * var(--edge)) / 358); --fall: calc(12 * var(--px)); --floor-fall: calc(8 * var(--px)); }
+  .rest-head { padding-block: calc(44 * var(--px)) calc(40 * var(--px)); }
+  .rest-head h2 { margin-inline-start: calc(-1 * var(--px)); font-size: calc(44 * var(--px)); line-height: 1; }
+  .rest-beam { height: calc(78 * var(--px)); padding: calc(5 * var(--px)) calc(10 * var(--px)); font-size: calc(60 * var(--px)); line-height: 1.1; }
+  .rest-picture::before { inset-block-start: calc(78 * var(--px) - 1px); }
+  .rest-picture::after { height: calc(52 * var(--px)); }
+  .rest-columns { grid-template-columns: 10fr 38fr 26fr 84fr 16fr 84fr 16fr 84fr; min-height: calc(224 * var(--px)); }
+  .rest-columns span { padding: 0 calc(7 * var(--px)) calc(13 * var(--px)) calc(9 * var(--px)); font-size: max(min(1rem, 6.2cqi), 16 * var(--px)); line-height: 1.2; letter-spacing: var(--tracking-copy); text-wrap: wrap; }
+  .rest-columns > :first-child span { padding-inline: calc(5 * var(--px)) calc(4 * var(--px)); }
+}
+@container edition (width <= 560px) { .rest > * { --edge: var(--gutter-phone); } }
+/* Phones and larger text settings put the paragraph under the title. */
+@container edition (width <= max(720px, 45rem)) {
+  .rest-head { display: block; min-height: 0; }
+  .rest-head p { max-width: max(18.7em, 320 * var(--px)); padding-block-start: max(.9em, 18 * var(--px)); }
+}
+
+/* It is told once. The beam leans on You alone, about the corner of that column. Then three
+   columns rise, one beat apart, and lift it level. The lean is in two parts, rotate and
+   transform, which add up: the first two columns take away one, the last takes the other. */
+.rest-beam { transform-origin: calc(106 * var(--px)) 100%; }
+.rest-picture::before { transform-origin: calc(106 * var(--px)) 1px; }
+.rest-columns > p::after { transform-origin: 0 0; }
+@container edition (width <= 720px) {
+  .rest-beam { transform-origin: calc(48 * var(--px)) 100%; }
+  .rest-picture::before { transform-origin: calc(48 * var(--px)) 1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rest-picture[data-waiting]::before, .rest-picture[data-waiting] .rest-beam { rotate: 2deg; transform: rotate(1deg); }
+  .rest-picture[data-waiting] .rest-columns > :not(:first-child) span { transform: translateY(101%); }
+  .rest-picture[data-waiting] .rest-columns > :not(:first-child)::after { transform: scaleY(0); }
+  .rest-picture:not([data-waiting])::before, .rest-picture:not([data-waiting]) .rest-beam {
+    transition: rotate var(--move-open) var(--ease-arrive) calc(2 * var(--move-beat)), transform var(--move-arrive) var(--ease-arrive) calc(4 * var(--move-beat));
+  }
+  .rest-picture:not([data-waiting]) .rest-columns span, .rest-picture:not([data-waiting]) .rest-columns > p::after {
+    transition: transform var(--move-arrive) var(--ease-arrive) calc((var(--n) - 1) * var(--move-beat));
+  }
+}
+/* High contrast keeps the picture as drawn, with its own strip of sky above the beam. */
+@media (forced-colors: active) { .rest-picture { border-block-start: var(--space-24) solid var(--plane-sky); background: var(--plane-sky); forced-color-adjust: none; } }
+@media print {
+  .rest-picture { break-inside: avoid; print-color-adjust: exact; }
+  .rest-beam, .rest-picture::before, .rest-columns span, .rest-columns > p::after { transition: none !important; }
+}

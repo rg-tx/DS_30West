@@ -1,14 +1,6 @@
-/* Controls: button, link and field. They share one answer. Point at any of them,
-   or reach it by keyboard, and one line draws from left to right. */
-.w30-button, .w30-link, .w30-input {
-  --line-drawn: 0%;
-  background-image: linear-gradient(var(--line-ink), var(--line-ink));
-  background-position: left bottom;
-  background-repeat: no-repeat;
-  background-size: var(--line-drawn) var(--stroke-answer);
-}
+/* Controls: button, link and field. Point at a button or a link, or reach it by keyboard,
+   and its letters roll up one after another. In a field, the line you write on gets heavier. */
 .w30-button {
-  --line-ink: var(--accent);
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -27,12 +19,11 @@
   cursor: pointer;
 }
 .w30-button:disabled, .w30-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.w30-button[aria-busy="true"] { opacity: 1; cursor: progress; --line-drawn: 100%; }
+.w30-button[aria-busy="true"] { opacity: 1; cursor: progress; }
 .w30-button--quiet { box-shadow: inset 0 0 0 var(--stroke-mark) var(--ink-900); background-color: transparent; color: var(--ink-900); }
 
-/* The line under a link is there at rest. The red one draws over it. */
+/* The line under a link is always there, so it reads as a link before anyone points at it. */
 .w30-link {
-  --line-ink: var(--accent);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -47,14 +38,50 @@
 /* An unseen area makes every link as tall as a fingertip. */
 .w30-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--tap-target); transform: translateY(-50%); }
 :is(.w30-button, .w30-link) svg { flex: none; width: 18px; height: 18px; fill: none; }
+/* A link inside a sentence looks and answers the same way. */
+:where(main, dialog) :where(a:not([class])) { box-shadow: 0 var(--stroke-hair) 0 currentColor; text-decoration: none; }
 
-/* A link inside a sentence, and the small text buttons, answer the same way. */
-:where(main, dialog) :where(a:not([class]), .replay) {
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% var(--stroke-answer) no-repeat;
-  box-shadow: 0 var(--stroke-hair) 0 currentColor;
-  text-decoration: none;
+/* The letter roll. script.js marks a control that can roll with data-roll, and lays a second
+   set of letters over its words, each where the real one stands. They show only while they
+   roll. The words hold the size, and stay what people hear, copy and find. */
+:where([data-roll]) { position: relative; }
+[data-roll] { --roll-time: calc(var(--motion-roll) + var(--letters) * var(--motion-stagger)); }
+[data-roll] .w30-label { transition: -webkit-text-fill-color 0s var(--roll-time); }
+.w30-letters, .w30-arrow + .w30-arrow { display: none; }
+[data-roll] .w30-letters { display: inline; position: absolute; visibility: hidden; white-space: pre; pointer-events: none; transition: visibility 0s var(--roll-time); }
+.w30-letters span { position: absolute; height: var(--drop, 0); clip-path: inset(0 -.25em); }
+.w30-letters span::before, .w30-letters span::after { content: attr(data-letter); display: block; height: 100%; transition: transform var(--motion-roll) var(--ease-spring) calc(var(--i) * var(--motion-stagger)); }
+.w30-letters span::after { position: absolute; top: 100%; left: 0; }
+/* The arrow leaves the way it points, and its copy comes in behind it. */
+[data-roll] svg { --leave: 100% 0; --come: -100% 0; overflow: hidden; }
+[data-roll][href="#top"] svg { --leave: 0 -100%; --come: 0 100%; }
+[data-roll] .w30-arrow { transition: translate var(--motion-swap) var(--ease-settle); }
+[data-roll] .w30-arrow + .w30-arrow { display: inline; translate: var(--come); }
+
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-label { -webkit-text-fill-color: transparent; transition-delay: 0s; }
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-letters { visibility: visible; transition-delay: 0s; }
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-letters span::before,
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-letters span::after { transform: translateY(-100%); }
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-arrow { translate: var(--leave); }
+[data-roll]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) .w30-arrow + .w30-arrow { translate: 0 0; }
+
+/* The plain answer: at once, without a move. It is for a long link, a touch screen, reduced
+   motion, high contrast, and the pages without a script. The line under a link gets heavier. */
+.w30-link[aria-current],
+:is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):is(:focus-visible, :active) { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+/* A button, and a word in the bar at the top, have no line at rest. One appears under the words. */
+.w30-button[aria-busy="true"],
+:is(.w30-button, .editorial-header .w30-link):not([data-roll], :disabled, [aria-disabled="true"]):is(:focus-visible, :active) { text-decoration: underline; text-decoration-thickness: var(--stroke-answer); text-underline-offset: var(--space-8); }
+@media (hover: hover) {
+  :is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):hover { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+  :is(.w30-button, .editorial-header .w30-link):not([data-roll], :disabled, [aria-disabled="true"]):hover { text-decoration: underline; text-decoration-thickness: var(--stroke-answer); text-underline-offset: var(--space-8); }
 }
-:where(main, dialog) :where(a:not([class]), .replay):is(:focus-visible, :active) { background-size: 100% var(--stroke-answer); }
+.editorial-header .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { box-shadow: none; }
+/* In the menu every name stands on a quiet line. Under the section you are in, the line is heavier and in ink. */
+.editorial-header-menu .w30-link[aria-current],
+.editorial-header-menu .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { box-shadow: inset 0 calc(-1 * var(--stroke-answer)) 0 currentColor; text-decoration: none; }
+/* Pressed: it sets down one pixel. */
+:is(.w30-button, .w30-link):active:not(:disabled) { translate: 0 1px; }
 
 .w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
 /* Labels and errors grow with the reader's text size, like the answers they belong to. */
@@ -62,7 +89,7 @@
 .w30-field label span { color: var(--text-muted); font: var(--text-page-small); font-size: .9375em; }
 /* A ruled line to write on, like a paper form. */
 .w30-input {
-  --line-ink: var(--ink-900);
+  --line-ink: var(--line-control);
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -70,10 +97,9 @@
   margin: 0;
   padding: var(--space-10) 0;
   border: 0;
-  border-block-end: var(--stroke-mark) solid var(--line-control);
+  border-block-end: var(--stroke-mark) solid var(--line-ink);
   border-radius: 0;
   background-color: transparent;
-  background-origin: border-box;
   color: var(--text-primary);
   font: var(--text-page-body);
   letter-spacing: 0;
@@ -81,10 +107,13 @@
   appearance: none;
 }
 .w30-input::placeholder { color: var(--text-muted); opacity: 1; }
-.w30-input:focus { --line-drawn: 100%; }
-.w30-input:focus:not(:focus-visible) { outline: none; }
-.w30-input:focus { border-color: var(--ink-900); }
 .w30-input:disabled { opacity: .55; }
+@media (hover: hover) { .w30-input:hover { --line-ink: var(--ink-900); } }
+/* The cursor and a heavier line are the whole answer. The line grows up into the field, so nothing moves. */
+.w30-input:focus { --line-ink: var(--ink-900); box-shadow: inset 0 calc(-1 * var(--stroke-answer)) 0 var(--line-ink); }
+.w30-input[aria-invalid="true"] { --line-ink: var(--accent); }
+/* The keyboard ring stays on a select. A text field shows where you are by its cursor. */
+.w30-input:not(select):focus { outline: none; }
 textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 /* The arrow is part of the line drawing, so the select looks like its neighbours. */
 .w30-select { position: relative; display: block; }
@@ -104,31 +133,17 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 /* The compass needle, pointing at what needs fixing. */
 .w30-needle { flex: none; width: 5px; height: 13px; background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-@media (hover: hover) {
-  :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):hover { --line-drawn: 100%; }
-  .w30-input:hover { border-color: var(--text-primary); }
-  :where(main, dialog) :where(a:not([class]), .replay):hover { background-size: 100% var(--stroke-answer); }
-}
-.w30-input[aria-invalid="true"] { border-color: var(--accent); }
-/* Pressed: it sets down one pixel. */
-:is(.w30-button, .w30-link, .replay):active:not(:disabled) { translate: 0 1px; }
-:is(.w30-button, .w30-link):is(:focus-visible, :active, [aria-current]) { --line-drawn: 100%; }
-
-@media (prefers-reduced-motion: no-preference) {
-  :where(main, dialog) :where(a:not([class]), .replay), .w30-button, .w30-link, .w30-input { transition: background-size var(--move-answer) var(--ease-arrive); }
-  :is(.w30-button, .w30-link) svg { transition: transform var(--move-answer) var(--ease-arrive); }
-  :is(.w30-button, .w30-link):is(:focus-visible, :active) svg { transform: var(--answer, translateX(var(--answer-travel))); }
-  @media (hover: hover) {
-    :is(.w30-button, .w30-link):not(:disabled, [aria-disabled="true"]):hover svg { transform: var(--answer, translateX(var(--answer-travel))); }
-  }
-}
 @media (max-width: 560px) { .w30-actions > .w30-button { width: 100%; } }
 @media (forced-colors: active) {
   .w30-button { border: var(--stroke-mark) solid; }
   .w30-link { border-block-end: var(--stroke-hair) solid; }
-  :where(main, dialog) :where(a:not([class]), .replay) { text-decoration: underline; }
-  :is(.w30-button, .w30-link) svg { transform: none !important; }
+  :where(main, dialog) :where(a:not([class])) { text-decoration: underline; }
+  /* Shadows are not drawn here, so the heavier line is an underline too. */
+  :is(.w30-link, :where(main, dialog) :where(a:not([class]))):is(:hover, :focus-visible, :active, [aria-current]),
+  .editorial-header-menu .w30-link[aria-current],
+  .editorial-header-menu .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { text-decoration: underline; text-decoration-thickness: var(--stroke-section); text-underline-offset: var(--space-4); }
   .w30-input { appearance: auto; }
-  .w30-select::after { border-color: CanvasText; }
+  .w30-input:not(select):focus { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-inset); }
+  .w30-select::after { display: none; } /* The browser draws its own arrow here. */
   .w30-needle { background: Highlight; forced-color-adjust: none; }
 }

@@ -24,16 +24,18 @@ export function element(html, start) {
   for (let depth = 0, m; (m = tag.exec(html));) if (!(depth += m[1] ? -1 : 1)) return html.slice(from, tag.lastIndex);
   return null;
 }
-const nested = '    <!-- Principles goes here. See components/Principles/markup.html -->';
 const record = {
   'SiteChrome/header.html': ['index.html', /<header class="editorial-header"/],
   'Compass/markup.html': ['index.html', /<section class="hero-panel"/],
-  'Firm/markup.html': ['index.html', /<section [^>]*id="work"/, s => s.replace(/ *<section class="principles"[\s\S]*?\n    <\/section>/, () => nested)],
+  'Firm/markup.html': ['index.html', /<section [^>]*id="work"/],
+  'Rest/markup.html': ['index.html', /<section [^>]*id="rest"/],
   'Principles/markup.html': ['index.html', /<section [^>]*id="principles"/],
   'Intake/markup.html': ['index.html', /<section [^>]*id="case-study"/],
   'Method/markup.html': ['index.html', /<section [^>]*id="how"/],
   'SurveyChart/markup.html': ['index.html', /<section [^>]*id="pressure"/],
   'Office/markup.html': ['index.html', /<section [^>]*id="office"/],
+  'Partners/markup.html': ['index.html', /<section [^>]*id="partners"/],
+  'Invite/markup.html': ['index.html', /<section [^>]*id="website-review"/],
   'ConversationBand/markup.html': ['index.html', /<section [^>]*id="talk"/],
   'SiteChrome/footer.html': ['index.html', /<footer class="footer-lume"/],
   'Review/markup.html': ['review/index.html', /<main\b/],
@@ -50,10 +52,10 @@ function put(file, text, label) {
   fs.writeFileSync(file, next);
   console.log('updated ' + label); changed++;
 }
-for (const [name, [page, start, edit = s => s]] of Object.entries(record)) {
+for (const [name, [page, start]] of Object.entries(record)) {
   const found = element(fs.readFileSync(path.join(site, page), 'utf8'), start);
   if (!found) { problems.push(`${page} has no section for ${name}`); continue; }
-  put(path.join(root, 'components', name), edit(found) + '\n', `components/${name}`);
+  put(path.join(root, 'components', name), found + '\n', `components/${name}`);
 }
 const run = file => execFileSync(process.execPath, [path.join(root, 'tools', file), ...(check ? ['--check'] : [])], { stdio: 'inherit' });
 try { run('build.mjs'); run('showcase.mjs'); } catch { problems.push('the system itself is out of date'); }

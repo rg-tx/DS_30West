@@ -13,16 +13,16 @@ const at = (...p) => path.join(root, ...p), read = (...p) => fs.readFileSync(at(
 const check = process.argv.includes('--check');
 
 // The order is the cascade. Base first, then controls, then the page from top to bottom.
-export const styles = ['Base/style', 'Controls/style', 'SiteChrome/header', 'Compass/opening', 'Scene/style', 'Firm/style',
-  'Principles/style', 'Intake/style', 'Method/style', 'SurveyChart/style', 'Office/style', 'ConversationBand/style',
+export const styles = ['Base/style', 'Controls/style', 'SiteChrome/header', 'Compass/opening', 'Scene/style', 'Firm/style', 'Rest/style',
+  'Principles/style', 'Intake/style', 'Method/style', 'SurveyChart/style', 'Office/style', 'Partners/style', 'Invite/style', 'ConversationBand/style',
   'SiteChrome/footer', 'Review/style', 'Report/style'].map(n => `components/${n}.css`);
-export const scripts = ['Base', 'Scene', 'Intake'].map(n => `components/${n}/script.js`);
+export const scripts = ['Base', 'Controls', 'Scene', 'Firm', 'Intake'].map(n => `components/${n}/script.js`);
 
 execFileSync('python3', ['tools/build_tokens.py', 'tokens.json', 'tokens.css', ...(check ? ['--check'] : [])], { cwd: root, stdio: 'inherit' });
 const tokens = read('tokens.css'), known = new Set([...tokens.matchAll(/^\s*--([\w-]+):/gm)].map(m => m[1]));
 const problems = [];
 // Settings a page or a parent hands to a component. Each is explained in that component's stylesheet.
-const settings = new Set(['ground', 'shade', 'answer', 'w', 'cutout']);
+const settings = new Set(['ground', 'shade', 'w', 'cutout']);
 const blank = s => s.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
 
 // The rules every stylesheet keeps. Colors, type sizes and durations come from tokens.json.

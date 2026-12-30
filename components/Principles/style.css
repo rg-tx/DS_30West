@@ -1,27 +1,103 @@
-/* The three principles: the walls first, then the same three words explained. */
-.principles { padding-block-end: var(--section-pad); }
-.principles .w30-marker { margin-block-end: var(--space-24); }
-.principles .walls-scene { margin-block-end: var(--section-gap); }
-.principle-row { align-items: start; padding-block: var(--row-pad); border-block-start: var(--stroke-hair) solid currentColor; }
-.principle-row:last-child { padding-block-end: 0; }
-.principle-row h3 {
-  grid-column: 1 / 8;
-  display: grid;
-  grid-template-columns: subgrid;
-  font: var(--text-page-title);
-  letter-spacing: var(--tracking-title);
+/* How we help: three walls, one inside the other, with one principle written on each.
+   --px is one pixel of the drawing and sizes the pictures and the paragraphs. --word is the
+   same for the names, which follow the window more closely. */
+.principles > h2 { padding-block: clamp(42px, 36.8px + 1.34vw, 56px) clamp(26px, 19.3px + 1.72vw, 44px); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+
+/* Drawn 1440 wide. Below 1200 the walls shrink more slowly than the window and run off its
+   right side, so the paragraphs on them stay large enough to read. */
+.walls-scene {
+  --px: max(100vw / 1440, .0349rem + .0229vw);
+  --word: calc(100vw / 1440);
+  --edge: var(--gutter);
+  height: calc(1070 * var(--px));
+  background: var(--plane-sky);
 }
-.principle-row .term { grid-column: 2 / -1; }
-.principle-row .index { margin-block-start: .57em; color: var(--ink-green); font: var(--text-page-label); line-height: 1; letter-spacing: var(--tracking-copy); font-variant-numeric: tabular-nums; }
-.principle-row p { grid-column: 8 / -1; max-width: 22em; font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
-@media (max-width: 820px) {
-  .principle-row h3 { grid-column-end: 7; }
-  .principle-row p { grid-column-start: 7; }
+/* The words come in reading order, so the stacking is set here: concrete, green, yellow, sky. */
+.wall { top: 0; width: 100%; height: 100%; overflow: hidden; overflow: clip; pointer-events: none; }
+.wall-concrete { --paint: var(--plane-concrete); --band: 190; z-index: 3; }
+.wall-green { --paint: var(--ink-green); --band: 430; z-index: 2; color: var(--surface-page); }
+.wall-yellow { z-index: 1; }
+/* Plain paint behind the words, so they can be read before a picture arrives or if it never does. */
+.wall-concrete, .wall-green { background: linear-gradient(var(--paint) 0 0) no-repeat 0 0 / 100% calc(var(--band) * var(--px)); }
+.wall img { position: absolute; }
+.wall h3, .wall p { position: absolute; pointer-events: auto; }
+.wall h3 {
+  scroll-margin-block-start: var(--space-88);
+  font-family: var(--font-body);
+  font-size: calc(88 * var(--word));
+  font-weight: 600;
+  line-height: calc(92 * var(--px));
+  letter-spacing: var(--tracking-lead);
+  white-space: nowrap;
 }
-/* Larger text settings also move the explanation under its word. */
-@container edition (width <= max(760px, 47.5rem)) {
-  .principle-row { row-gap: var(--space-14); }
-  .principle-row h3 { grid-column: 1 / -1; grid-template-columns: var(--space-48) 1fr; column-gap: 0; }
-  .principle-row .index { margin-block-start: .35em; }
-  .principle-row p { grid-column: 1 / -1; margin-inline-start: var(--space-48); }
+.wall p { font: var(--text-page-copy); font-size: calc(24 * var(--px)); line-height: 1.375; letter-spacing: var(--tracking-copy); text-wrap: wrap; }
+
+.wall-concrete img { top: 0; left: calc(-180 * var(--px)); width: calc(1797 * var(--px)); }
+.wall-concrete h3 { top: calc(50 * var(--px)); left: calc(127 * var(--word)); }
+.wall-concrete p { top: calc(64 * var(--px)); width: calc(560 * var(--px)); }
+.wall-green img { top: calc(-62 * var(--px)); left: calc(-405 * var(--px)); width: calc(2246 * var(--px)); }
+.wall-green h3 { top: calc(244 * var(--px)); left: calc(128 * var(--word)); }
+.wall-green p { top: calc(252 * var(--px)); width: calc(580 * var(--px)); }
+/* The two upper paragraphs share a left edge. */
+.wall-concrete p, .wall-green p { left: min(734 * var(--px), 100vw - var(--gutter) - 580 * var(--px)); }
+/* Here the first line would cross a hole in the concrete, so it goes just under it. */
+@container edition (width < max(1080px, 67.5rem)) { .wall-concrete p { top: calc(78 * var(--px)); } }
+.wall-yellow img { top: calc(-261 * var(--px)); left: calc(-377 * var(--px)); width: calc(2196 * var(--px)); }
+.wall-yellow h3 { top: calc(688 * var(--px)); left: calc(500 * var(--px)); font-size: calc(80 * var(--word)); line-height: calc(84 * var(--px)); }
+.wall-yellow p { top: calc(790 * var(--px)); left: calc(503 * var(--px)); width: calc(600 * var(--px)); }
+.wall-sky { top: calc(260 * var(--px)); left: calc(400 * var(--px)); width: calc(900 * var(--px)); }
+
+/* Phones and tablets, drawn 390 wide. Each paragraph goes under its name. The walls keep to
+   the size of the text and a wider window shows more of them. --more is its width beyond 390.
+   The yellow wall and the sky grow with it, so they always fill the opening in front. */
+@container edition (width >= 19.5rem) and (width <= max(880px, 55rem)) {
+  .walls-scene {
+    --px: .0625rem;
+    --more: max(0px, 100vw - 390 * var(--px));
+    --word: min(100vw / 390, .0493rem + .055vw);
+    height: calc(1030 * var(--px));
+  }
+  .walls-scene .wall { box-sizing: border-box; padding-inline-end: var(--gutter-phone); }
+  .walls-scene :is(h3, p) { position: relative; inset: auto; width: fit-content; }
+  .walls-scene h3 { line-height: 1.08; }
+  .walls-scene p { max-width: calc(310 * var(--px) + .6 * var(--more)); margin: calc(10 * var(--px)) 0 0 2px; font: var(--text-page-copy); line-height: 1.47; text-wrap: pretty; }
+
+  .walls-scene .wall-concrete { padding-block-start: calc(22 * var(--px)); padding-inline-start: calc(max(var(--edge), (100vw - var(--container)) / 2) - 2px); }
+  .wall-concrete h3 { font-size: calc(52 * var(--word)); }
+  .wall-concrete img { left: calc(-237 * var(--px) + .05 * var(--more)); width: calc(1792 * var(--px)); }
+  .walls-scene .wall-green { padding-block-start: calc(246 * var(--px)); padding-inline-start: calc(34 * var(--px) + .053 * var(--more)); }
+  .wall-green { --band: 480; }
+  .wall-green h3 { font-size: calc(50 * var(--word)); }
+  .wall-green img { top: calc(95 * var(--px)); left: calc(-613 * var(--px) + .3265 * var(--more)); width: calc(1797 * var(--px)); }
+  .walls-scene .wall-yellow { padding-block-start: calc(730 * var(--px)); padding-inline-start: calc(82 * var(--px) + .363 * var(--more)); }
+  .wall-yellow h3 { font-size: calc(44 * var(--word)); }
+  .walls-scene .wall-yellow p { margin-block-start: calc(8 * var(--px)); }
+  .wall-yellow img { top: calc(188 * var(--px) - .5114 * var(--more)); left: calc(-417 * var(--px) - .1245 * var(--more)); width: calc(1248 * var(--px) + 1.2224 * var(--more)); }
+  .wall-sky { top: calc(520 * var(--px) - .163 * var(--more)); left: calc(60 * var(--px) + .367 * var(--more)); width: calc(330 * var(--px) + .245 * var(--more)); }
+}
+/* On the phone that was drawn, Safari breaks the lines where the drawing does. */
+@container edition (width > 22.6rem) and (width < 25.2rem) { .walls-scene p { text-wrap: wrap; } }
+@media (max-width: 560px) { .walls-scene { --edge: var(--gutter-phone); } }
+/* The page picks the concrete with the lighter shade by the window. Large text can bring this
+   layout to a wide window, where the paragraph needs it too. */
+@container edition (width > 880px) and (width <= 55rem) { .wall-concrete img { content: url("/consulting-assets/photography/layers/help-concrete-phone.webp"); } }
+
+/* When large text no longer fits on the walls, the whole picture stands above and the
+   principles follow it on paper. The walls stay still. */
+@container edition (width < 19.5rem) {
+  .walls-scene { --px: calc(100vw / 1440); height: auto; padding-block-start: calc(1070 * var(--px)); }
+  .walls-scene .wall { display: contents; color: inherit; }
+  .wall-concrete img { z-index: 3; }
+  .wall-green img { z-index: 2; }
+  .wall-yellow img { z-index: 1; }
+  .walls-scene :is(h3, p) { position: relative; z-index: 4; inset: auto; width: auto; padding-inline: var(--edge); background: var(--surface-page); }
+  .walls-scene h3 { padding-block: var(--space-28) var(--space-10); font: var(--text-page-title); }
+  .walls-scene p { font: var(--text-page-copy); }
+  .walls-scene .wall-yellow p { padding-block-end: var(--section-pad); }
+}
+
+/* On paper the title and the walls share a page. */
+@media print {
+  .principles > h2 { break-after: avoid; }
+  .walls-scene { width: 100vw; zoom: .8; }
 }

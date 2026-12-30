@@ -47,7 +47,7 @@
 .cs-value { font: var(--text-page-label); letter-spacing: var(--tracking-copy); font-variant-numeric: tabular-nums; }
 .cs-reading input { box-sizing: border-box; width: 22px; height: 22px; margin: 0; border: var(--stroke-answer) solid var(--ink-900); border-radius: 50%; background: transparent; appearance: none; cursor: inherit; }
 .cs-reading input:checked { box-shadow: inset 0 0 0 4px var(--surface-field), inset 0 0 0 12px var(--ink-900); }
-.cs-category { background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% var(--stroke-answer) no-repeat; justify-self: start; padding-block: var(--space-2); }
+.cs-category { background: linear-gradient(var(--ink-900), var(--ink-900)) left bottom / 0% var(--stroke-answer) no-repeat; justify-self: start; padding-block: var(--space-2); }
 .cs-reading:is(:hover, :focus-within) .cs-category { background-size: 100% var(--stroke-answer); }
 .cs-question { position: absolute; top: calc(68 * var(--px)); left: calc(831 * var(--px)); max-width: 15em; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); text-wrap: balance; }
 .cs-source { position: absolute; bottom: calc(26 * var(--px)); right: calc(34 * var(--px)); width: calc(278 * var(--px)); color: var(--text-muted); font: var(--text-page-small); }

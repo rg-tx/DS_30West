@@ -44,7 +44,7 @@
   --fill-comparison: color-mix(in srgb, var(--text-primary) 30%, var(--text-muted)); /* Secondary survey values. Reserve signal for the first reading. */
   --line: var(--warm-300); /* Quiet rules between rows. Never the only sign that something is a control. */
   --line-control: var(--gray-450); /* Borders of inputs, selects and text areas. Against surface-field: 3.4:1 light, 3.6:1 dark. Against the ground outside: 3.3:1 on surface-page and 2.96:1 on surface-band (light); 3.5:1 and 3.3:1 (dark), so keep fields off a light band. Replaces line on fields. */
-  --accent: var(--needle-500); /* The compass red. Marks only, never words: the needle, the frame in the intake story and the line that answers a pointer. */
+  --accent: var(--needle-500); /* The compass red. Marks only, never words: the needle, the red line in the intake story and the line under a field that needs fixing. */
   --focus-ring: var(--ink-900); /* The outline around whatever the keyboard has reached. 2px wide, 3px away. */
   --signal: var(--ink-900); /* The live mark: the completed run of a Track, and the rule and major ticks of a Scale on a dial band. Ink on light grounds, lume on black, as on the compass dial. Always paired with words. */
   --tick-major: var(--text-primary); /* Major ticks of a Scale; the frame and title-block rules of a Plate. Same value as text-primary. */
@@ -96,7 +96,7 @@
   --space-34: 34px; /* Section head to its content; content to its row of actions. Lower end of the column gaps. */
   --space-40: 40px; /* Footer top padding; gap between Register columns. */
   --space-48: 48px; /* Control height and maximum padding above the inquiry. */
-  --space-52: 52px; /* Height of each link in the expanded mobile menu. */
+  --space-52: 52px; /* Height of each link in the open menu on a phone. */
   --space-56: 56px; /* Process number column and maximum paper overhang. */
   --space-72: 72px; /* Maximum vertical space below the inquiry and above the footer wordmark. */
   --space-88: 88px; /* Maximum column gap, evidence padding and inquiry rule length. */
@@ -116,7 +116,7 @@
   --tap-target: 44px; /* Minimum height and width of anything tappable. */
   --control-height: 48px; /* Height of filled and outlined actions and single-line fields. Navigation and utility controls use at least tap-target. */
   --bp-hero: 720px; /* Gemini container width at which the compass and copy stack. Both headline lines use the same fill without a shadow or stroke. */
-  --bp-menu: 740px; /* Editorial Index switches to an in-flow menu with an ink contact row. */
+  --bp-menu: 740px; /* At this width and below, the bar shows only the menu button and Contact us moves into the menu, on ink. */
   --bp-contact: 760px; /* Stack the City Frame inquiry and footer utilities. Remove the paper overhang. */
   --bp-stack: 860px; /* At this width and below, the Register and standard two-column sections stack, and a drawing stops at drawing-max. */
   --bp-phone: 560px; /* Use phone gutters and compact actions. The hero and menu have separate breakpoints. */
@@ -141,7 +141,7 @@
   --column-gap: clamp(16px, 1.65vw, 22px); /* Between the twelve columns of the page. */
   --columns: repeat(12, minmax(0, 1fr)); /* The page grid. Titles start on column 1, reading text on column 5 or 8. */
   --hang: -0.046em; /* Pulls a large title left so its first letter lines up with the text below it. */
-  --fluid-scene: clamp(3.25rem, 7.1vw, 6.35rem); /* A title that stands on a flat plane, where there is no photo to size it against: the two proof figures under the intake story, and the top of each inner page. */
+  --fluid-scene: clamp(3.25rem, 7.1vw, 6.35rem); /* A title that stands on a flat plane, where there is no photo to size it against: the top of each inner page. */
   --mast-height: 76px; /* Height of the menu on a desktop. */
   --mast-gap: clamp(14px, 4vw - 18px, 40px); /* Between the links in the menu. */
   --brand-width: 132px; /* The wordmark in the menu. */
@@ -149,7 +149,7 @@
   --stroke-hair: 1px; /* Rules, Plate frames, title-block dividers, graticule. */
   --stroke-mark: 1.5px; /* Course legs, Footings piers, the 30 degree arc, leaders, gauge outlines, control borders and the link underline. */
   --stroke-section: 3px; /* Short accent rule above a section heading. */
-  --stroke-answer: 2px; /* The line that draws under a link, a button or a field when you point at it or reach it by keyboard. */
+  --stroke-answer: 2px; /* The heavier line under a link that does not roll, under the section you are in, and in the field you are writing in. */
   --focus-width: 2px; /* The keyboard focus outline. */
   --focus-inset: 3px; /* Space between a control and its focus outline. */
   --tick-pitch: 8px; /* Distance between minor ticks on a Scale. */
@@ -192,7 +192,7 @@
   --view-macro: polar 52, azim -22, dist 2.7, aperture 0.022; /* Close detail of the bezel and needle: About and craft moments. */
   --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* The landing of a letter in the spring cascade: it passes its line by about 7% (1.3px at 16px), comes back once and stops. Letters only. A drawn curve, not a simulated spring: see dyn-spring-needle for the object. */
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1); /* Fast away, long stop, never past the mark. The arrow swap and the press. */
-  --ease-swing: ease-in-out; /* Slow at both ends, like a needle swinging about its mark. The hunting needle while a form sends. */
+  --ease-swing: ease-in-out; /* Slow at both ends, like a needle swinging about its mark. The hunting needle while a form sends, and the folded sheet of the free review. */
   --motion-roll: 600ms; /* Time one letter takes to roll up one line, landing included. */
   --motion-stagger: 26ms; /* Wait added per letter, by its index --i, so a label rolls left to right. A label is done after motion-roll plus this for each letter after the first. Keep the unit: it is multiplied inside calc(). */
   --motion-swap: 500ms; /* The arrow leaving while its copy arrives. Starts with the first letter. */
@@ -215,16 +215,14 @@
   --move-beat: 260ms; /* The even beat. Each piece of work arrives one beat after the last. */
   --move-arrive: 560ms; /* A sheet grows in from its base. */
   --move-draw: 420ms; /* A line draws in the direction you read. */
-  --move-frame: 320ms; /* A small panel opens, like the menu on a phone. */
+  --move-frame: 320ms; /* A small panel opens, like the menu. */
   --move-open: 760ms; /* A flat plane is dragged open, once, the first time you reach it. */
   --move-wait: 900ms; /* The long bar of waiting fills, at one steady speed, so you feel its length. */
   --move-squeeze: 1300ms; /* The sheet of 48 hours folds up, pleat over pleat, until it is 5 minutes wide. */
   --move-land: 520ms; /* The one springy move in a section: its result landing. */
   --move-arrive-wide: 900ms; /* A large object arriving once: the sheet standing up, the footer needle swinging to its bearing, the gauge. */
-  --move-fade: 160ms; /* A mark appearing or leaving. Never used to bring in text. */
   --move-row: 60ms; /* Wait added per row when the lines on a sheet appear one after another. */
   --move-answer: 220ms; /* A control answers a pointer, tap or key. */
-  --answer-travel: 4px; /* How far an arrow moves when its button or link answers. */
   --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1); /* Arrivals and drawn lines: quick off the mark, soft stop. */
   --ease-frame: cubic-bezier(0.3, 0, 0, 1); /* Frames that open and move. */
   --ease-land: cubic-bezier(0.34, 1.56, 0.64, 1); /* The only curve with a spring: a needle finding its mark or a result landing. Once per section. */

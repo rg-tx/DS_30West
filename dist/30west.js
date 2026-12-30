@@ -38,6 +38,120 @@
   });
 })();
 
+// ---------- components/Controls/script.js ----------
+// The letter roll. Point at a button or a link, or reach it by keyboard, and its letters roll
+// up one after another. The words stay in the page as they were written: they hold the size,
+// and they are what people hear, copy and find. This lays a second set of letters over them,
+// drawn by style.css and seen only while they roll. Without it, style.css gives a plain answer.
+(() => {
+  const controls = '.w30-button, .w30-link, main a:not([class]), dialog a:not([class])';
+  const longest = 30; // Longer words would still be rolling after the reader has moved on.
+  const rolls = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const added = [];
+
+  function part(name) {
+    const span = document.createElement('span');
+    if (name) span.className = name;
+    return span;
+  }
+
+  // One run of words, in the control or in a part of it. Anything more gets the plain answer.
+  function wordsOf(control) {
+    const found = [], walk = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const { data, parentElement } = walk.currentNode;
+      if (data.trim() && !parentElement.closest('svg, [aria-hidden="true"]')) found.push(walk.currentNode);
+    }
+    return found.length === 1 && found[0].data.trim().length <= longest ? found[0] : null;
+  }
+
+  function add(control) {
+    const node = !control.querySelector('.w30-letters') && wordsOf(control);
+    if (!node) return;
+    const text = node.data, label = part('w30-label'), letters = part('w30-letters');
+    const cells = [...text.matchAll(/\S/gu)].map(({ 0: letter, index }, i) => {
+      const cell = part();
+      cell.dataset.letter = letter;
+      cell.style.setProperty('--i', i);
+      return { cell, from: index, to: index + letter.length };
+    });
+    letters.setAttribute('aria-hidden', 'true');
+    letters.append(...cells.map(({ cell }) => cell));
+    control.style.setProperty('--letters', cells.length - 1);
+    node.replaceWith(label);
+    label.append(node);
+    label.before(letters); // After the words, it would come between a link and the full stop that follows it.
+
+    const icon = control.querySelector('svg');
+    if (icon) {
+      const arrow = document.createElementNS(icon.namespaceURI, 'g');
+      arrow.setAttribute('class', 'w30-arrow');
+      arrow.append(...icon.childNodes);
+      icon.append(arrow, arrow.cloneNode(true));
+    }
+
+    // Put each letter exactly on the real one, whatever the size and wherever a line breaks.
+    // Safari rounds the place of a single letter, so there the line up to it is measured instead.
+    function place() {
+      const range = document.createRange(), box = element => element.getBoundingClientRect();
+      range.selectNodeContents(node);
+      const lines = [...range.getClientRects()];
+      if (!lines.length) return;
+      let line, first;
+      const spots = cells.map(({ from, to }) => {
+        range.setStart(node, from);
+        range.setEnd(node, to);
+        const { left, top } = box(range), here = lines.find(({ bottom }) => top < bottom - 1) ?? lines[0];
+        if (here !== line) [line, first] = [here, from];
+        const ruler = part();
+        ruler.textContent = text.slice(first, to).replace(/\s+/g, ' ');
+        return { left, line, ruler };
+      });
+      letters.append(...spots.map(({ ruler }) => ruler));
+      const start = box(letters);
+      const lefts = spots.map(({ left, line, ruler }, i) => {
+        const measured = line.left + box(ruler).width - box(cells[i].cell).width;
+        return Math.abs(left - measured) < .05 ? left : measured;
+      });
+      spots.forEach(({ line, ruler }, i) => {
+        ruler.remove();
+        Object.assign(cells[i].cell.style, { left: lefts[i] - start.left + 'px', top: line.top - start.top + 'px' });
+      });
+      letters.style.lineHeight = line.height + 'px';
+      letters.style.setProperty('--drop', Math.ceil(line.height) + 'px');
+    }
+    // Safari would finish a move that has begun, and keep the words hidden until it ends.
+    function show(on) {
+      control.toggleAttribute('data-roll', on);
+      if (!on) for (const move of label.getAnimations()) move.cancel();
+    }
+    function answer() {
+      if (label.contains(node) && node.data === text) return place();
+      // A browser that translates the page changes the words. The letters no longer match them.
+      added.splice(added.indexOf(roll), 1);
+      show(false);
+      control.removeEventListener('pointerenter', answer);
+      control.removeEventListener('focus', answer);
+    }
+    const roll = { place, show };
+    control.addEventListener('pointerenter', answer);
+    control.addEventListener('focus', answer);
+    added.push(roll);
+  }
+
+  function update() { for (const { show } of added) show(rolls.matches); }
+  document.querySelectorAll(controls).forEach(add);
+  update();
+  rolls.addEventListener('change', update);
+  // One control in each frame, so the page never waits for this.
+  document.fonts.ready.then(async () => {
+    for (const { place } of [...added]) {
+      place();
+      await new Promise(requestAnimationFrame);
+    }
+  });
+})();
+
 // ---------- components/Scene/script.js ----------
 // Layered scenes after Osmo’s parallax component on 21st.dev. At the top of the
 // viewport each layer returns to the same composition as the static picture.
@@ -48,6 +162,7 @@
     layers: Array.from(scene.querySelectorAll('[data-depth]'), layer => ({
       layer, depth: Number(layer.dataset.depth),
       approach: Number(layer.dataset.approach ?? layer.dataset.depth), offset: null,
+      reads: Boolean(layer.querySelector('p')),
     })).filter(part => part.depth > 0),
   }));
   if (!scenes.length || !('ResizeObserver' in window)) return;
@@ -115,9 +230,16 @@
       // Ease into the available bleed instead of hitting a hard stop.
       // The exit stays linear and the original composition is exact at zero.
       const travel = past < 0 ? item.height * Math.tanh(past / item.height) * .6 : past;
+      // A layer with a negative approach waits below its place, by that share of the scene's
+      // height, and rises as the scene comes up. It slows down before it stops.
+      const away = Math.max(0, Math.min(1, -past / (item.height * .6)));
+      const low = item.height * away * away * (3 - 2 * away);
       for (const part of item.layers) {
         const depth = past < 0 ? part.approach : part.depth;
-        const y = Math.max(travel * depth, -part.spare).toFixed(2);
+        let y = depth < 0 ? low * -depth : Math.max(travel * depth, -part.spare);
+        // Words land on whole pixels of the screen, so they stay sharp wherever you stop.
+        if (part.reads) y = Math.round(y * devicePixelRatio) / devicePixelRatio;
+        y = y.toFixed(2);
         if (y === part.offset) continue;
         part.offset = y;
         part.layer.style.transform = `translateY(${y}px)`;
@@ -165,250 +287,204 @@
   sync();
 })();
 
+// ---------- components/Firm/script.js ----------
+// Sunlight on the built words. The edge of the light climbs across the letters as they
+// rise up the screen, quickly at first and then slower. The page holds the finished picture:
+// this script only moves the light while the words are on screen.
+(() => {
+  const words = document.querySelector('.built-words');
+  if (!words || !('ResizeObserver' in window)) return;
+  // How far the picture moves, in the em of the letters. It starts SHADE below its drawn
+  // place, with every letter in shade, and ends SUN above it. The copies behind it
+  // in the stylesheet cover exactly this much, so change them together.
+  const SHADE = 1.37, SUN = .36;
+  let top, height, light = null;
+
+  function measure() {
+    const rect = words.getBoundingClientRect();
+    top = rect.top + scrollY;
+    height = rect.height;
+  }
+
+  function release() {
+    if (light === null) return;
+    light = null;
+    words.classList.remove('is-moving');
+    words.style.removeProperty('--light');
+  }
+
+  function place() {
+    // 1 as the words come in at the bottom of the window, 0 as they leave at the top.
+    // They reach the drawn picture at .59, soon after the last line is in view.
+    const way = (top + height - scrollY) / (innerHeight + height);
+    if (!height || way <= -.1 || way >= 1.1) return release();
+    const next = ((SHADE + SUN) * Math.max(0, Math.min(1, way)) ** 3 - SUN).toFixed(4);
+    if (next === light) return;
+    if (light === null) words.classList.add('is-moving');
+    light = next;
+    words.style.setProperty('--light', `${light}em`);
+  }
+
+  function start() {
+    const controller = new AbortController();
+    const { signal } = controller;
+    let frame = 0;
+    function queue() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        place();
+      });
+    }
+    // Pictures, the menu and disclosures above the words all move them.
+    function refresh() { measure(); place(); }
+    const resized = new ResizeObserver(refresh);
+    resized.observe(document.body);
+    addEventListener('pageshow', refresh, { signal });
+    addEventListener('resize', refresh, { signal });
+    addEventListener('scroll', queue, { signal, passive: true });
+    return () => {
+      controller.abort();
+      resized.disconnect();
+      cancelAnimationFrame(frame);
+      release();
+    };
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let stop;
+  function sync() {
+    stop?.();
+    stop = still.matches ? undefined : start();
+  }
+  still.addEventListener('change', sync);
+  sync();
+})();
+
 // ---------- components/Intake/script.js ----------
-// Plays the intake story once when it scrolls into view, then on Replay.
-// The page already holds the finished picture, so every way out of this script
-// (reduced motion, printing, a fast scroll, an error) ends at settle().
+// The example. When it scrolls into view the sheet of 48 hours is laid out, then folds
+// up, pleat over pleat, until its foot is 5 minutes wide and "5 minutes" lands. Once.
+// The page already holds the finished picture and every word of it. This only sets the
+// start of the move, on a sheet still below the window, and every way out ends at settle().
 (() => {
   const wall = document.querySelector('[data-intake-story]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!wall || !('IntersectionObserver' in window)) return;
+  if (!wall || still.matches || !('IntersectionObserver' in window)) return;
   const find = selector => wall.querySelector(selector);
-  const plane = find('.intake-plane'), field = find('.intake-field');
-  const pull = find('.intake-pull'), replay = find('.replay');
-  const paper = find('.sheet-fold'), sliver = find('.intake-sliver');
-  const white = find('.fold-white'), shade = find('.fold-shade'), pleats = find('.fold-pleats'), work = find('.fold-work');
-  const parts = [...wall.querySelectorAll('[data-at]')];
+  const sheet = find('.intake-sheet'), paper = find('.sheet-fold'), needle = find('.intake-needle');
+  const white = find('.fold-white'), shade = find('.fold-shade'), pleats = find('.fold-pleats');
+  const band = find('.intake-was'), before = find('.intake-was dd'), result = find('.intake-now');
+  if (![sheet, paper, needle, white, shade, pleats, band, before, result].every(Boolean)) return;
   const tokens = getComputedStyle(document.documentElement);
   const ms = name => parseFloat(tokens.getPropertyValue(name)) || 0;
-  const beat = ms('--move-beat');
-
-  // The wait it used to have is on the wall from the start: the words and the
-  // number are never hidden. Each beat follows the one before it. The ones marked
-  // "seen" also wait for that part of the picture to be on screen: see untilSeen().
-  const beats = [
-    // Before: 48 hours is laid out, with the job at one end and its paperwork at the other.
-    // The ground has to be open that far down first.
-    { wait: 520, seen: '.intake-band', on: 'was' },
-    { wait: ms('--move-wait') * .6, on: 'box' },
-    { wait: ms('--move-wait') * .35, on: 'page' },
-    // Now one person has both of them, and does three things.
-    { wait: beat, seen: '.job-both', on: 'job' },
-    { wait: beat, on: 'both' },
-    { wait: 1.2 * beat, on: 'tick-1' },
-    { wait: .7 * beat, on: 'tick-2' },
-    { wait: .7 * beat, on: 'tick-3' },
-    { wait: .7 * beat, on: 'ready' },
-    // So the 48 hours folds up, and what is left is 5 minutes wide.
-    { wait: beat, seen: '.intake-now', hold: true, fold: true },
-    { wait: ms('--move-squeeze') - 200, on: 'now' },
-    { wait: 600 },
-  ];
   let run = 0;
+
+  const drag = p => { p = Math.min(1, Math.max(0, p)); return p * p * p * (p * (p * 6 - 15) + 10); };
+  const shape = points => `polygon(${points.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(',')})`;
+  const HOURS = 48;
+  // How far the flat sheet hangs below its band. It stops short of the words beside
+  // the result, and the pull of the fold draws it down to its foot.
+  const HANG = .42;
+
+  // The sheet with `laid` of its width laid out (0 to 1) and `folded` of the fold done,
+  // from flat (0) to the shape in style.css (1). The last hour turns first and the fold
+  // runs back to the first. A pleat turned away from us looks narrower, and its crease
+  // stands further back. Red marks the loose edge.
+  function draw(laid, folded) {
+    const w = paper.clientWidth, h = paper.clientHeight, hour = w / HOURS;
+    const sx = shade.offsetWidth - w, sy = shade.offsetHeight - h, end = needle.offsetWidth / w;
+    const low = h * (HANG + (1 - HANG) * drag((folded - .4) / .6));
+    const foot = [[0, low]];
+    for (let i = 0; i < HOURS; i++) {
+      const open = 1 - drag(2 * folded - (HOURS - 1 - i) / (HOURS - 1)) * (1 - end);
+      foot.push([foot[i][0] + hour * open, low - (i % 2 ? hour * open * .6 * Math.sqrt(1 - open * open) : 0)]);
+    }
+    const edge = [...foot].reverse(), dark = [];
+    for (let i = 1; i < HOURS; i += 2) dark.push([i * hour, 0], [(i + 1) * hour, 0], foot[i + 1], foot[i], [i * hour, 0]);
+    white.style.clipPath = shape([[0, 0], [w, 0], ...edge]);
+    shade.style.clipPath = shape([[0, 0], [w, 0], [w + sx, sy], ...edge.map(([x, y]) => [x + sx, y + sy]), [0, low]]);
+    pleats.style.clipPath = shape(dark);
+    // Laid out flat, its stripes match the band above. Turning the pleats shades them.
+    pleats.style.opacity = .39 + .31 * drag(folded);
+    const reach = laid * (w + sx);
+    sheet.style.clipPath = laid < 1 ? `inset(-2px ${(w - reach).toFixed(2)}px ${-sy}px 0)` : '';
+    needle.style.transform = `translate(${(Math.min(reach, foot[HOURS][0]) - needle.offsetWidth).toFixed(2)}px, ${(low - h).toFixed(2)}px) scaleY(.2)`;
+  }
+  // Everything in its place. The style sheet lets the red line run down to the number.
+  function settle() {
+    run++;
+    removeEventListener('scroll', passing);
+    wall.removeAttribute('data-waiting');
+    wall.removeAttribute('data-moving');
+    for (const part of [sheet, white, shade, pleats, needle]) part.removeAttribute('style');
+  }
+  // Someone reading on without stopping gets the result at once, just before the 48 hours
+  // leaves the window. Speed is no sign of it: a scroll gliding to rest here still moves.
+  const passed = () => before.getBoundingClientRect().top < innerHeight * .12;
+  function passing() { if (passed()) settle(); }
 
   const clock = (length, step = () => {}) => new Promise(done => {
     const id = run, start = performance.now();
     requestAnimationFrame(function tick(now) {
-      if (id !== run) return done(false);
+      if (id !== run) return;
       const part = Math.min(1, Math.max(0, (now - start) / length));
       step(part);
-      if (part < 1) requestAnimationFrame(tick); else done(true);
+      if (part < 1) requestAnimationFrame(tick); else done();
     });
   });
-  const drag = p => p * p * p * (p * (p * 6 - 15) + 10);
-
-  function opened() {
-    plane.style.removeProperty('transform');
-    pull.style.opacity = 0;
+  // The tall margin counts "above the window" as seen, so a jump past it is noticed.
+  const seen = (part, share) => new Promise(done => {
+    const watch = new IntersectionObserver(([{ intersectionRatio }]) => {
+      if (intersectionRatio < share - .01) return;
+      watch.disconnect();
+      done();
+    }, { rootMargin: '1000000px 0px 0px 0px', threshold: share });
+    watch.observe(part);
+  });
+  async function play() {
+    wall.setAttribute('data-waiting', '');
+    await seen(band, .5);
+    if (!wall.hasAttribute('data-waiting')) return;
+    if (passed()) return settle();
+    addEventListener('scroll', passing, { passive: true });
+    draw(0, 0);
+    wall.setAttribute('data-moving', 'lay');
     wall.removeAttribute('data-waiting');
-  }
-  function clear() {
-    opened();
-    unfold();
-    removeEventListener('scroll', passing);
-  }
-  // `instant` puts everything in place at once, for a reader who never saw the story start.
-  function settle(instant) {
-    run++;
-    if (instant === true) wall.classList.add('arming');
-    clear();
-    wall.removeAttribute('data-armed');
-    for (const part of parts) part.classList.add('on');
-    wall.removeAttribute('data-first');
-    replay.hidden = still.matches;
-    if (instant === true) { void wall.offsetWidth; wall.classList.remove('arming'); }
-  }
-  function arm() {
-    wall.classList.add('arming');
-    wall.setAttribute('data-armed', '');
-    for (const part of parts) part.classList.remove('on');
-    fold(0);
-    void wall.offsetWidth;
-    wall.classList.remove('arming');
-  }
-  // The sheet when the fold is p of the way done, from flat (0) to the shape in
-  // style.css (1). The last hour turns first and the fold runs back to the first.
-  // A pleat turned away from us looks narrower, and its crease stands further back.
-  const HOURS = 48;
-  function fold(p) {
-    const w = paper.clientWidth, h = paper.clientHeight, hour = w / HOURS;
-    const styles = getComputedStyle(sliver), end = sliver.offsetWidth / w;
-    const [sx, sy] = [-parseFloat(getComputedStyle(shade).right), -parseFloat(getComputedStyle(shade).bottom)];
-    const worked = +styles.getPropertyValue('--worked');
-    const foot = [[0, h]];
-    for (let i = 0; i < HOURS; i++) {
-      const turned = drag(Math.min(1, Math.max(0, 2 * p - (HOURS - 1 - i) / (HOURS - 1))));
-      const open = 1 - turned * (1 - end);
-      foot.push([foot[i][0] + hour * open, h - (i % 2 ? hour * open * .6 * Math.sqrt(1 - open * open) : 0)]);
-    }
-    const shape = points => `polygon(${points.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(',')})`;
-    const edge = [...foot].reverse();
-    const pleat = i => [[i * hour, 0], [(i + 1) * hour, 0], foot[i + 1], foot[i]];
-    const dark = [];
-    for (let i = 1; i < HOURS; i += 2) dark.push(...pleat(i), [i * hour, 0]);
-    white.style.clipPath = shape([[0, 0], [w, 0], ...edge]);
-    shade.style.clipPath = shape([[0, 0], [w, 0], [w + sx, sy], ...edge.map(([x, y]) => [x + sx, y + sy]), [0, h]]);
-    pleats.style.clipPath = shape(dark);
-    // Laid out flat it is nearly blank. Turning the pleats gives them a shaded side.
-    pleats.style.opacity = .25 + .45 * drag(p);
-    work.style.clipPath = shape(pleat(worked));
-    // Red marks what is moving: the loose edge. It comes to rest as the 5 minutes, then runs down to the number.
-    if (p === 1) sliver.style.transition = 'transform var(--move-draw) var(--ease-arrive)';
-    sliver.style.transform = `translateX(${(foot[HOURS][0] - sliver.offsetWidth).toFixed(2)}px) scaleY(${p < 1 ? .2 : 1})`;
-  }
-  function unfold() {
-    for (const part of [white, shade, pleats, work]) { part.style.removeProperty('clip-path'); part.style.removeProperty('opacity'); }
-    sliver.style.removeProperty('transform');
-    sliver.style.removeProperty('transition');
-    wall.removeAttribute('data-folding');
-  }
-  // Position comes from layout, because a waiting sheet is scaled to nothing.
-  function bottom(node) {
-    let y = node.offsetHeight;
-    for (let at = node; at !== wall; at = at.offsetParent) y += at.offsetTop;
-    return wall.getBoundingClientRect().top + y;
-  }
-  // Hold while the reader is above the picture. Once its top has reached the
-  // top of the window, a short window waits a moment for the scroll, then goes on.
-  // The result alone waits until it can be seen.
-  async function untilSeen(selector, replayed, hold) {
-    const target = selector && find(selector);
-    let patience = 600;
-    holding = hold;
-    for (;;) {
-      const { top } = wall.getBoundingClientRect();
-      const edge = target && bottom(target) - (hold ? target.offsetHeight * .3 : 24);
-      if (top < innerHeight && (!target || edge <= innerHeight)) return true;
-      if ((!hold || replayed) && (top < innerHeight * .15 || (replayed && top < innerHeight))) patience -= 100;
-      if (patience <= 0) return true;
-      if (!await clock(100)) return false;
-    }
-  }
-  // Someone reading on without stopping still gets the point. When the 48 hours is about
-  // to leave the window the rest lands together, with 48 hours and 5 minutes in view.
-  // On a short window the result is still below: it waits, and plays as it comes up.
-  // Speed is no sign of it: a scroll that is gliding to rest here is still moving.
-  let holding;
-  function passing() {
-    const was = find('.intake-was dd').getBoundingClientRect().top, result = bottom(find('.intake-now'));
-    // What is left of the window with both numbers in it. The less there is, the later this ends the story.
-    const room = innerHeight - (result - was);
-    const leaving = result <= innerHeight && was < Math.min(innerHeight * .15, room * .35);
-    if (leaving || (holding ? result < innerHeight * .6 : wall.getBoundingClientRect().top < innerHeight * -.35)) settle();
-  }
-  // The ground is dragged open behind the words while the first beat begins.
-  async function open() {
-    const width = wall.clientWidth, height = wall.clientHeight;
-    pull.querySelector('svg').style.display = matchMedia('(pointer: fine)').matches ? '' : 'none';
-    plane.style.transformOrigin = '0 0';
-    plane.style.transform = 'scale(.001)';
-    wall.removeAttribute('data-waiting');
-    pull.style.opacity = 1;
-    const finished = await clock(ms('--move-open'), part => {
-      const p = drag(part);
-      plane.style.transform = `scale(${Math.max(p, .001)})`;
-      pull.style.width = width * p + 'px';
-      pull.style.height = height * p + 'px';
+    await clock(ms('--move-wait') * 1.4, part => draw(part, 0));
+    await clock(ms('--move-beat') * 1.5);
+    // The fold waits until its foot and the number can be seen.
+    const id = run;
+    await seen(result, .7);
+    if (id !== run) return;
+    wall.setAttribute('data-moving', 'fold');
+    await clock(ms('--move-squeeze'), part => {
+      draw(1, part);
+      if (part > .85) wall.setAttribute('data-moving', 'land');
     });
-    if (finished) opened();
-  }
-  async function play(first) {
-    run++;
-    clear();
-    arm();
-    holding = false;
-    if (first) {
-      open();
-      addEventListener('scroll', passing, { passive: true });
-    }
-    for (const step of beats) {
-      if (!await clock(step.wait)) return;
-      if (!await untilSeen(step.seen, !first, step.hold)) return;
-      if (wall.getBoundingClientRect().bottom <= 0) break;
-      if (step.fold) { wall.setAttribute('data-folding', ''); clock(ms('--move-squeeze'), fold); }
-      if (step.on) for (const part of parts) if (part.dataset.at === step.on) part.classList.add('on');
-    }
     settle();
   }
+  const start = () => { if (wall.getBoundingClientRect().top >= innerHeight) play().catch(settle); };
 
-  let watching, hesitating, loaded = document.readyState === 'complete' ? 0 : undefined;
-  addEventListener('load', () => { loaded = performance.now(); });
-  function ready() {
-    replay.hidden = still.matches;
-    if (still.matches || wall.getBoundingClientRect().bottom <= 0) return settle();
-    arm();
-    wall.setAttribute('data-waiting', '');
-    wall.setAttribute('data-first', '');
-    const rest = () => settle(true);
-    const go = then => {
-      watching.disconnect();
-      clearTimeout(hesitating);
-      if (wall.hasAttribute('data-waiting')) then();
-    };
-    // Landing below its top, by a link, shows the finished picture.
-    const landed = () => performance.now() - (loaded ?? Infinity) < 500 || loaded === undefined;
-    const begin = () => landed() && wall.getBoundingClientRect().top < -40 ? rest() : play(true);
-    // The tall margin counts "above the window" as reached, so a jump past the
-    // story leaves the finished picture instead of a hidden one.
-    watching = new IntersectionObserver(([{ boundingClientRect: at, isIntersecting }]) => {
-      clearTimeout(hesitating);
-      if (!isIntersecting) return;
-      if (at.bottom <= 0) return go(rest);
-      if (innerHeight - at.top >= Math.min(200, at.height)) return go(begin);
-      // Someone stopped with just a strip of it showing: open it anyway.
-      hesitating = setTimeout(go, 700, begin);
-    }, { rootMargin: '1000000px 0px 0px 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-    watching.observe(wall);
-  }
-  replay.addEventListener('click', () => {
-    // In a short window the story starts above the button that replays it.
-    // Go back to it, but keep the result in view as well when both fit.
-    // On a small phone they fit by a hair, and only the space above the letters is lost.
-    const start = find('.intake-was dd').getBoundingClientRect().top, end = bottom(find('.intake-now')) + 12;
-    if (start < 0) scrollBy({ top: end - start <= innerHeight * 1.05 ? end - innerHeight : wall.getBoundingClientRect().top, behavior: 'instant' });
-    play(false);
-  });
-  wall.addEventListener('focusin', () => { if (wall.hasAttribute('data-waiting')) settle(); });
   addEventListener('beforeprint', settle);
-  // Phone toolbars change only the height. A new width needs the sheet drawn again.
-  let width = wall.clientWidth;
-  addEventListener('resize', () => {
-    if (width === (width = wall.clientWidth)) return;
-    if (pull.style.opacity === '1' || wall.hasAttribute('data-folding')) return settle();
-    if (wall.hasAttribute('data-armed')) fold(0);
-  });
   still.addEventListener('change', settle);
+  // Phone toolbars change only the height. A new width would need the sheet drawn again.
+  let width = wall.clientWidth;
+  addEventListener('resize', () => { if (width !== (width = wall.clientWidth) && wall.hasAttribute('data-moving')) settle(); });
   // Coming back to the page, the browser returns the reader to where they were. Leave the
-  // finished picture alone until then, and only set up the story if it is still to come.
-  function returned() {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (wall.getBoundingClientRect().top < innerHeight) settle(true); else ready();
-    }));
-  }
+  // finished picture alone until then, and only set the start if it is still to come.
   const back = performance.getEntriesByType?.('navigation')[0]?.type;
-  try {
-    if (!back || back === 'navigate') ready();
-    else if (document.readyState === 'complete') returned();
-    else addEventListener('load', returned, { once: true });
-  } catch (error) { settle(); throw error; }
+  if (!back || back === 'navigate') start();
+  else addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(start)), { once: true });
+})();
+// What opens lies under the picture, often below the window. Bring it into view, and
+// keep the link that opened it.
+(() => {
+  const more = document.querySelector('.intake-more'), link = more?.querySelector('summary');
+  link?.addEventListener('click', () => requestAnimationFrame(() => {
+    if (!more.open) return;
+    const below = more.querySelector('.intake-changed').getBoundingClientRect().bottom - innerHeight;
+    const above = link.getBoundingClientRect().top - 24;
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    if (below > 0 && above > 0) scrollBy({ top: Math.min(below, above), behavior });
+  }));
 })();
