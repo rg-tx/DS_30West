@@ -12,8 +12,8 @@
   function watch(element) {
     const part = (element.dataset.arrive && element.querySelector(element.dataset.arrive)) || element;
     // Half of it, or as much as a short window can show. data-share asks for more, for a
-    // part whose words stand at its foot.
-    const share = +element.dataset.share || Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
+    // part whose words stand at its foot, but never for more than most of the window.
+    const share = Math.min(+element.dataset.share, innerHeight * .8 / part.offsetHeight) || Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
     // The tall margin counts "above the window" as seen, so a jump past it finishes it.
     const seen = new IntersectionObserver(([{ intersectionRatio }]) => {
       if (intersectionRatio < share - .01) return;
