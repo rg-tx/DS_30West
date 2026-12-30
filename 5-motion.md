@@ -44,7 +44,7 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 | A wait folds up | `move-squeeze` 1300ms | each pleat eases in and out |
 | Something large arrives | `move-arrive-wide` 900ms | `ease-arrive`, or `ease-land` for a needle |
 
-`ease-land` is the only curve with a spring in it. It is for a needle finding its mark or a result landing, once in a section.
+Two curves go past their mark and come back. `ease-land` is for a needle finding its mark or a result landing, once in a section. `ease-spring` is only for the letters.
 
 ## Rules
 
@@ -58,13 +58,13 @@ They live in `tokens.json` under `dynamics`, and `/system/` plays them side by s
 
 The page always holds the finished picture. The script only sets the start of the move.
 
-1. Put `data-arrive` on the element. If only a part of it moves, name that part, `data-arrive=".footer-study-mark"`, so the move starts when the part is in view.
+1. Put `data-arrive` on the element. If only a part of it moves, name that part, `data-arrive=".footer-study-mark"`, so the move starts when the part is in view. Where the words stand at the foot of the part, add `data-share=".98"`: the move then waits until nearly all of it is in view.
 2. In the component's `style.css`, inside `@media (prefers-reduced-motion: no-preference)`, write how it looks before it arrives: `.cs-dial[data-waiting] .cs-pointer { transform: rotate(0deg); }`
 3. Put the transition on the element itself, with tokens.
 
-`Base/script.js` adds `data-waiting` to things that are still below the window, and takes it off when they are seen, focused or printed. With no script, with reduced motion, or if anything goes wrong, the reader sees the finished picture.
+`Base/script.js` adds `data-waiting` to things that are still below the window, and takes it off when they are seen, focused or printed. After a reload or going back it waits for the page to load first, so nothing in view plays again. With no script, with reduced motion, or if anything goes wrong, the reader sees the finished picture.
 
-A longer story, like the intake, has its own script. It follows the same rule: the finished drawing is in the page, and a Replay button lets people see it again. It also has to survive real reading. It never hides its words, it ends within five seconds, and when someone scrolls past it without stopping it finishes while the result is still in view.
+A longer story, like the intake, has its own script. It follows the same rule: the finished drawing is in the page. It also has to survive real reading. It never hides its words, it ends within five seconds, and when someone reads on without stopping it hurries to its end instead of breaking off.
 
 ## Check it
 

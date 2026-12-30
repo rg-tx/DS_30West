@@ -103,7 +103,7 @@
         place();
       });
     }
-    // The mobile menu above main and disclosures inside it both move scenes.
+    // The menu above main and disclosures inside it both move scenes.
     function refresh() { measure(); place(); }
     const resized = new ResizeObserver(refresh);
     resized.observe(document.body);

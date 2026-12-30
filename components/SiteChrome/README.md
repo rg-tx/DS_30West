@@ -16,6 +16,8 @@ The bar with the menu at the top, and the wordmark at the foot of the page.
 - In the menu, the line marks the section you jumped to. It goes when you leave that section.
 - The menu's script is in the website's `homepage.js`. `header.js` here is a copy for `preview.html`.
 - The footer wordmark is wider than the page column on purpose. Nothing else is.
+- The keyboard ring around each wordmark is whole. Its space above comes from outside the link, because the edge of the window or the footer would cut the ring off.
+- The photo credits open in a dialog. In high contrast it has an edge, and with large text its button goes under the title.
 - Never redraw the needle or retype the wordmark. The footer uses the paths from `assets/Logos`.
 - The quiet pages use `route-mast` instead: the wordmark, a rule and at most one link. They end with `route-foot`: the small wordmark and one way to reach us.
 

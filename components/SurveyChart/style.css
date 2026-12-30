@@ -2,13 +2,12 @@
    opening in a flat yellow plane, so the sun shades its upper left edge. Choosing
    a pressure swings the red needle, and the shadow it throws, to that number. */
 .cs-signal {
-  --px: calc(100vw / 1440);
   --reading: 73;
+  --shade-from: 42vw;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   overflow: clip;
-  height: calc(960 * var(--px));
   background: var(--plane-yellow);
 }
 .cs-signal:has([value="54"]:checked) { --reading: 54; }
@@ -19,55 +18,100 @@
   z-index: -2;
   inset: 0;
   background: var(--plane-yellow-shade);
-  clip-path: polygon(calc(470 * var(--px)) 0, 100% 0, 100% calc(970 * var(--px) * var(--sun-y) / var(--sun-x)));
+  clip-path: polygon(var(--shade-from) 0, 100% 0, 100% calc((100vw - var(--shade-from)) * var(--sun-y) / var(--sun-x)));
 }
-.cs-dial { position: absolute; z-index: -1; left: calc(60 * var(--px)); bottom: 0; width: calc(1560 * var(--px)); height: auto; overflow: hidden; }
+.cs-signal h2 { max-width: 8.2em; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+
+.cs-dial { z-index: -1; height: auto; overflow: hidden; }
 .cs-rim { fill: var(--plane-concrete); }
 .cs-face { fill: var(--surface-field); }
 .cs-ticks { stroke: var(--ink-900); }
-.cs-digits { fill: var(--ink-900); font-family: var(--font-body); font-size: 36px; font-weight: 600; text-anchor: middle; }
-/* The big figure stands where 25 would be. */
-@media (min-width: 1280px) and (min-width: 80rem) { .cs-digits [data-under-figure] { display: none; } }
+.cs-digits { fill: var(--ink-900); font-family: var(--font-body); font-weight: 600; text-anchor: middle; }
 .cs-pointer { fill: var(--accent); transform: rotate(calc(var(--reading) * 1.8deg)); }
 .cs-shadow .cs-pointer { fill: var(--plane-concrete-shade); }
 .cs-hub { fill: var(--ink-900); }
 
-.cs-signal h2 { position: absolute; top: calc(62 * var(--px)); left: calc(130 * var(--px)); max-width: 8.2em; font: var(--text-page-title); letter-spacing: var(--tracking-title); text-wrap: balance; }
-.cs-signal fieldset { position: absolute; top: calc(656 * var(--px)); left: calc(300 * var(--px)); width: calc(476 * var(--px)); min-width: 0; padding: 0; border: 0; }
-.cs-signal legend { padding: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 /* The big figure sits above its caption. The radio buttons say the same to a screen reader. */
-.cs-figure { display: block; position: absolute; top: calc(452 * var(--px)); left: calc(300 * var(--px)); width: calc(484 * var(--px)); text-align: end; font-family: var(--font-body); font-weight: 600; font-size: calc(196 * var(--px)); line-height: .92; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
+.cs-figure { display: block; font-family: var(--font-body); font-weight: 600; line-height: .92; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
 :is(.cs-figure, .cs-question) > span { display: none; }
 .cs-signal:has([value="73"]:checked) [data-for="73"],
 .cs-signal:has([value="54"]:checked) [data-for="54"],
 .cs-signal:has([value="50"]:checked) [data-for="50"] { display: block; }
-.cs-readings { margin-block-start: calc(16 * var(--px)); }
-.cs-reading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); min-height: var(--tap-target); padding-block: var(--space-4); border-block-start: var(--stroke-hair) solid var(--line); cursor: pointer; }
-.cs-category { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
-.cs-value { font: var(--text-page-label); letter-spacing: var(--tracking-copy); font-variant-numeric: tabular-nums; }
+.cs-signal fieldset { min-width: 0; padding: 0; border: 0; }
+.cs-signal legend { padding: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); text-wrap: balance; }
+/* 53px tall as drawn. The padding shows once an answer takes two lines. */
+.cs-reading { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); min-height: 53px; padding-block: 11px; border-block-start: var(--stroke-hair) solid var(--line); cursor: pointer; }
 .cs-reading input { box-sizing: border-box; width: 22px; height: 22px; margin: 0; border: var(--stroke-answer) solid var(--ink-900); border-radius: 50%; background: transparent; appearance: none; cursor: inherit; }
 .cs-reading input:checked { box-shadow: inset 0 0 0 4px var(--surface-field), inset 0 0 0 12px var(--ink-900); }
-.cs-category { background: linear-gradient(var(--ink-900), var(--ink-900)) left bottom / 0% var(--stroke-answer) no-repeat; justify-self: start; padding-block: var(--space-2); }
-.cs-reading:is(:hover, :focus-within) .cs-category { background-size: 100% var(--stroke-answer); }
-.cs-question { position: absolute; top: calc(68 * var(--px)); left: calc(831 * var(--px)); max-width: 15em; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); text-wrap: balance; }
-.cs-source { position: absolute; bottom: calc(26 * var(--px)); right: calc(34 * var(--px)); width: calc(278 * var(--px)); color: var(--text-muted); font: var(--text-page-small); }
+:is(.cs-category, .cs-value) { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
+.cs-value { font-variant-numeric: tabular-nums; }
+.cs-category { justify-self: start; padding-block: var(--space-2); background: linear-gradient(var(--ink-900), var(--ink-900)) left bottom / 0% var(--stroke-answer) no-repeat; text-wrap: balance; }
+/* The line answers a mouse and the keyboard. A tap or a click leaves none behind. */
+.cs-reading:has(:focus-visible) .cs-category { background-size: 100% var(--stroke-answer); }
+@media (hover: hover) { .cs-reading:hover .cs-category { background-size: 100% var(--stroke-answer); } }
+/* Safari drops :focus-visible when an arrow key moves the choice. It gives no focus to a click, so any focus will do. */
+@supports (font: -apple-system-body) { .cs-reading:focus-within .cs-category { background-size: 100% var(--stroke-answer); } }
+.cs-question { max-width: 15em; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); text-wrap: balance; }
+.cs-source { color: var(--text-muted); font: var(--text-page-small); }
+/* The name of the report stays whole wherever a line has room for it. */
+@media (min-width: 45rem) { .cs-source a { white-space: nowrap; } }
 
-/* Below this the words no longer fit inside the dial. It sets like the sun on a white ground. */
-@media (max-width: 1279px), (max-width: 79.99rem) {
-  .cs-signal { height: auto; }
-  .cs-signal::before { clip-path: polygon(42% 0, 100% 0, 100% calc(58vw * var(--sun-y) / var(--sun-x))); }
-  .cs-layout { display: grid; }
-  .cs-signal :is(h2, fieldset, .cs-figure, .cs-question, .cs-source) { position: static; width: auto; }
+/* The words stand inside the dial, on a drawing 1440 wide with its page column at 130.
+   --px is one pixel of that drawing. Past 1440 the column moves in, so the drawing starts
+   --in from the window: its title stays on the page column and its right side at the edge.
+   It also grows more slowly there, which is why larger text asks for a wider window. */
+@media screen and (min-width: max(1280px, 80rem, 145.6rem - 1180px)) {
+  .cs-signal {
+    --column: max(100vw * 130 / 1440, (100vw - var(--container)) / 2);
+    --px: calc((100vw - var(--column)) / 1310);
+    --in: calc(var(--column) - 130 * var(--px));
+    --shade-from: calc(var(--in) + 470 * var(--px));
+    --list: max(476 * var(--px), 27.5rem); /* Wide enough to keep its caption on one line at 1280. */
+    height: calc(960 * var(--px));
+  }
+  .cs-signal :is(h2, fieldset, .cs-figure, .cs-question, .cs-source), .cs-dial { position: absolute; }
+  /* No left: it stays where the page column puts it. */
+  .cs-signal h2 { top: calc(62 * var(--px)); }
+  .cs-dial { left: calc(var(--in) + 60 * var(--px)); bottom: 0; width: calc(1560 * var(--px)); }
+  .cs-digits { font-size: 36px; }
+  /* The big figure stands where 25 would be. */
+  .cs-digits [data-under-figure] { display: none; }
+  /* The list and the figure over it end on one line, short of the needle at 50. */
+  .cs-signal :is(fieldset, .cs-figure) { left: calc(var(--in) + 776 * var(--px) - var(--list)); width: var(--list); }
+  .cs-signal fieldset { top: calc(656 * var(--px)); }
+  .cs-figure { top: calc(452 * var(--px)); font-size: calc(196 * var(--px)); text-align: end; }
+  .cs-readings { margin-block-start: calc(16 * var(--px)); }
+  .cs-question { top: calc(68 * var(--px)); left: calc(var(--in) + 853 * var(--px)); }
+  .cs-source { bottom: calc(26 * var(--px)); left: calc(var(--in) + 1128 * var(--px)); width: max(244 * var(--px), 16.3em); }
+}
+
+/* In a smaller window, with larger text or on paper, the words no longer fit there. The
+   dial sets like the sun on a white ground, and they follow under it. */
+@media not screen and (min-width: max(1280px, 80rem, 145.6rem - 1180px)) {
   .cs-signal h2 { padding-block: var(--space-48) var(--space-28); }
-  .cs-dial { position: relative; left: 50%; width: 104vw; margin-inline-start: -52vw; }
+  .cs-dial { position: relative; display: block; width: 104vw; margin-inline: calc(50% - 52vw); }
   .cs-digits { font-size: 60px; }
+  /* Larger numbers need more room beside their marks. */
+  .cs-digits :nth-of-type(3) { transform: translateY(17px); }
+  .cs-digits :last-of-type { transform: translateX(-34px); }
   .cs-signal figure { position: relative; padding-block: var(--space-28) var(--space-48); }
   .cs-signal figure::before { content: ""; position: absolute; z-index: -1; inset: -1px -50vw 0; background: var(--surface-field); }
-  .cs-figure { margin-block-end: var(--space-14); margin-inline-start: -.05em; text-align: start; font-size: min(33vw, 11rem); }
+  .cs-figure { margin-block-end: var(--space-14); margin-inline-start: -.05em; font-size: min(33vw, 11rem); }
   .cs-readings { margin-block-start: var(--space-16); }
-  .cs-question { max-width: 15em; min-height: 3.6em; padding-block: var(--space-28) 0; }
-  .cs-source { max-width: 44em; padding-block-start: var(--space-22); }
+  .cs-question { min-height: 3.6em; padding-block-start: var(--space-28); }
+  .cs-source { max-width: 44em; padding-block-start: var(--space-22); text-wrap: pretty; }
+
+  /* With room for two columns, the figure and its question stand beside the list. A line
+     across the page closes the section, because the white ground runs on into Our team. */
+  @media (min-width: max(721px, 45rem)) {
+    .cs-signal figure { display: grid; grid-template: auto 1fr / var(--grid-editorial); column-gap: var(--space-28); align-items: start; padding-block-start: var(--space-56); }
+    .cs-figure { margin-block-start: -.09em; font-size: min(18vw, 11rem, var(--container) / 5); } /* Its top is level with the caption. */
+    .cs-signal fieldset { grid-area: 1 / 2 / span 2; }
+    .cs-question { min-height: 0; padding-block-start: 0; }
+    .cs-source { grid-column: 1 / -1; max-width: none; margin-block-start: var(--space-28); border-block-start: var(--stroke-hair) solid var(--line); text-wrap: balance; }
+  }
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .cs-pointer { transition: transform var(--move-arrive-wide) var(--ease-land); }
   .cs-category { transition: background-size var(--move-answer) var(--ease-arrive); }
@@ -80,4 +124,3 @@
   .cs-signal :is(h2, .cs-question, .cs-source, legend, .cs-figure, .cs-category, .cs-value) { background-color: Canvas; }
   .cs-reading input { appearance: auto; }
 }
-@media print { .cs-signal { height: auto; } }

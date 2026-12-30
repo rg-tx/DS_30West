@@ -66,7 +66,7 @@ const controls = `
 // Section markup is the website's own. The form on this page can never be sent.
 const inert = s => s.replace(/<form\b([^>]*?) action="[^"]*" method="post"([^>]*?) hidden>/g, '<form$1 data-inert$2>').replace(/ *<p id="contact-fallback">.*<\/p>\n/, '').replace(/(<button class="w30-button" type="submit") disabled/, '$1');
 const markup = (name, file = 'markup.html') => inert(read('components', name, file)).trimEnd();
-const again = { SurveyChart: 1, Office: 1, ConversationBand: 1, SiteChrome: 1 };
+const again = { Rest: 1, SurveyChart: 1, Office: 1, Partners: 1, Invite: 1, ConversationBand: 1, SiteChrome: 1 };
 const live = (name, html, extra = '') => {
   const a = about(name);
   return `
@@ -174,12 +174,15 @@ for (const button of document.querySelectorAll('.sys-again')) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
   button.hidden = false;
   button.addEventListener('click', () => {
-    const target = button.closest('.sys-live').querySelector('[data-arrive]');
-    target.classList.add('sys-still');
-    target.setAttribute('data-waiting', '');
-    target.scrollIntoView({ block: 'center' });
-    void target.offsetWidth;
-    requestAnimationFrame(() => { target.classList.remove('sys-still'); void target.offsetWidth; setTimeout(() => target.removeAttribute('data-waiting'), 250); });
+    // Our team has three moves. The others have one.
+    const targets = [...button.closest('.sys-live').querySelectorAll('[data-arrive]')];
+    const each = change => { targets.forEach(change); void targets[0].offsetWidth; };
+    each(target => { target.classList.add('sys-still'); target.setAttribute('data-waiting', ''); });
+    targets[0].scrollIntoView({ block: 'center' });
+    requestAnimationFrame(() => {
+      each(target => target.classList.remove('sys-still'));
+      setTimeout(() => each(target => target.removeAttribute('data-waiting')), 250);
+    });
   });
 }
 </script>

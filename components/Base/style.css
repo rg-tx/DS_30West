@@ -34,13 +34,14 @@ body {
 .w30-skip {
   position: absolute;
   z-index: 9;
-  inset: calc(-1 * var(--space-88)) auto auto var(--gutter-phone);
+  inset: 0 auto auto var(--gutter-phone);
+  translate: 0 -101%;
   padding: var(--space-14) var(--space-18);
   background: var(--ink-900);
   color: var(--white);
   font: var(--text-page-action);
 }
-.w30-skip:focus { inset-block-start: var(--gutter-phone); }
+.w30-skip:focus { inset-block-start: var(--gutter-phone); translate: none; }
 
 /* A quiet heading that marks a change of subject: a label, then a line to the edge. */
 .w30-marker { display: flex; align-items: center; gap: var(--space-18); font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }

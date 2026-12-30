@@ -26,11 +26,11 @@
 .report .overview, .report .section, .report .finding { margin-block-start: var(--section-pad); }
 .report :is(.overview, .section) h2 { margin-block-end: var(--space-28); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
 .report .index { margin: 0; padding: 0; list-style: none; border-block-end: var(--stroke-hair) solid var(--ink-900); }
-.report .index a { display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); box-shadow: none; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
+.report .index a { display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); --under: 0px; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 .report .index-title { font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
 .report .index small { display: block; margin-block-start: var(--space-4); color: var(--text-muted); font: var(--text-page-small); }
 .report .n { color: var(--ink-green); font: var(--text-page-label); font-variant-numeric: tabular-nums; }
-.report .effort { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-page-small); white-space: nowrap; }
+.report .effort { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-page-small); }
 .report .bars { display: inline-flex; gap: var(--space-2); }
 .report .bars i { box-sizing: border-box; width: 7px; height: 14px; border: var(--stroke-mark) solid var(--ink-900); }
 .report .bars i.on { background: var(--ink-900); }
@@ -41,6 +41,8 @@
 .report .works .evidence, .report .evidence { margin-block-start: var(--space-22); color: var(--text-muted); font: var(--text-page-small); letter-spacing: 0; }
 .report .evidence b { margin-inline-end: var(--space-8); color: var(--text-primary); }
 .report .conf { white-space: nowrap; }
+/* With large text on a small phone it may take two lines. */
+@media (max-width: 24em) { .report .conf { white-space: normal; } }
 .report .finding { scroll-margin-top: var(--space-20); }
 .report .finding header { display: grid; grid-template-columns: var(--columns); column-gap: var(--column-gap); padding-block: var(--space-22) var(--space-28); border-block-start: var(--stroke-section) solid var(--ink-900); }
 /* The number stands as tall as the title it belongs to. */

@@ -146,8 +146,10 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 @media (max-width: 359px) {
   .hero-copy .w30-actions > .w30-button { padding-inline: var(--space-18); }
 }
-/* A live canvas prints blank. Paper gets the picture. */
+/* A live canvas prints blank. Paper gets the picture, small enough to share the first page
+   with the bar above it. */
 @media print {
+  [data-gemini-hero] .gemini-hero { min-height: 0; zoom: .8; }
   [data-gemini-hero] .w30-compass canvas { display: none; }
   [data-gemini-hero] .w30-compass.is-live .still.light { visibility: visible; }
 }

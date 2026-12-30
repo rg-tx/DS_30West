@@ -11,8 +11,9 @@
   const waiting = () => document.querySelectorAll('[data-waiting][data-arrive]');
   function watch(element) {
     const part = (element.dataset.arrive && element.querySelector(element.dataset.arrive)) || element;
-    // Half of it, or as much as a short window can show.
-    const share = Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
+    // Half of it, or as much as a short window can show. data-share asks for more, for a
+    // part whose words stand at its foot.
+    const share = +element.dataset.share || Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
     // The tall margin counts "above the window" as seen, so a jump past it finishes it.
     const seen = new IntersectionObserver(([{ intersectionRatio }]) => {
       if (intersectionRatio < share - .01) return;
@@ -22,9 +23,16 @@
     element.setAttribute('data-waiting', '');
     seen.observe(part);
   }
-  for (const element of document.querySelectorAll('[data-arrive]')) {
-    if (!still.matches && element.getBoundingClientRect().top >= innerHeight) watch(element);
+  function start() {
+    for (const element of document.querySelectorAll('[data-arrive]')) {
+      if (!still.matches && element.getBoundingClientRect().top >= innerHeight) watch(element);
+    }
   }
+  // After a reload or going back, the browser returns the reader to where they were. Wait for
+  // that, or the moves around them would play a second time.
+  const visit = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (!visit || visit === 'navigate') start();
+  else addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(start)), { once: true });
   still.addEventListener('change', () => { if (still.matches) waiting().forEach(arrive); });
   addEventListener('beforeprint', () => waiting().forEach(arrive));
   // The keyboard, or a form pointing at a field, can get here before the move is over.
@@ -101,7 +109,8 @@
       const spots = cells.map(({ from, to }) => {
         range.setStart(node, from);
         range.setEnd(node, to);
-        const { left, top } = box(range), here = lines.find(({ bottom }) => top < bottom - 1) ?? lines[0];
+        // Lines set close together overlap, so a letter belongs to the line whose middle it starts above.
+        const { left, top } = box(range), here = lines.find(({ bottom, height }) => top < bottom - height / 2) ?? lines[0];
         if (here !== line) [line, first] = [here, from];
         const ruler = part();
         ruler.textContent = text.slice(first, to).replace(/\s+/g, ' ');
@@ -258,7 +267,7 @@
         place();
       });
     }
-    // The mobile menu above main and disclosures inside it both move scenes.
+    // The menu above main and disclosures inside it both move scenes.
     function refresh() { measure(); place(); }
     const resized = new ResizeObserver(refresh);
     resized.observe(document.body);
@@ -378,6 +387,8 @@
   const tokens = getComputedStyle(document.documentElement);
   const ms = name => parseFloat(tokens.getPropertyValue(name)) || 0;
   let run = 0;
+  // The story in its own milliseconds: the sheet is laid out, rests, then folds.
+  const LAY = ms('--move-wait') * 1.4, REST = ms('--move-beat') * 1.5, FOLD = ms('--move-squeeze');
 
   const drag = p => { p = Math.min(1, Math.max(0, p)); return p * p * p * (p * (p * 6 - 15) + 10); };
   const shape = points => `polygon(${points.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(',')})`;
@@ -407,29 +418,49 @@
     // Laid out flat, its stripes match the band above. Turning the pleats shades them.
     pleats.style.opacity = .39 + .31 * drag(folded);
     const reach = laid * (w + sx);
-    sheet.style.clipPath = laid < 1 ? `inset(-2px ${(w - reach).toFixed(2)}px ${-sy}px 0)` : '';
+    sheet.style.clipPath = `inset(-2px ${(w - reach).toFixed(2)}px ${-sy}px 0)`;
     needle.style.transform = `translate(${(Math.min(reach, foot[HOURS][0]) - needle.offsetWidth).toFixed(2)}px, ${(low - h).toFixed(2)}px) scaleY(.2)`;
   }
-  // Everything in its place. The style sheet lets the red line run down to the number.
+  // Everything in its place.
   function settle() {
     run++;
-    removeEventListener('scroll', passing);
+    removeEventListener('scroll', leaving);
     wall.removeAttribute('data-waiting');
     wall.removeAttribute('data-moving');
     for (const part of [sheet, white, shade, pleats, needle]) part.removeAttribute('style');
   }
-  // Someone reading on without stopping gets the result at once, just before the 48 hours
-  // leaves the window. Speed is no sign of it: a scroll gliding to rest here still moves.
-  const passed = () => before.getBoundingClientRect().top < innerHeight * .12;
-  function passing() { if (passed()) settle(); }
+  // Once the whole sheet is above the window there is nothing left to show.
+  const gone = () => sheet.getBoundingClientRect().bottom < 0;
+  function leaving() { if (gone()) settle(); }
 
+  // Someone reading on without stopping still sees the whole fold. The story hurries just
+  // enough to end before the 48 hours leaves the window, and takes its time when they rest.
+  // `speed` is how fast they scroll. It rises slowly and falls fast, so a flick that comes
+  // to rest here leaves most of the fold to be seen at its own pace.
+  const FASTEST = 6;
+  let left = LAY + REST + FOLD, then, place, speed;
+  // How much of the story to tell in this frame.
+  function tell(now) {
+    const top = before.getBoundingClientRect().top, time = now - then, going = (place - top) / time;
+    then = now;
+    place = top;
+    if (!time) return 0; // The first frame only takes a reading.
+    speed ??= going;
+    speed += (going - speed) * Math.min(1, time / (going > speed ? 500 : 60));
+    const room = top - innerHeight * .06;
+    return time * (room > 0 ? Math.min(FASTEST, Math.max(1, left * speed / room)) : FASTEST);
+  }
   const clock = (length, step = () => {}) => new Promise(done => {
-    const id = run, start = performance.now();
+    const id = run;
+    let told = 0;
+    then = undefined;
     requestAnimationFrame(function tick(now) {
       if (id !== run) return;
-      const part = Math.min(1, Math.max(0, (now - start) / length));
-      step(part);
-      if (part < 1) requestAnimationFrame(tick); else done();
+      const more = Math.min(length - told, tell(now));
+      told += more;
+      left -= more;
+      step(told / length);
+      if (told < length) requestAnimationFrame(tick); else done();
     });
   });
   // The tall margin counts "above the window" as seen, so a jump past it is noticed.
@@ -445,23 +476,25 @@
     wall.setAttribute('data-waiting', '');
     await seen(band, .5);
     if (!wall.hasAttribute('data-waiting')) return;
-    if (passed()) return settle();
-    addEventListener('scroll', passing, { passive: true });
+    if (gone()) return settle();
+    addEventListener('scroll', leaving, { passive: true });
     draw(0, 0);
     wall.setAttribute('data-moving', 'lay');
     wall.removeAttribute('data-waiting');
-    await clock(ms('--move-wait') * 1.4, part => draw(part, 0));
-    await clock(ms('--move-beat') * 1.5);
+    await clock(LAY, part => draw(part, 0));
+    await clock(REST);
     // The fold waits until its foot and the number can be seen.
     const id = run;
     await seen(result, .7);
     if (id !== run) return;
     wall.setAttribute('data-moving', 'fold');
-    await clock(ms('--move-squeeze'), part => {
+    await clock(FOLD, part => {
       draw(1, part);
       if (part > .85) wall.setAttribute('data-moving', 'land');
     });
     settle();
+    // The red line runs down to the number. A story cut short has no such move left over.
+    needle.animate({ transform: ['scaleY(.2)', 'none'] }, { duration: ms('--move-draw'), easing: tokens.getPropertyValue('--ease-arrive').trim() });
   }
   const start = () => { if (wall.getBoundingClientRect().top >= innerHeight) play().catch(settle); };
 

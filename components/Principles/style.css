@@ -2,6 +2,8 @@
    --px is one pixel of the drawing and sizes the pictures and the paragraphs. --word is the
    same for the names, which follow the window more closely. */
 .principles > h2 { padding-block: clamp(42px, 36.8px + 1.34vw, 56px) clamp(26px, 19.3px + 1.72vw, 44px); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+/* On a wide window it lines up with the names on the walls, not with the page column. */
+@container edition (width > max(880px, 55rem)) { .principles > h2 { width: auto; margin-inline: calc(130 * 100vw / 1440) 0; } }
 
 /* Drawn 1440 wide. Below 1200 the walls shrink more slowly than the window and run off its
    right side, so the paragraphs on them stay large enough to read. */
@@ -99,5 +101,5 @@
 /* On paper the title and the walls share a page. */
 @media print {
   .principles > h2 { break-after: avoid; }
-  .walls-scene { width: 100vw; zoom: .8; }
+  .walls-scene { width: 100vw; zoom: .8; print-color-adjust: exact; }
 }

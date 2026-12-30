@@ -36,13 +36,14 @@ body {
 .w30-skip {
   position: absolute;
   z-index: 9;
-  inset: calc(-1 * var(--space-88)) auto auto var(--gutter-phone);
+  inset: 0 auto auto var(--gutter-phone);
+  translate: 0 -101%;
   padding: var(--space-14) var(--space-18);
   background: var(--ink-900);
   color: var(--white);
   font: var(--text-page-action);
 }
-.w30-skip:focus { inset-block-start: var(--gutter-phone); }
+.w30-skip:focus { inset-block-start: var(--gutter-phone); translate: none; }
 
 /* A quiet heading that marks a change of subject: a label, then a line to the edge. */
 .w30-marker { display: flex; align-items: center; gap: var(--space-18); font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
@@ -74,39 +75,42 @@ body {
   justify-content: center;
   gap: var(--space-10);
   min-height: var(--control-height);
-  padding: 0 var(--space-22);
+  padding: var(--space-10) var(--space-22);
   border: 0;
   border-radius: 0;
   background-color: var(--ink-900);
   color: var(--white);
   font: var(--text-page-action);
   letter-spacing: 0;
+  text-align: start; /* With large text the words may need two lines. */
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
 }
 .w30-button:disabled, .w30-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .w30-button[aria-busy="true"] { opacity: 1; cursor: progress; }
 .w30-button--quiet { box-shadow: inset 0 0 0 var(--stroke-mark) var(--ink-900); background-color: transparent; color: var(--ink-900); }
 
-/* The line under a link is always there, so it reads as a link before anyone points at it. */
+/* The line under a link is always there, so it reads as a link before anyone points at it.
+   --under is how thick it is. It is a border whose room the margin gives back. Chrome draws
+   a shadow up the sides of the link too, on a screen like 125% or most Android phones. */
+.w30-link, :where(main, dialog) :where(a:not([class])) { --under: var(--stroke-hair); border-block-end: var(--under) solid currentColor; margin-block-end: calc(-1 * var(--under)); }
 .w30-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
   padding-block: var(--space-2) var(--space-4);
-  box-shadow: 0 var(--stroke-hair) 0 currentColor;
   color: var(--text-primary);
   font: var(--text-page-action);
   letter-spacing: 0;
   text-decoration: none;
 }
 /* An unseen area makes every link as tall as a fingertip. */
-.w30-link::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--tap-target); transform: translateY(-50%); }
-:is(.w30-button, .w30-link) svg { flex: none; width: 18px; height: 18px; fill: none; }
+.w30-link::after { content: ""; position: absolute; inset: calc(50% + var(--under) / 2) 0 auto; height: var(--tap-target); transform: translateY(-50%); }
+/* The arrow is 18px, and grows with the words. */
+:is(.w30-button, .w30-link) svg { flex: none; width: 1.125rem; height: 1.125rem; fill: none; }
 /* A link inside a sentence looks and answers the same way. */
-:where(main, dialog) :where(a:not([class])) { box-shadow: 0 var(--stroke-hair) 0 currentColor; text-decoration: none; }
+:where(main, dialog) :where(a:not([class])) { text-decoration: none; }
 
 /* The letter roll. script.js marks a control that can roll with data-roll, and lays a second
    set of letters over its words, each where the real one stands. They show only while they
@@ -135,15 +139,15 @@ body {
 /* The plain answer: at once, without a move. It is for a long link, a touch screen, reduced
    motion, high contrast, and the pages without a script. The line under a link gets heavier. */
 .w30-link[aria-current],
-:is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):is(:focus-visible, :active) { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+:is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):is(:focus-visible, :active) { --under: var(--stroke-answer); }
 /* A button, and a word in the bar at the top, have no line at rest. One appears under the words. */
 .w30-button[aria-busy="true"],
 :is(.w30-button, .editorial-header .w30-link):not([data-roll], :disabled, [aria-disabled="true"]):is(:focus-visible, :active) { text-decoration: underline; text-decoration-thickness: var(--stroke-answer); text-underline-offset: var(--space-8); }
 @media (hover: hover) {
-  :is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):hover { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+  :is(.w30-link, :where(main, dialog) :where(a:not([class]))):not([data-roll]):hover { --under: var(--stroke-answer); }
   :is(.w30-button, .editorial-header .w30-link):not([data-roll], :disabled, [aria-disabled="true"]):hover { text-decoration: underline; text-decoration-thickness: var(--stroke-answer); text-underline-offset: var(--space-8); }
 }
-.editorial-header .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { box-shadow: none; }
+.editorial-header .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { --under: 0px; }
 /* In the menu every name stands on a quiet line. Under the section you are in, the line is heavier and in ink. */
 .editorial-header-menu .w30-link[aria-current],
 .editorial-header-menu .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { box-shadow: inset 0 calc(-1 * var(--stroke-answer)) 0 currentColor; text-decoration: none; }
@@ -151,9 +155,8 @@ body {
 :is(.w30-button, .w30-link):active:not(:disabled) { translate: 0 1px; }
 
 .w30-field { display: grid; align-content: end; gap: var(--space-4); min-width: 0; }
-/* Labels and errors grow with the reader's text size, like the answers they belong to. */
-.w30-field label { font: var(--text-page-action); font-size: 1rem; letter-spacing: 0; }
-.w30-field label span { color: var(--text-muted); font: var(--text-page-small); font-size: .9375em; }
+.w30-field label { font: var(--text-page-action); letter-spacing: 0; }
+.w30-field label span { color: var(--text-muted); font: var(--text-page-small); }
 /* A ruled line to write on, like a paper form. */
 .w30-input {
   --line-ink: var(--line-control);
@@ -181,6 +184,9 @@ body {
 .w30-input[aria-invalid="true"] { --line-ink: var(--accent); }
 /* The keyboard ring stays on a select. A text field shows where you are by its cursor. */
 .w30-input:not(select):focus { outline: none; }
+/* Going back through a form, the browser stops with the field at the very top of the window.
+   This leaves room for its label above it, at any text size. */
+html:has(.w30-input:focus-visible) { scroll-padding-block-start: 3em; }
 textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 /* The arrow is part of the line drawing, so the select looks like its neighbours. */
 .w30-select { position: relative; display: block; }
@@ -196,17 +202,14 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
   transform: translateY(-75%) rotate(45deg);
   pointer-events: none;
 }
-.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-size: .9375rem; font-weight: 600; letter-spacing: 0; }
+.w30-error { display: flex; align-items: center; gap: var(--space-8); color: var(--text-primary); font: var(--text-page-small); font-weight: 600; letter-spacing: 0; }
 /* The compass needle, pointing at what needs fixing. */
 .w30-needle { flex: none; width: 5px; height: 13px; background: var(--accent); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
 @media (max-width: 560px) { .w30-actions > .w30-button { width: 100%; } }
 @media (forced-colors: active) {
   .w30-button { border: var(--stroke-mark) solid; }
-  .w30-link { border-block-end: var(--stroke-hair) solid; }
-  :where(main, dialog) :where(a:not([class])) { text-decoration: underline; }
-  /* Shadows are not drawn here, so the heavier line is an underline too. */
-  :is(.w30-link, :where(main, dialog) :where(a:not([class]))):is(:hover, :focus-visible, :active, [aria-current]),
+  /* Shadows are not drawn here, so in the menu the heavier line is an underline. */
   .editorial-header-menu .w30-link[aria-current],
   .editorial-header-menu .w30-link:not([data-roll]):is(:hover, :focus-visible, :active) { text-decoration: underline; text-decoration-thickness: var(--stroke-section); text-underline-offset: var(--space-4); }
   .w30-input { appearance: auto; }
@@ -214,6 +217,8 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
   .w30-select::after { display: none; } /* The browser draws its own arrow here. */
   .w30-needle { background: Highlight; forced-color-adjust: none; }
 }
+/* Browsers leave out backgrounds on paper. Without this the words would print white on nothing. */
+@media print { .w30-button { print-color-adjust: exact; } }
 
 /* ---------- components/SiteChrome/header.css ---------- */
 /* The bar and the menu under it. The menu is part of the page at every size: it pushes
@@ -222,9 +227,10 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 /* The page carries the line under the bar with it while it slides off the menu. */
 .editorial-header + * { box-shadow: 0 calc(-1 * var(--stroke-hair)) 0 var(--line); }
 .editorial-header-grid { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-40); }
-.editorial-header-brand { display: flex; align-items: center; min-block-size: var(--mast-height); margin-inline-end: auto; }
+/* The space above and below is outside the link, so the keyboard ring around it stays whole. */
+.editorial-header-brand { display: flex; align-items: center; min-block-size: var(--tap-target); margin-block: calc((var(--mast-height) - var(--tap-target)) / 2); margin-inline-end: auto; }
 .editorial-header-brand img { inline-size: var(--brand-width); }
-.editorial-header .w30-link { min-block-size: var(--tap-target); padding: 0; box-shadow: none; font: var(--text-label-sm); font-size: .9375rem; }
+.editorial-header .w30-link { --under: 0px; min-block-size: var(--tap-target); padding: 0; font: var(--text-label-sm); font-size: .9375rem; }
 .editorial-header .w30-link::after { content: none; }
 
 /* The button: a word and three lines. Open, the lines cross. */
@@ -291,7 +297,7 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 
 @media (max-width: 740px) {
   .editorial-header-grid { column-gap: var(--space-8); padding-block: var(--space-8); }
-  .editorial-header-brand { min-block-size: var(--tap-target); }
+  .editorial-header-brand { margin-block: 0; }
   .route-mast { min-block-size: 0; padding-block: var(--space-8); }
   :is(.editorial-header-brand, .route-mast-brand) img { inline-size: var(--brand-phone); }
   .editorial-header-grid > .editorial-header-contact { display: none; }
@@ -315,8 +321,7 @@ textarea.w30-input { display: block; min-height: 116px; resize: vertical; }
 @media (forced-colors: active) {
   :is(.editorial-header-brand, .route-mast-brand, .footer-study-mark) :is(img, svg) { forced-color-adjust: none; background: var(--surface-page); }
   .editorial-header-icon::before, .editorial-header-icon::after { background: ButtonText; forced-color-adjust: none; }
-  /* Each name already stands on a line, so it needs no second one. */
-  .editorial-header-menu li .w30-link:not([aria-current]) { border-block-end-color: Canvas; }
+  .editorial-header .w30-link { --under: var(--stroke-hair); }
 }
 @media print { .editorial-header-toggle { display: none; } }
 
@@ -469,8 +474,10 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 @media (max-width: 359px) {
   .hero-copy .w30-actions > .w30-button { padding-inline: var(--space-18); }
 }
-/* A live canvas prints blank. Paper gets the picture. */
+/* A live canvas prints blank. Paper gets the picture, small enough to share the first page
+   with the bar above it. */
 @media print {
+  [data-gemini-hero] .gemini-hero { min-height: 0; zoom: .8; }
   [data-gemini-hero] .w30-compass canvas { display: none; }
   [data-gemini-hero] .w30-compass.is-live .still.light { visibility: visible; }
 }
@@ -542,7 +549,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 .firm-intro { padding-block: var(--section-pad); }
 .firm-lead { grid-column: 1 / -1; font: var(--text-page-title); line-height: 1.0625; letter-spacing: var(--tracking-title); text-wrap: wrap; }
 .firm-lead > span { display: block; max-width: 14.6em; }
-.firm-detail { grid-column: 5 / -1; max-width: 28.2em; margin-block-start: var(--space-28); font: var(--text-page-copy); line-height: 1.46; letter-spacing: var(--tracking-copy); }
+.firm-detail { grid-column: 5 / -1; max-width: 28.2em; margin-block-start: var(--space-28); font: var(--text-page-copy); line-height: 1.46; letter-spacing: var(--tracking-copy); text-wrap: wrap; }
 
 /* The end of the sentence, cut out of a photograph of the green wall. Two lines at every
    width: the letters fill the page column, and grow past its right side once the window is
@@ -600,11 +607,13 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 /* Safari follows the rising columns when a link lands below them, so it may not scroll with them. */
 .rest { overflow: hidden; overflow: clip; overflow-anchor: none; background: var(--plane-sky); }
 /* --px is one pixel of the drawing, whose page column is 1180 wide. Title and beam start
-   at the page column. Past 1440 the whole scene grows with the window instead.
+   at the page column at every width. Past 1440 the scene still starts there and fills the
+   window to its right side, 1310 in the drawing. --end is the room after the last column.
    --fall is how far below its shape a shadow lands on the wall, --floor-fall on the floor. */
 .rest > * {
-  --edge: max(var(--gutter), min(100cqi * 130 / 1440, (100cqi - var(--container)) / 2));
-  --px: calc((100cqi - 2 * var(--edge)) / 1180);
+  --edge: max(var(--gutter), (100cqi - var(--container)) / 2);
+  --px: max((100cqi - 2 * var(--edge)) / 1180, (100cqi - var(--edge)) / 1310);
+  --end: calc(100cqi - var(--edge) - 1180 * var(--px));
   --fall: calc(34 * var(--px));
   --floor-fall: calc(17 * var(--px));
   --run: calc(var(--fall) * var(--sun-x) / var(--sun-y));
@@ -618,7 +627,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   align-items: start;
   align-content: start; /* Safari adds the padding to the minimum height without this. */
   min-height: calc(420 * var(--px));
-  padding: calc(84 * var(--px)) var(--edge) var(--space-56);
+  padding: calc(84 * var(--px)) var(--end) var(--space-56) var(--edge);
 }
 /* White passes on this blue only because it is large. */
 .rest-head h2 {
@@ -661,7 +670,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 .rest-picture::after { content: ""; position: relative; z-index: 1; display: block; height: calc(120 * var(--px)); background: var(--plane-sand); }
 
 /* Every other track is a gap. Larger text widens a column and takes it from the gaps. */
-.rest-columns { display: grid; grid-template-columns: 30fr 76fr 190fr 260fr 52fr 260fr 52fr 260fr; min-height: calc(320 * var(--px)); margin-inline: var(--edge); }
+.rest-columns { display: grid; grid-template-columns: 30fr 76fr 190fr 260fr 52fr 260fr 52fr 260fr; min-height: calc(320 * var(--px)); margin-inline: var(--edge) var(--end); }
 .rest-columns > p { position: relative; display: grid; grid-column: calc(2 * var(--n)); }
 .rest-columns > :nth-child(1) { --n: 1; } .rest-columns > :nth-child(2) { --n: 2; } .rest-columns > :nth-child(3) { --n: 3; } .rest-columns > :nth-child(4) { --n: 4; }
 .rest-columns span {
@@ -698,7 +707,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 
 /* Phones have their own drawing, whose page column is 358 wide. */
 @container edition (width <= 720px) {
-  .rest > * { --edge: var(--gutter); --px: calc((100cqi - 2 * var(--edge)) / 358); --fall: calc(12 * var(--px)); --floor-fall: calc(8 * var(--px)); }
+  .rest > * { --edge: var(--gutter); --end: var(--edge); --px: calc((100cqi - 2 * var(--edge)) / 358); --fall: calc(12 * var(--px)); --floor-fall: calc(8 * var(--px)); }
   .rest-head { padding-block: calc(44 * var(--px)) calc(40 * var(--px)); }
   .rest-head h2 { margin-inline-start: calc(-1 * var(--px)); font-size: calc(44 * var(--px)); line-height: 1; }
   .rest-beam { height: calc(78 * var(--px)); padding: calc(5 * var(--px)) calc(10 * var(--px)); font-size: calc(60 * var(--px)); line-height: 1.1; }
@@ -748,6 +757,8 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
    --px is one pixel of the drawing and sizes the pictures and the paragraphs. --word is the
    same for the names, which follow the window more closely. */
 .principles > h2 { padding-block: clamp(42px, 36.8px + 1.34vw, 56px) clamp(26px, 19.3px + 1.72vw, 44px); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+/* On a wide window it lines up with the names on the walls, not with the page column. */
+@container edition (width > max(880px, 55rem)) { .principles > h2 { width: auto; margin-inline: calc(130 * 100vw / 1440) 0; } }
 
 /* Drawn 1440 wide. Below 1200 the walls shrink more slowly than the window and run off its
    right side, so the paragraphs on them stay large enough to read. */
@@ -845,7 +856,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 /* On paper the title and the walls share a page. */
 @media print {
   .principles > h2 { break-after: avoid; }
-  .walls-scene { width: 100vw; zoom: .8; }
+  .walls-scene { width: 100vw; zoom: .8; print-color-adjust: exact; }
 }
 
 /* ---------- components/Intake/style.css ---------- */
@@ -858,10 +869,10 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
    the start of the fold; without it nothing here is hidden. */
 .intake-story { container-type: inline-size; background: var(--plane-sand); color: var(--text-primary); }
 .intake-wall {
-  /* The page column up to 1440. Above that it grows with the photo scenes, as
-     long as both numbers still fit in the window together. */
-  --edge: max(var(--gutter), (100cqw - clamp(var(--container), min(82cqw, 130svh), 1700px)) / 2);
-  --track: calc(100cqw - 2 * var(--edge));
+  /* It starts on the page column at every width. Past 1440 the sheet grows to the right,
+     as long as both numbers still fit in the window together. */
+  --edge: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --track: clamp(100cqw - 2 * var(--edge), min((100cqw - var(--edge)) * .9, 130svh), 1700px);
   --px: calc(var(--track) / 2046);
   /* The same unit up and down. It is smaller in a short window. */
   --gap: var(--px);
@@ -875,7 +886,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   --fall: calc(330 * var(--gap));
   position: relative;
   isolation: isolate;
-  padding: calc(80 * var(--gap)) var(--edge) calc(86 * var(--gap));
+  padding: calc(80 * var(--gap)) calc(100cqw - var(--edge) - var(--track)) calc(86 * var(--gap)) var(--edge);
 }
 /* The building's own shadow. Its edge runs at the angle of every sheet's shadow. */
 .intake-wall::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--shade); clip-path: polygon(80% 0, 100% 0, 100% calc(20cqw * var(--sun-y) / var(--sun-x))); }
@@ -927,7 +938,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 .intake-how, .intake-yours { grid-column: 2; max-width: 18.1em; }
 .intake-how { grid-row: 3; align-self: end; }
 .intake-yours { grid-row: 4; margin-block-start: var(--space-16); }
-.intake-credit { grid-area: 6 / 2; margin-block: var(--space-24) calc(16 * var(--gap)); font: var(--text-page-small); font-size: .9375rem; letter-spacing: 0; }
+.intake-credit { grid-area: 6 / 2; margin-block: var(--space-24) calc(16 * var(--gap)); font: var(--text-page-small); letter-spacing: 0; }
 
 /* The steps open in place. The link is the summary, so it works without scripts. */
 .intake-more { grid-area: 5 / 2; }
@@ -937,16 +948,15 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 /* The arrow points down, and leaves that way when the letters roll. */
 .intake-more summary svg { --leave: 0 100%; --come: 0 -100%; width: 1em; height: 1em; }
 /* Open: the arrow turns over and the line stays heavy. */
-.intake-more[open] summary { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+.intake-more[open] summary { --under: var(--stroke-answer); }
 .intake-more[open] summary svg { rotate: 180deg; }
 .intake-changed { display: grid; row-gap: var(--space-34); padding-block-start: var(--space-28); }
 .intake-changed p { max-width: 21.3em; margin-inline-end: var(--space-24); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 /* At full width their lines break where they are drawn, in every browser. */
 @media (min-width: 961px) { .intake-how, .intake-yours, .intake-changed p { text-wrap: wrap; } }
 .intake-results { display: grid; row-gap: var(--space-52); margin: 0; }
-.intake-results div { display: flex; flex-direction: column-reverse; justify-content: flex-end; row-gap: var(--space-4); }
-.intake-results dt { font: var(--text-page-label); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-wrap: balance; }
-.intake-results dd { margin: 0; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.intake-results dt { margin-block-end: var(--space-4); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.intake-results dd { margin: 0; font: var(--text-page-label); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-wrap: balance; }
 /* What opens is as wide as the sheet and lies below the result, so nothing above it
    moves. A browser that cannot place it there opens it under the link instead. */
 @supports selector(::details-content) {
@@ -962,10 +972,11 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 .intake-now dt + dd { transform-origin: left 70%; }
 .intake-wall:is([data-waiting], [data-moving]:not([data-moving="land"])) .intake-now dt + dd { transform: scale(.8); }
 .intake-wall[data-waiting] :is(.intake-sheet, .intake-needle) { visibility: hidden; }
+/* A layer of its own while it moves. Without one, Safari's engine leaves out the shadow past its edge. */
+.intake-wall[data-moving] .intake-sheet { will-change: transform; }
 @media (prefers-reduced-motion: no-preference) {
   .intake-now dt + dd { transition: transform var(--move-land) var(--ease-land); }
   .intake-more summary svg { transition: rotate var(--move-answer) var(--ease-arrive); }
-  .intake-wall:not([data-waiting], [data-moving]) .intake-needle { transition: transform var(--move-draw) var(--ease-arrive); }
 }
 
 @media (min-width: 961px) and (max-height: 860px) {
@@ -1010,8 +1021,9 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   .intake-yours { grid-area: 5 / 1; max-width: 20em; margin-block-start: var(--space-10); }
   .intake-more, .intake-more summary { grid-area: 6 / 1; }
   .intake-more summary { gap: var(--space-8); margin-block-start: var(--space-12); }
-  .intake-credit { grid-area: 7 / 1; margin-block-start: var(--space-10); }
-  .intake-more::details-content { grid-row: 8 / 9; }
+  /* What opens comes right under its link, and the credit last, as it is read aloud. */
+  .intake-more::details-content { grid-row: 7 / 8; }
+  .intake-credit { grid-area: 8 / 1; margin-block-start: var(--space-10); }
   .intake-changed { padding-block: calc(48 * var(--px)) var(--space-12); }
   .intake-changed p { margin-inline-end: 0; }
   .intake-results { row-gap: var(--space-28); margin-block-start: 0; }
@@ -1090,13 +1102,12 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
    opening in a flat yellow plane, so the sun shades its upper left edge. Choosing
    a pressure swings the red needle, and the shadow it throws, to that number. */
 .cs-signal {
-  --px: calc(100vw / 1440);
   --reading: 73;
+  --shade-from: 42vw;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   overflow: clip;
-  height: calc(960 * var(--px));
   background: var(--plane-yellow);
 }
 .cs-signal:has([value="54"]:checked) { --reading: 54; }
@@ -1107,55 +1118,100 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   z-index: -2;
   inset: 0;
   background: var(--plane-yellow-shade);
-  clip-path: polygon(calc(470 * var(--px)) 0, 100% 0, 100% calc(970 * var(--px) * var(--sun-y) / var(--sun-x)));
+  clip-path: polygon(var(--shade-from) 0, 100% 0, 100% calc((100vw - var(--shade-from)) * var(--sun-y) / var(--sun-x)));
 }
-.cs-dial { position: absolute; z-index: -1; left: calc(60 * var(--px)); bottom: 0; width: calc(1560 * var(--px)); height: auto; overflow: hidden; }
+.cs-signal h2 { max-width: 8.2em; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+
+.cs-dial { z-index: -1; height: auto; overflow: hidden; }
 .cs-rim { fill: var(--plane-concrete); }
 .cs-face { fill: var(--surface-field); }
 .cs-ticks { stroke: var(--ink-900); }
-.cs-digits { fill: var(--ink-900); font-family: var(--font-body); font-size: 36px; font-weight: 600; text-anchor: middle; }
-/* The big figure stands where 25 would be. */
-@media (min-width: 1280px) and (min-width: 80rem) { .cs-digits [data-under-figure] { display: none; } }
+.cs-digits { fill: var(--ink-900); font-family: var(--font-body); font-weight: 600; text-anchor: middle; }
 .cs-pointer { fill: var(--accent); transform: rotate(calc(var(--reading) * 1.8deg)); }
 .cs-shadow .cs-pointer { fill: var(--plane-concrete-shade); }
 .cs-hub { fill: var(--ink-900); }
 
-.cs-signal h2 { position: absolute; top: calc(62 * var(--px)); left: calc(130 * var(--px)); max-width: 8.2em; font: var(--text-page-title); letter-spacing: var(--tracking-title); text-wrap: balance; }
-.cs-signal fieldset { position: absolute; top: calc(656 * var(--px)); left: calc(300 * var(--px)); width: calc(476 * var(--px)); min-width: 0; padding: 0; border: 0; }
-.cs-signal legend { padding: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 /* The big figure sits above its caption. The radio buttons say the same to a screen reader. */
-.cs-figure { display: block; position: absolute; top: calc(452 * var(--px)); left: calc(300 * var(--px)); width: calc(484 * var(--px)); text-align: end; font-family: var(--font-body); font-weight: 600; font-size: calc(196 * var(--px)); line-height: .92; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
+.cs-figure { display: block; font-family: var(--font-body); font-weight: 600; line-height: .92; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
 :is(.cs-figure, .cs-question) > span { display: none; }
 .cs-signal:has([value="73"]:checked) [data-for="73"],
 .cs-signal:has([value="54"]:checked) [data-for="54"],
 .cs-signal:has([value="50"]:checked) [data-for="50"] { display: block; }
-.cs-readings { margin-block-start: calc(16 * var(--px)); }
-.cs-reading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); min-height: var(--tap-target); padding-block: var(--space-4); border-block-start: var(--stroke-hair) solid var(--line); cursor: pointer; }
-.cs-category { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
-.cs-value { font: var(--text-page-label); letter-spacing: var(--tracking-copy); font-variant-numeric: tabular-nums; }
+.cs-signal fieldset { min-width: 0; padding: 0; border: 0; }
+.cs-signal legend { padding: 0; font: var(--text-page-body); letter-spacing: var(--tracking-copy); text-wrap: balance; }
+/* 53px tall as drawn. The padding shows once an answer takes two lines. */
+.cs-reading { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-14); min-height: 53px; padding-block: 11px; border-block-start: var(--stroke-hair) solid var(--line); cursor: pointer; }
 .cs-reading input { box-sizing: border-box; width: 22px; height: 22px; margin: 0; border: var(--stroke-answer) solid var(--ink-900); border-radius: 50%; background: transparent; appearance: none; cursor: inherit; }
 .cs-reading input:checked { box-shadow: inset 0 0 0 4px var(--surface-field), inset 0 0 0 12px var(--ink-900); }
-.cs-category { background: linear-gradient(var(--ink-900), var(--ink-900)) left bottom / 0% var(--stroke-answer) no-repeat; justify-self: start; padding-block: var(--space-2); }
-.cs-reading:is(:hover, :focus-within) .cs-category { background-size: 100% var(--stroke-answer); }
-.cs-question { position: absolute; top: calc(68 * var(--px)); left: calc(831 * var(--px)); max-width: 15em; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); text-wrap: balance; }
-.cs-source { position: absolute; bottom: calc(26 * var(--px)); right: calc(34 * var(--px)); width: calc(278 * var(--px)); color: var(--text-muted); font: var(--text-page-small); }
+:is(.cs-category, .cs-value) { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
+.cs-value { font-variant-numeric: tabular-nums; }
+.cs-category { justify-self: start; padding-block: var(--space-2); background: linear-gradient(var(--ink-900), var(--ink-900)) left bottom / 0% var(--stroke-answer) no-repeat; text-wrap: balance; }
+/* The line answers a mouse and the keyboard. A tap or a click leaves none behind. */
+.cs-reading:has(:focus-visible) .cs-category { background-size: 100% var(--stroke-answer); }
+@media (hover: hover) { .cs-reading:hover .cs-category { background-size: 100% var(--stroke-answer); } }
+/* Safari drops :focus-visible when an arrow key moves the choice. It gives no focus to a click, so any focus will do. */
+@supports (font: -apple-system-body) { .cs-reading:focus-within .cs-category { background-size: 100% var(--stroke-answer); } }
+.cs-question { max-width: 15em; font: var(--text-page-intro); letter-spacing: var(--tracking-intro); text-wrap: balance; }
+.cs-source { color: var(--text-muted); font: var(--text-page-small); }
+/* The name of the report stays whole wherever a line has room for it. */
+@media (min-width: 45rem) { .cs-source a { white-space: nowrap; } }
 
-/* Below this the words no longer fit inside the dial. It sets like the sun on a white ground. */
-@media (max-width: 1279px), (max-width: 79.99rem) {
-  .cs-signal { height: auto; }
-  .cs-signal::before { clip-path: polygon(42% 0, 100% 0, 100% calc(58vw * var(--sun-y) / var(--sun-x))); }
-  .cs-layout { display: grid; }
-  .cs-signal :is(h2, fieldset, .cs-figure, .cs-question, .cs-source) { position: static; width: auto; }
+/* The words stand inside the dial, on a drawing 1440 wide with its page column at 130.
+   --px is one pixel of that drawing. Past 1440 the column moves in, so the drawing starts
+   --in from the window: its title stays on the page column and its right side at the edge.
+   It also grows more slowly there, which is why larger text asks for a wider window. */
+@media screen and (min-width: max(1280px, 80rem, 145.6rem - 1180px)) {
+  .cs-signal {
+    --column: max(100vw * 130 / 1440, (100vw - var(--container)) / 2);
+    --px: calc((100vw - var(--column)) / 1310);
+    --in: calc(var(--column) - 130 * var(--px));
+    --shade-from: calc(var(--in) + 470 * var(--px));
+    --list: max(476 * var(--px), 27.5rem); /* Wide enough to keep its caption on one line at 1280. */
+    height: calc(960 * var(--px));
+  }
+  .cs-signal :is(h2, fieldset, .cs-figure, .cs-question, .cs-source), .cs-dial { position: absolute; }
+  /* No left: it stays where the page column puts it. */
+  .cs-signal h2 { top: calc(62 * var(--px)); }
+  .cs-dial { left: calc(var(--in) + 60 * var(--px)); bottom: 0; width: calc(1560 * var(--px)); }
+  .cs-digits { font-size: 36px; }
+  /* The big figure stands where 25 would be. */
+  .cs-digits [data-under-figure] { display: none; }
+  /* The list and the figure over it end on one line, short of the needle at 50. */
+  .cs-signal :is(fieldset, .cs-figure) { left: calc(var(--in) + 776 * var(--px) - var(--list)); width: var(--list); }
+  .cs-signal fieldset { top: calc(656 * var(--px)); }
+  .cs-figure { top: calc(452 * var(--px)); font-size: calc(196 * var(--px)); text-align: end; }
+  .cs-readings { margin-block-start: calc(16 * var(--px)); }
+  .cs-question { top: calc(68 * var(--px)); left: calc(var(--in) + 853 * var(--px)); }
+  .cs-source { bottom: calc(26 * var(--px)); left: calc(var(--in) + 1128 * var(--px)); width: max(244 * var(--px), 16.3em); }
+}
+
+/* In a smaller window, with larger text or on paper, the words no longer fit there. The
+   dial sets like the sun on a white ground, and they follow under it. */
+@media not screen and (min-width: max(1280px, 80rem, 145.6rem - 1180px)) {
   .cs-signal h2 { padding-block: var(--space-48) var(--space-28); }
-  .cs-dial { position: relative; left: 50%; width: 104vw; margin-inline-start: -52vw; }
+  .cs-dial { position: relative; display: block; width: 104vw; margin-inline: calc(50% - 52vw); }
   .cs-digits { font-size: 60px; }
+  /* Larger numbers need more room beside their marks. */
+  .cs-digits :nth-of-type(3) { transform: translateY(17px); }
+  .cs-digits :last-of-type { transform: translateX(-34px); }
   .cs-signal figure { position: relative; padding-block: var(--space-28) var(--space-48); }
   .cs-signal figure::before { content: ""; position: absolute; z-index: -1; inset: -1px -50vw 0; background: var(--surface-field); }
-  .cs-figure { margin-block-end: var(--space-14); margin-inline-start: -.05em; text-align: start; font-size: min(33vw, 11rem); }
+  .cs-figure { margin-block-end: var(--space-14); margin-inline-start: -.05em; font-size: min(33vw, 11rem); }
   .cs-readings { margin-block-start: var(--space-16); }
-  .cs-question { max-width: 15em; min-height: 3.6em; padding-block: var(--space-28) 0; }
-  .cs-source { max-width: 44em; padding-block-start: var(--space-22); }
+  .cs-question { min-height: 3.6em; padding-block-start: var(--space-28); }
+  .cs-source { max-width: 44em; padding-block-start: var(--space-22); text-wrap: pretty; }
+
+  /* With room for two columns, the figure and its question stand beside the list. A line
+     across the page closes the section, because the white ground runs on into Our team. */
+  @media (min-width: max(721px, 45rem)) {
+    .cs-signal figure { display: grid; grid-template: auto 1fr / var(--grid-editorial); column-gap: var(--space-28); align-items: start; padding-block-start: var(--space-56); }
+    .cs-figure { margin-block-start: -.09em; font-size: min(18vw, 11rem, var(--container) / 5); } /* Its top is level with the caption. */
+    .cs-signal fieldset { grid-area: 1 / 2 / span 2; }
+    .cs-question { min-height: 0; padding-block-start: 0; }
+    .cs-source { grid-column: 1 / -1; max-width: none; margin-block-start: var(--space-28); border-block-start: var(--stroke-hair) solid var(--line); text-wrap: balance; }
+  }
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .cs-pointer { transition: transform var(--move-arrive-wide) var(--ease-land); }
   .cs-category { transition: background-size var(--move-answer) var(--ease-arrive); }
@@ -1168,7 +1224,6 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   .cs-signal :is(h2, .cs-question, .cs-source, legend, .cs-figure, .cs-category, .cs-value) { background-color: Canvas; }
   .cs-reading input { appearance: auto; }
 }
-@media print { .cs-signal { height: auto; } }
 
 /* ---------- components/Office/style.css ---------- */
 /* Our team: three openings in a white wall, and a person standing in each. The head rises
@@ -1215,7 +1270,7 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   }
 }
 @media (forced-colors: active) { .team-wall { forced-color-adjust: none; } }
-@media print { .team-wall { print-color-adjust: exact; } .team-person { break-inside: avoid; } }
+@media print { .team-wall { print-color-adjust: exact; } .team-person { break-inside: avoid; } #office-title { break-after: avoid; } }
 
 /* ---------- components/Partners/style.css ---------- */
 /* Our partners: who they are on the page column, and one photo that runs off the right edge. */
@@ -1489,8 +1544,9 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 /* ---------- components/SiteChrome/footer.css ---------- */
 /* The footer: the wordmark at full width, working as the instrument it is.
    Its slash is a compass needle. It swings once from north to 30 degrees west. */
-.footer-lume { position: relative; overflow: hidden; overflow: clip; background: var(--surface-field); }
-.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: clamp(var(--space-56), 14vw, 270px); }
+.footer-lume { --ring: calc(var(--focus-inset) + var(--focus-width)); position: relative; overflow: hidden; overflow: clip; padding-block-start: var(--ring); background: var(--surface-field); }
+/* It starts a ring's width below the top, so the keyboard ring around it is not cut off. */
+.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: calc(clamp(var(--space-56), 14vw, 270px) - var(--ring)); }
 .footer-study-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-mark-ink { fill: var(--ink-900); }
 .footer-needle { transform-box: view-box; transform-origin: 94.47px -35.6px; }
@@ -1499,10 +1555,10 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
 .footer-sector-south { fill: var(--plane-concrete); }
 .footer-ticks { stroke: var(--ink-900); stroke-width: .6; }
 .footer-study-inner { position: relative; }
-.footer-study-utility { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-40); padding-block: clamp(var(--space-24), 4.4vw, 64px) clamp(var(--space-20), 2.6vw, 40px); }
+.footer-study-utility { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4) var(--space-40); padding-block: clamp(var(--space-24), 4.4vw, 64px) clamp(var(--space-20), 2.6vw, 40px); }
 .footer-study-location { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
-.footer-study-links { display: flex; flex-wrap: wrap; gap: var(--space-2) clamp(var(--space-20), 3vw, var(--space-40)); }
-.footer-study-links a { margin-block: calc((var(--tap-target) - 28px) / 2); }
+/* Far enough apart, when they wrap, for a finger to touch only one. */
+.footer-study-links { display: flex; flex-wrap: wrap; gap: var(--space-18) clamp(var(--space-20), 3vw, var(--space-40)); padding-block: var(--space-8); }
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-needle, .footer-sector { transition: transform var(--move-arrive-wide) var(--ease-land); }
@@ -1524,8 +1580,11 @@ body { --hero-header: calc(var(--mast-height) + var(--stroke-hair)); }
   color: var(--text-primary);
 }
 dialog.photo-credits-interstitial::backdrop { background: var(--veil); }
-.photo-credits-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-14); padding-block-end: var(--space-28); }
-.photo-credits-header h2 { font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+/* In high contrast the dialog and the page behind it can be the same color. */
+@media (forced-colors: active) { dialog.photo-credits-interstitial { border: var(--stroke-mark) solid; } }
+/* With large text on a small phone the button goes under the title. */
+.photo-credits-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-14); padding-block-end: var(--space-28); }
+.photo-credits-header h2 { flex: 1 1 min-content; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
 .photo-credits-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-4) var(--space-22); padding-block: var(--space-16); border-block-start: var(--stroke-hair) solid var(--line); }
 .photo-credits-list dt { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
 .photo-credits-list dd { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
@@ -1614,11 +1673,11 @@ dialog.photo-credits-interstitial::backdrop { background: var(--veil); }
 .report .overview, .report .section, .report .finding { margin-block-start: var(--section-pad); }
 .report :is(.overview, .section) h2 { margin-block-end: var(--space-28); font: var(--text-page-lead); letter-spacing: var(--tracking-lead); }
 .report .index { margin: 0; padding: 0; list-style: none; border-block-end: var(--stroke-hair) solid var(--ink-900); }
-.report .index a { display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); box-shadow: none; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
+.report .index a { display: grid; grid-template-columns: var(--space-48) minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-14); padding-block: var(--space-18); --under: 0px; border-block-start: var(--stroke-hair) solid var(--ink-900); font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
 .report .index-title { font: var(--text-page-intro); letter-spacing: var(--tracking-intro); }
 .report .index small { display: block; margin-block-start: var(--space-4); color: var(--text-muted); font: var(--text-page-small); }
 .report .n { color: var(--ink-green); font: var(--text-page-label); font-variant-numeric: tabular-nums; }
-.report .effort { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-page-small); white-space: nowrap; }
+.report .effort { display: inline-flex; align-items: center; gap: var(--space-8); font: var(--text-page-small); }
 .report .bars { display: inline-flex; gap: var(--space-2); }
 .report .bars i { box-sizing: border-box; width: 7px; height: 14px; border: var(--stroke-mark) solid var(--ink-900); }
 .report .bars i.on { background: var(--ink-900); }
@@ -1629,6 +1688,8 @@ dialog.photo-credits-interstitial::backdrop { background: var(--veil); }
 .report .works .evidence, .report .evidence { margin-block-start: var(--space-22); color: var(--text-muted); font: var(--text-page-small); letter-spacing: 0; }
 .report .evidence b { margin-inline-end: var(--space-8); color: var(--text-primary); }
 .report .conf { white-space: nowrap; }
+/* With large text on a small phone it may take two lines. */
+@media (max-width: 24em) { .report .conf { white-space: normal; } }
 .report .finding { scroll-margin-top: var(--space-20); }
 .report .finding header { display: grid; grid-template-columns: var(--columns); column-gap: var(--column-gap); padding-block: var(--space-22) var(--space-28); border-block-start: var(--stroke-section) solid var(--ink-900); }
 /* The number stands as tall as the title it belongs to. */

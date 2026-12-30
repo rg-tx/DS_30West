@@ -3,7 +3,7 @@
 .firm-intro { padding-block: var(--section-pad); }
 .firm-lead { grid-column: 1 / -1; font: var(--text-page-title); line-height: 1.0625; letter-spacing: var(--tracking-title); text-wrap: wrap; }
 .firm-lead > span { display: block; max-width: 14.6em; }
-.firm-detail { grid-column: 5 / -1; max-width: 28.2em; margin-block-start: var(--space-28); font: var(--text-page-copy); line-height: 1.46; letter-spacing: var(--tracking-copy); }
+.firm-detail { grid-column: 5 / -1; max-width: 28.2em; margin-block-start: var(--space-28); font: var(--text-page-copy); line-height: 1.46; letter-spacing: var(--tracking-copy); text-wrap: wrap; }
 
 /* The end of the sentence, cut out of a photograph of the green wall. Two lines at every
    width: the letters fill the page column, and grow past its right side once the window is

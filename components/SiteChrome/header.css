@@ -4,9 +4,10 @@
 /* The page carries the line under the bar with it while it slides off the menu. */
 .editorial-header + * { box-shadow: 0 calc(-1 * var(--stroke-hair)) 0 var(--line); }
 .editorial-header-grid { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-40); }
-.editorial-header-brand { display: flex; align-items: center; min-block-size: var(--mast-height); margin-inline-end: auto; }
+/* The space above and below is outside the link, so the keyboard ring around it stays whole. */
+.editorial-header-brand { display: flex; align-items: center; min-block-size: var(--tap-target); margin-block: calc((var(--mast-height) - var(--tap-target)) / 2); margin-inline-end: auto; }
 .editorial-header-brand img { inline-size: var(--brand-width); }
-.editorial-header .w30-link { min-block-size: var(--tap-target); padding: 0; box-shadow: none; font: var(--text-label-sm); font-size: .9375rem; }
+.editorial-header .w30-link { --under: 0px; min-block-size: var(--tap-target); padding: 0; font: var(--text-label-sm); font-size: .9375rem; }
 .editorial-header .w30-link::after { content: none; }
 
 /* The button: a word and three lines. Open, the lines cross. */
@@ -73,7 +74,7 @@
 
 @media (max-width: 740px) {
   .editorial-header-grid { column-gap: var(--space-8); padding-block: var(--space-8); }
-  .editorial-header-brand { min-block-size: var(--tap-target); }
+  .editorial-header-brand { margin-block: 0; }
   .route-mast { min-block-size: 0; padding-block: var(--space-8); }
   :is(.editorial-header-brand, .route-mast-brand) img { inline-size: var(--brand-phone); }
   .editorial-header-grid > .editorial-header-contact { display: none; }
@@ -97,7 +98,6 @@
 @media (forced-colors: active) {
   :is(.editorial-header-brand, .route-mast-brand, .footer-study-mark) :is(img, svg) { forced-color-adjust: none; background: var(--surface-page); }
   .editorial-header-icon::before, .editorial-header-icon::after { background: ButtonText; forced-color-adjust: none; }
-  /* Each name already stands on a line, so it needs no second one. */
-  .editorial-header-menu li .w30-link:not([aria-current]) { border-block-end-color: Canvas; }
+  .editorial-header .w30-link { --under: var(--stroke-hair); }
 }
 @media print { .editorial-header-toggle { display: none; } }

@@ -22,7 +22,7 @@ execFileSync('python3', ['tools/build_tokens.py', 'tokens.json', 'tokens.css', .
 const tokens = read('tokens.css'), known = new Set([...tokens.matchAll(/^\s*--([\w-]+):/gm)].map(m => m[1]));
 const problems = [];
 // Settings a page or a parent hands to a component. Each is explained in that component's stylesheet.
-const settings = new Set(['ground', 'shade', 'w', 'cutout']);
+const settings = new Set(['ground', 'shade', 'w']);
 const blank = s => s.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
 
 // The rules every stylesheet keeps. Colors, type sizes and durations come from tokens.json.

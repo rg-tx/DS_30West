@@ -44,7 +44,7 @@ Never edit `tokens.css`, anything in `dist/`, any `markup.html`, or `30west.css`
 ## Rules the build checks
 
 - A component uses tokens. A raw color, time, curve, font or letter spacing stops the build.
-- A page has no styles of its own. It may set only `--ground`, `--shade`, `--w` and `--cutout`.
+- A page has no styles of its own. It may set only `--ground`, `--shade` and `--w`.
 - A class on a page exists in the system.
 - Every page has one main heading, headings in order, labels on fields, alt text and sizes on pictures.
 - The website and this repository match.

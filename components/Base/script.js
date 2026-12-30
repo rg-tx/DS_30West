@@ -9,8 +9,9 @@
   const waiting = () => document.querySelectorAll('[data-waiting][data-arrive]');
   function watch(element) {
     const part = (element.dataset.arrive && element.querySelector(element.dataset.arrive)) || element;
-    // Half of it, or as much as a short window can show.
-    const share = Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
+    // Half of it, or as much as a short window can show. data-share asks for more, for a
+    // part whose words stand at its foot.
+    const share = +element.dataset.share || Math.min(.5, innerHeight * .45 / part.offsetHeight || .5);
     // The tall margin counts "above the window" as seen, so a jump past it finishes it.
     const seen = new IntersectionObserver(([{ intersectionRatio }]) => {
       if (intersectionRatio < share - .01) return;
@@ -20,9 +21,16 @@
     element.setAttribute('data-waiting', '');
     seen.observe(part);
   }
-  for (const element of document.querySelectorAll('[data-arrive]')) {
-    if (!still.matches && element.getBoundingClientRect().top >= innerHeight) watch(element);
+  function start() {
+    for (const element of document.querySelectorAll('[data-arrive]')) {
+      if (!still.matches && element.getBoundingClientRect().top >= innerHeight) watch(element);
+    }
   }
+  // After a reload or going back, the browser returns the reader to where they were. Wait for
+  // that, or the moves around them would play a second time.
+  const visit = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (!visit || visit === 'navigate') start();
+  else addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(start)), { once: true });
   still.addEventListener('change', () => { if (still.matches) waiting().forEach(arrive); });
   addEventListener('beforeprint', () => waiting().forEach(arrive));
   // The keyboard, or a form pointing at a field, can get here before the move is over.

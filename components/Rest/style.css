@@ -2,11 +2,13 @@
 /* Safari follows the rising columns when a link lands below them, so it may not scroll with them. */
 .rest { overflow: hidden; overflow: clip; overflow-anchor: none; background: var(--plane-sky); }
 /* --px is one pixel of the drawing, whose page column is 1180 wide. Title and beam start
-   at the page column. Past 1440 the whole scene grows with the window instead.
+   at the page column at every width. Past 1440 the scene still starts there and fills the
+   window to its right side, 1310 in the drawing. --end is the room after the last column.
    --fall is how far below its shape a shadow lands on the wall, --floor-fall on the floor. */
 .rest > * {
-  --edge: max(var(--gutter), min(100cqi * 130 / 1440, (100cqi - var(--container)) / 2));
-  --px: calc((100cqi - 2 * var(--edge)) / 1180);
+  --edge: max(var(--gutter), (100cqi - var(--container)) / 2);
+  --px: max((100cqi - 2 * var(--edge)) / 1180, (100cqi - var(--edge)) / 1310);
+  --end: calc(100cqi - var(--edge) - 1180 * var(--px));
   --fall: calc(34 * var(--px));
   --floor-fall: calc(17 * var(--px));
   --run: calc(var(--fall) * var(--sun-x) / var(--sun-y));
@@ -20,7 +22,7 @@
   align-items: start;
   align-content: start; /* Safari adds the padding to the minimum height without this. */
   min-height: calc(420 * var(--px));
-  padding: calc(84 * var(--px)) var(--edge) var(--space-56);
+  padding: calc(84 * var(--px)) var(--end) var(--space-56) var(--edge);
 }
 /* White passes on this blue only because it is large. */
 .rest-head h2 {
@@ -63,7 +65,7 @@
 .rest-picture::after { content: ""; position: relative; z-index: 1; display: block; height: calc(120 * var(--px)); background: var(--plane-sand); }
 
 /* Every other track is a gap. Larger text widens a column and takes it from the gaps. */
-.rest-columns { display: grid; grid-template-columns: 30fr 76fr 190fr 260fr 52fr 260fr 52fr 260fr; min-height: calc(320 * var(--px)); margin-inline: var(--edge); }
+.rest-columns { display: grid; grid-template-columns: 30fr 76fr 190fr 260fr 52fr 260fr 52fr 260fr; min-height: calc(320 * var(--px)); margin-inline: var(--edge) var(--end); }
 .rest-columns > p { position: relative; display: grid; grid-column: calc(2 * var(--n)); }
 .rest-columns > :nth-child(1) { --n: 1; } .rest-columns > :nth-child(2) { --n: 2; } .rest-columns > :nth-child(3) { --n: 3; } .rest-columns > :nth-child(4) { --n: 4; }
 .rest-columns span {
@@ -100,7 +102,7 @@
 
 /* Phones have their own drawing, whose page column is 358 wide. */
 @container edition (width <= 720px) {
-  .rest > * { --edge: var(--gutter); --px: calc((100cqi - 2 * var(--edge)) / 358); --fall: calc(12 * var(--px)); --floor-fall: calc(8 * var(--px)); }
+  .rest > * { --edge: var(--gutter); --end: var(--edge); --px: calc((100cqi - 2 * var(--edge)) / 358); --fall: calc(12 * var(--px)); --floor-fall: calc(8 * var(--px)); }
   .rest-head { padding-block: calc(44 * var(--px)) calc(40 * var(--px)); }
   .rest-head h2 { margin-inline-start: calc(-1 * var(--px)); font-size: calc(44 * var(--px)); line-height: 1; }
   .rest-beam { height: calc(78 * var(--px)); padding: calc(5 * var(--px)) calc(10 * var(--px)); font-size: calc(60 * var(--px)); line-height: 1.1; }

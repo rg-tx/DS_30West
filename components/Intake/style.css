@@ -7,10 +7,10 @@
    the start of the fold; without it nothing here is hidden. */
 .intake-story { container-type: inline-size; background: var(--plane-sand); color: var(--text-primary); }
 .intake-wall {
-  /* The page column up to 1440. Above that it grows with the photo scenes, as
-     long as both numbers still fit in the window together. */
-  --edge: max(var(--gutter), (100cqw - clamp(var(--container), min(82cqw, 130svh), 1700px)) / 2);
-  --track: calc(100cqw - 2 * var(--edge));
+  /* It starts on the page column at every width. Past 1440 the sheet grows to the right,
+     as long as both numbers still fit in the window together. */
+  --edge: max(var(--gutter), (100cqw - var(--container)) / 2);
+  --track: clamp(100cqw - 2 * var(--edge), min((100cqw - var(--edge)) * .9, 130svh), 1700px);
   --px: calc(var(--track) / 2046);
   /* The same unit up and down. It is smaller in a short window. */
   --gap: var(--px);
@@ -24,7 +24,7 @@
   --fall: calc(330 * var(--gap));
   position: relative;
   isolation: isolate;
-  padding: calc(80 * var(--gap)) var(--edge) calc(86 * var(--gap));
+  padding: calc(80 * var(--gap)) calc(100cqw - var(--edge) - var(--track)) calc(86 * var(--gap)) var(--edge);
 }
 /* The building's own shadow. Its edge runs at the angle of every sheet's shadow. */
 .intake-wall::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--shade); clip-path: polygon(80% 0, 100% 0, 100% calc(20cqw * var(--sun-y) / var(--sun-x))); }
@@ -76,7 +76,7 @@
 .intake-how, .intake-yours { grid-column: 2; max-width: 18.1em; }
 .intake-how { grid-row: 3; align-self: end; }
 .intake-yours { grid-row: 4; margin-block-start: var(--space-16); }
-.intake-credit { grid-area: 6 / 2; margin-block: var(--space-24) calc(16 * var(--gap)); font: var(--text-page-small); font-size: .9375rem; letter-spacing: 0; }
+.intake-credit { grid-area: 6 / 2; margin-block: var(--space-24) calc(16 * var(--gap)); font: var(--text-page-small); letter-spacing: 0; }
 
 /* The steps open in place. The link is the summary, so it works without scripts. */
 .intake-more { grid-area: 5 / 2; }
@@ -86,16 +86,15 @@
 /* The arrow points down, and leaves that way when the letters roll. */
 .intake-more summary svg { --leave: 0 100%; --come: 0 -100%; width: 1em; height: 1em; }
 /* Open: the arrow turns over and the line stays heavy. */
-.intake-more[open] summary { box-shadow: 0 var(--stroke-answer) 0 currentColor; }
+.intake-more[open] summary { --under: var(--stroke-answer); }
 .intake-more[open] summary svg { rotate: 180deg; }
 .intake-changed { display: grid; row-gap: var(--space-34); padding-block-start: var(--space-28); }
 .intake-changed p { max-width: 21.3em; margin-inline-end: var(--space-24); font: var(--text-page-copy); letter-spacing: var(--tracking-copy); }
 /* At full width their lines break where they are drawn, in every browser. */
 @media (min-width: 961px) { .intake-how, .intake-yours, .intake-changed p { text-wrap: wrap; } }
 .intake-results { display: grid; row-gap: var(--space-52); margin: 0; }
-.intake-results div { display: flex; flex-direction: column-reverse; justify-content: flex-end; row-gap: var(--space-4); }
-.intake-results dt { font: var(--text-page-label); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-wrap: balance; }
-.intake-results dd { margin: 0; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.intake-results dt { margin-block-end: var(--space-4); font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+.intake-results dd { margin: 0; font: var(--text-page-label); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-wrap: balance; }
 /* What opens is as wide as the sheet and lies below the result, so nothing above it
    moves. A browser that cannot place it there opens it under the link instead. */
 @supports selector(::details-content) {
@@ -111,10 +110,11 @@
 .intake-now dt + dd { transform-origin: left 70%; }
 .intake-wall:is([data-waiting], [data-moving]:not([data-moving="land"])) .intake-now dt + dd { transform: scale(.8); }
 .intake-wall[data-waiting] :is(.intake-sheet, .intake-needle) { visibility: hidden; }
+/* A layer of its own while it moves. Without one, Safari's engine leaves out the shadow past its edge. */
+.intake-wall[data-moving] .intake-sheet { will-change: transform; }
 @media (prefers-reduced-motion: no-preference) {
   .intake-now dt + dd { transition: transform var(--move-land) var(--ease-land); }
   .intake-more summary svg { transition: rotate var(--move-answer) var(--ease-arrive); }
-  .intake-wall:not([data-waiting], [data-moving]) .intake-needle { transition: transform var(--move-draw) var(--ease-arrive); }
 }
 
 @media (min-width: 961px) and (max-height: 860px) {
@@ -159,8 +159,9 @@
   .intake-yours { grid-area: 5 / 1; max-width: 20em; margin-block-start: var(--space-10); }
   .intake-more, .intake-more summary { grid-area: 6 / 1; }
   .intake-more summary { gap: var(--space-8); margin-block-start: var(--space-12); }
-  .intake-credit { grid-area: 7 / 1; margin-block-start: var(--space-10); }
-  .intake-more::details-content { grid-row: 8 / 9; }
+  /* What opens comes right under its link, and the credit last, as it is read aloud. */
+  .intake-more::details-content { grid-row: 7 / 8; }
+  .intake-credit { grid-area: 8 / 1; margin-block-start: var(--space-10); }
   .intake-changed { padding-block: calc(48 * var(--px)) var(--space-12); }
   .intake-changed p { margin-inline-end: 0; }
   .intake-results { row-gap: var(--space-28); margin-block-start: 0; }

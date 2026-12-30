@@ -1,44 +1,57 @@
 <!doctype html>
-<!-- @dsCard group="Compositions" height=320 subtitle="Editorial Index on desktop and mobile." -->
+<!-- @dsCard group="Compositions" height=320 subtitle="The menu, closed and open." -->
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Editorial Index · 30West</title>
+  <title>Menu · 30West</title>
   <link rel="stylesheet" href="../../tokens.css">
-  <link rel="stylesheet" href="../bundle.css">
-  <link rel="stylesheet" href="header.css">
-  <script defer src="../bundle.js"></script>
+  <link rel="stylesheet" href="../../dist/30west.css">
   <script defer src="header.js"></script>
+  <script defer src="../../dist/30west.js"></script>
 </head>
 <body id="top">
-<a class="w30-skip" href="#main">Skip to main content</a>
-<header class="editorial-header" data-theme="dark">
+<a class="w30-skip" data-theme="light" href="#main">Skip to main content</a>
+<header class="editorial-header" data-theme="light">
   <div class="w30-wrap editorial-header-grid">
-    <a class="editorial-header-brand" href="#top" aria-label="30West home"><img src="../../assets/Logos/30west-wordmark-reversed.svg" alt="" width="132" height="41"></a>
-    <button class="editorial-header-toggle" type="button" aria-label="Menu" aria-controls="editorial-menu" aria-expanded="false" hidden>
+    <a class="editorial-header-brand" href="#top" aria-label="30West home"><img src="../../assets/Logos/30west-wordmark.svg" alt="" width="132" height="41"></a>
+    <a class="editorial-header-contact w30-link" href="#talk">Contact us <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <button class="editorial-header-toggle w30-link" type="button" aria-controls="editorial-menu" aria-expanded="false" hidden>
+      <span class="editorial-header-word">Menu</span>
       <span class="editorial-header-icon" aria-hidden="true"></span>
     </button>
     <nav class="editorial-header-menu" id="editorial-menu" aria-label="Main">
       <ul>
-        <li><a class="editorial-header-link w30-link" href="#work">What we do</a></li>
-        <li><a class="editorial-header-link w30-link" href="#how">How we work</a></li>
-        <li><a class="editorial-header-link w30-link" href="#office">Who we are</a></li>
+        <li><a class="w30-link" href="#work">Our firm</a></li>
+        <li><a class="w30-link" href="#principles">How we help</a></li>
+        <li><a class="w30-link" href="#case-study">One example</a></li>
+        <li><a class="w30-link" href="#how">What to expect</a></li>
+        <li><a class="w30-link" href="#office">Our team</a></li>
+        <li><a class="w30-link" href="#partners">Our partners</a></li>
       </ul>
-      <a class="editorial-header-contact w30-link" href="#talk">Contact us <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a class="editorial-header-contact w30-link" href="#talk">Contact us <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </nav>
   </div>
 </header>
 <main id="main" class="w30-wrap" tabindex="-1">
-  <h1>Editorial Index</h1>
+  <h1>The menu</h1>
   <section id="work" aria-labelledby="work-title" tabindex="-1">
-    <h2 id="work-title">What we do</h2>
+    <h2 id="work-title">Our firm</h2>
+  </section>
+  <section id="principles" aria-labelledby="principles-title" tabindex="-1">
+    <h2 id="principles-title">How we help</h2>
+  </section>
+  <section id="case-study" aria-labelledby="case-study-title" tabindex="-1">
+    <h2 id="case-study-title">One example</h2>
   </section>
   <section id="how" aria-labelledby="how-title" tabindex="-1">
-    <h2 id="how-title">How we work</h2>
+    <h2 id="how-title">What to expect</h2>
   </section>
   <section id="office" aria-labelledby="office-title" tabindex="-1">
-    <h2 id="office-title">Who we are</h2>
+    <h2 id="office-title">Our team</h2>
+  </section>
+  <section id="partners" aria-labelledby="partners-title" tabindex="-1">
+    <h2 id="partners-title">Our partners</h2>
   </section>
   <section id="talk" aria-labelledby="talk-title" tabindex="-1">
     <h2 id="talk-title">Contact us</h2>

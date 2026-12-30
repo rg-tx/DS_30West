@@ -60,7 +60,8 @@
       const spots = cells.map(({ from, to }) => {
         range.setStart(node, from);
         range.setEnd(node, to);
-        const { left, top } = box(range), here = lines.find(({ bottom }) => top < bottom - 1) ?? lines[0];
+        // Lines set close together overlap, so a letter belongs to the line whose middle it starts above.
+        const { left, top } = box(range), here = lines.find(({ bottom, height }) => top < bottom - height / 2) ?? lines[0];
         if (here !== line) [line, first] = [here, from];
         const ruler = part();
         ruler.textContent = text.slice(first, to).replace(/\s+/g, ' ');

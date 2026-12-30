@@ -42,4 +42,4 @@
   }
 }
 @media (forced-colors: active) { .team-wall { forced-color-adjust: none; } }
-@media print { .team-wall { print-color-adjust: exact; } .team-person { break-inside: avoid; } }
+@media print { .team-wall { print-color-adjust: exact; } .team-person { break-inside: avoid; } #office-title { break-after: avoid; } }

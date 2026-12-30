@@ -1,7 +1,8 @@
 /* The footer: the wordmark at full width, working as the instrument it is.
    Its slash is a compass needle. It swings once from north to 30 degrees west. */
-.footer-lume { position: relative; overflow: hidden; overflow: clip; background: var(--surface-field); }
-.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: clamp(var(--space-56), 14vw, 270px); }
+.footer-lume { --ring: calc(var(--focus-inset) + var(--focus-width)); position: relative; overflow: hidden; overflow: clip; padding-block-start: var(--ring); background: var(--surface-field); }
+/* It starts a ring's width below the top, so the keyboard ring around it is not cut off. */
+.footer-study-mark { display: block; margin-inline: calc(12 * 100vw / 720); padding-block-start: calc(clamp(var(--space-56), 14vw, 270px) - var(--ring)); }
 .footer-study-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-mark-ink { fill: var(--ink-900); }
 .footer-needle { transform-box: view-box; transform-origin: 94.47px -35.6px; }
@@ -10,10 +11,10 @@
 .footer-sector-south { fill: var(--plane-concrete); }
 .footer-ticks { stroke: var(--ink-900); stroke-width: .6; }
 .footer-study-inner { position: relative; }
-.footer-study-utility { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-40); padding-block: clamp(var(--space-24), 4.4vw, 64px) clamp(var(--space-20), 2.6vw, 40px); }
+.footer-study-utility { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4) var(--space-40); padding-block: clamp(var(--space-24), 4.4vw, 64px) clamp(var(--space-20), 2.6vw, 40px); }
 .footer-study-location { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
-.footer-study-links { display: flex; flex-wrap: wrap; gap: var(--space-2) clamp(var(--space-20), 3vw, var(--space-40)); }
-.footer-study-links a { margin-block: calc((var(--tap-target) - 28px) / 2); }
+/* Far enough apart, when they wrap, for a finger to touch only one. */
+.footer-study-links { display: flex; flex-wrap: wrap; gap: var(--space-18) clamp(var(--space-20), 3vw, var(--space-40)); padding-block: var(--space-8); }
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-needle, .footer-sector { transition: transform var(--move-arrive-wide) var(--ease-land); }
@@ -35,8 +36,11 @@
   color: var(--text-primary);
 }
 dialog.photo-credits-interstitial::backdrop { background: var(--veil); }
-.photo-credits-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-14); padding-block-end: var(--space-28); }
-.photo-credits-header h2 { font: var(--text-page-title); letter-spacing: var(--tracking-title); }
+/* In high contrast the dialog and the page behind it can be the same color. */
+@media (forced-colors: active) { dialog.photo-credits-interstitial { border: var(--stroke-mark) solid; } }
+/* With large text on a small phone the button goes under the title. */
+.photo-credits-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-14); padding-block-end: var(--space-28); }
+.photo-credits-header h2 { flex: 1 1 min-content; font: var(--text-page-title); letter-spacing: var(--tracking-title); }
 .photo-credits-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-4) var(--space-22); padding-block: var(--space-16); border-block-start: var(--stroke-hair) solid var(--line); }
 .photo-credits-list dt { font: var(--text-page-label); letter-spacing: var(--tracking-copy); }
 .photo-credits-list dd { font: var(--text-page-body); letter-spacing: var(--tracking-copy); }
